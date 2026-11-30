@@ -3,9 +3,11 @@ package fr.miage.menuswipe.menu.domain;
 import fr.miage.menuswipe.catalogue.domain.Ingredient;
 import fr.miage.menuswipe.catalogue.domain.LigneRecette;
 import fr.miage.menuswipe.catalogue.domain.Recette;
+import java.text.Collator;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
@@ -38,10 +40,12 @@ public record ListeCourses(int nombrePersonnes, List<LigneCourses> lignes) {
             }
         }
 
+        // ordre alphabétique français : « Épinards » et « Œuf » se rangent avec le E et le O, pas après le Z
+        Collator ordreAlphabetique = Collator.getInstance(Locale.FRENCH);
         List<LigneCourses> lignes = ingredients.values().stream()
                 .map(ingredient -> new LigneCourses(ingredient,
                         Math.ceilDiv(numerateurs.get(ingredient.id()), denominateur)))
-                .sorted(Comparator.comparing((LigneCourses ligne) -> ligne.ingredient().nom()))
+                .sorted(Comparator.comparing((LigneCourses ligne) -> ligne.ingredient().nom(), ordreAlphabetique))
                 .toList();
         return new ListeCourses(nombrePersonnes, lignes);
     }

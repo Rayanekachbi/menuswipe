@@ -90,6 +90,19 @@ class ListeCoursesTest {
     }
 
     @Test
+    void lesIngredientsAccentuesSontRangesALaFrancaise() {
+        Recette quiche = recette(1, "Quiche").portions(4)
+                .avec(ingredient(1, "Pâtes", 500), 100)
+                .avec(ingredient(2, "Œuf", 6), 3)
+                .avec(ingredient(3, "Épinards", 400), 300)
+                .avec(ingredient(4, "Tomate", 1), 2)
+                .construire();
+
+        assertThat(ListeCourses.pour(List.of(quiche), 4).lignes()).extracting(l -> l.ingredient().nom())
+                .containsExactly("Épinards", "Œuf", "Pâtes", "Tomate");
+    }
+
+    @Test
     void uneLigneDeCoursesDemandeUneQuantitePositive() {
         assertThatThrownBy(() -> new LigneCourses(OIGNON, 0)).isInstanceOf(IllegalArgumentException.class);
     }
