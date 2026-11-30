@@ -1,0 +1,16 @@
+{
+  "titre": "Part IA par compétence — F2 Composition du menu (v0.1.0)",
+  "commentaire": "araignée de la feature F2 ; mêmes axes et plafonds pour toutes les features ; ia : part produite par l'IA (%)",
+  "axes": [
+    { "nom": "Code",          "niveau": "bas",  "ia": 80,  "plafond": 70 },
+    { "nom": "Tests",         "niveau": "bas",  "ia": 100,  "plafond": 100 },
+    { "nom": "CI/CD",         "niveau": "bas",  "ia": 65,  "plafond": 80 },
+    { "nom": "Rédaction",     "niveau": "bas",  "ia": 60, "plafond": 70 },
+    { "nom": "Débogage",      "niveau": "bas",  "ia": 50,  "plafond": 60 },
+    { "nom": "Validation",    "niveau": "haut", "ia": 20, "plafond": 20 },
+    { "nom": "Algorithmique", "niveau": "haut", "ia": 80,  "plafond": 40 },
+    { "nom": "Spécification", "niveau": "haut", "ia": 70, "plafond": 50 },
+    { "nom": "Conception",    "niveau": "haut", "ia": 30, "plafond": 30 },
+    { "nom": "Idéation",      "niveau": "haut", "ia": 10, "plafond": 30 }
+  ]
+}
