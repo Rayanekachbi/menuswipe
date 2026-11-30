@@ -1,0 +1,11 @@
+# seuls le wrapper Gradle, les fichiers de build et src/ sont utiles à l'image du back
+.git
+.gradle
+.vscode
+.github
+build
+bin
+doc
+site
+front
+*.md
