@@ -32,41 +32,35 @@ La composition de l'équipe est celle retenue à ce stade. Toute évolution éve
 
 # Projet et caractère innovant
 
-**Problème et public visé.** MenuSwipe s'adresse principalement aux étudiants et aux actifs qui souhaitent organiser leurs repas en tenant compte de leurs goûts, de leur budget et des ingrédients dont ils disposent. Préparer les repas d'une semaine implique plusieurs décisions liées : choisir des recettes, vérifier les ingrédients disponibles, estimer les achats nécessaires et organiser la préparation.
+**Problème et public visé.** MenuSwipe s'adresse principalement aux étudiants et aux actifs qui souhaitent organiser leurs repas en tenant compte de leurs goûts. Préparer ses repas, qu'il s'agisse d'un seul dîner ou de toute une semaine, implique plusieurs décisions liées : choisir des recettes, estimer les achats nécessaires et organiser la préparation.
 
 Le projet cherche à faciliter ces décisions et à limiter les achats inutiles ainsi que les restes alimentaires. Il ne vise toutefois pas à garantir une absence totale de gaspillage.
 
-**Proposition.** MenuSwipe proposera une découverte de recettes sous forme de cartes que l'utilisateur pourra apprécier ou rejeter. Ces réactions auront vocation à faire évoluer les recommandations. L'utilisateur pourra ensuite composer un menu hebdomadaire en tenant compte de contraintes telles que le budget, les stocks et le nombre de repas souhaités.
+**Proposition.** MenuSwipe proposera une découverte de recettes sous forme de cartes que l'utilisateur pourra apprécier ou rejeter. Ces réactions auront vocation à faire évoluer les recommandations. L'utilisateur pourra ensuite composer, à partir des recettes qu'il a aimées, un menu de 1 à 14 repas adapté à sa situation : repas du soir seulement, invités, colocation… Il peut à tout moment remplacer son menu par un nouveau, d'un seul repas comme de quatorze.
 
-Un « j'aime » exprimera une préférence, sans réserver automatiquement les ingrédients. La réservation des quantités sera associée à l'ajout confirmé d'un repas au menu.
+Un « j'aime » exprime une préférence, sans ajouter la recette au menu.
 
-**Entité pivot : le menu hebdomadaire.** Le menu constitue le point de convergence des fonctionnalités envisagées. Les recettes qui le composent serviront de base aux calculs de quantités, aux substitutions d'ingrédients, à l'organisation des préparations et à la liste de courses. Une recette pourra notamment être favorisée parce qu'elle réutilise un ingrédient déjà nécessaire à un autre repas.
+**Entité pivot : le menu hebdomadaire.** Le menu constitue le point de convergence des fonctionnalités envisagées. Les recettes qui le composent serviront de base aux calculs de quantités et à la liste de courses, et de point d'appui aux fonctionnalités suivantes. Une recette pourra notamment être favorisée parce qu'elle réutilise un ingrédient déjà nécessaire à un autre repas.
 
-**Caractère innovant recherché.** L'intérêt du projet réside dans l'association entre découverte personnalisée et planification globale. MenuSwipe ne doit pas seulement enregistrer des recettes ou afficher des listes : l'application a vocation à calculer des recommandations, des sélections de repas, des affectations et des ordonnancements à partir de contraintes explicites.
+**Caractère innovant recherché.** L'intérêt du projet réside dans l'association entre découverte personnalisée et planification globale. MenuSwipe ne doit pas seulement enregistrer des recettes ou afficher des listes : l'application a vocation à calculer des recommandations et des sélections de repas à partir de règles explicites.
 
 La comparaison détaillée avec les solutions existantes reste à réaliser. À ce stade, l'équipe ne revendique donc pas une nouveauté absolue, mais cherche à proposer une combinaison cohérente de fonctionnalités autour du menu hebdomadaire.
 
-Les recettes, prix et plans de magasin utilisés pour les démonstrations seront des données de test ou de démonstration. Aucune connexion à un catalogue commercial ou à des prix de magasins en temps réel n'est prévue dans le périmètre initial.
+Les recettes utilisées pour les démonstrations sont des données de démonstration. Mais une prochaine feature s'occupera de récupérer les données de vrai sites de cuisine.
 
 # Scénarios d'usage
 
 Les scénarios suivants décrivent les usages visés. Ils correspondent aux fonctionnalités prévues et ne signifient pas que celles-ci sont déjà disponibles.
 
-1. **F1 — Découverte de recettes.** En tant qu'utilisateur, je souhaite apprécier ou rejeter des recettes afin d'obtenir progressivement un flux de suggestions adapté à mes goûts et à mon menu.
+1. **F1 — Découverte de recettes.** En tant qu'utilisateur, je souhaite apprécier ou rejeter des recettes afin d'obtenir progressivement un flux de suggestions adapté à mes goûts et aux recettes que j'ai aimées récemment.
 
-2. **F2 — Composition du menu.** En tant qu'étudiant disposant d'un budget limité, je souhaite renseigner mon budget, mes ingrédients disponibles et le nombre de repas à prévoir afin d'obtenir une proposition de menu limitant les achats et les restes.
+2. **F2 — Composition du menu.** En tant qu'utilisateur, je souhaite choisir un nombre de repas (de 1 à 14) et un nombre de personnes afin d'obtenir un menu de recettes à mon goût qui limite le gaspillage des restes de paquets.
 
-3. **F3 — Substitution d'ingrédients.** En tant qu'utilisateur, je souhaite demander le remplacement d'un ingrédient afin d'adapter une recette à mes disponibilités ou à mes préférences, tout en conservant une proposition cohérente avec le contexte culinaire.
-
-4. **F4 — Organisation des préparations.** En tant qu'utilisateur, je souhaite renseigner les équipements dont je dispose afin d'obtenir un ordre de préparation tenant compte des dépendances entre opérations et des éventuels conflits de ressources.
-
-5. **F5 — Calendrier des repas.** En tant qu'utilisateur, je souhaite renseigner les dates et contraintes associées à mes repas afin de les répartir dans des créneaux compatibles.
-
-6. **F6 — Parcours de courses.** En tant qu'utilisateur, je souhaite obtenir une liste de courses organisée selon un plan de magasin de démonstration afin de faciliter mon parcours et de limiter les déplacements inutiles.
+Les scénarios des fonctionnalités suivantes seront rédigés au moment où elles seront choisies (voir les pistes dans le plan des features).
 
 # Plan des features
 
-Le développement est organisé autour de six fonctionnalités majeures réparties sur trois itérations prévisionnelles. Avec deux membres, le plan actuel prévoit une fonctionnalité par membre et par itération.
+Le développement est organisé en trois itérations. Avec deux membres, le plan prévoit une fonctionnalité par membre et par itération, soit six fonctionnalités majeures. Les deux premières sont définies ; les quatre suivantes seront décidées au fur et à mesure.
 
 Chaque fonctionnalité doit traverser les quatre dimensions du projet : base de données, back-end, API REST et front-end. Elle devra également comporter une migration Flyway, un traitement métier reposant sur un algorithme identifié, des endpoints et un scénario démontrable.
 
@@ -76,32 +70,35 @@ Les affectations et les dates ci-dessous constituent une première planification
 
 | Version prévisionnelle | Hajar JELTHI | Rayane KACHBI |
 |---|---|---|
-| **v0.1.0** — 24 novembre | **F1 — Flux adaptatif de recettes.** Proposition de recettes une à une, apprentissage à partir des réactions « J'aime » / « Je passe » et du contexte des recettes aimées sur les sept derniers jours. Algorithme : LinUCB, avec un modèle par utilisateur. | **F2 — Composition du menu hebdomadaire.** Sélection des repas de la semaine à partir des préférences apprises par F1, puis calcul de la liste de courses en paquets. Algorithme envisagé : branch-and-bound. |
+| **v0.1.0** — 24 novembre | **F1 — Flux adaptatif de recettes.** Proposition de recettes une à une, apprentissage à partir des réactions « J'aime » / « Je passe » et du contexte des recettes aimées sur les sept derniers jours. Algorithme : LinUCB, avec un modèle par utilisateur. | **F2 — Composition du menu hebdomadaire.** Sélection de 1 à 14 repas parmi les recettes aimées dans F1, afin de maximiser le plaisir de manger des repas à son goût tout en minimisant le gaspillage des restes, puis calcul de la liste de courses. Algorithme : branch-and-bound. |
 | **v0.2.0** — 8 décembre | *À redéfinir.* | *À redéfinir.* |
 | **v1.0.0** — 19 janvier | *À redéfinir.* | *À redéfinir.* |
 
 **Périmètre fonctionnel prévisionnel**
 
-- **F1 — Découverte :** proposer des recettes en tenant compte des réactions de l'utilisateur et du menu en cours. Le choix de LinUCB devra être précisé et évalué dans la fiche de fonctionnalité.
-- **F2 — Composition :** sélectionner des repas sous une contrainte de budget en intégrant les stocks disponibles, les conditionnements et les restes estimés.
-- **F3 — Substitution :** filtrer les remplacements incompatibles, puis classer les propositions restantes selon leur proximité culinaire. La substitution devra être confirmée par l'utilisateur et ses conséquences sur les quantités et le menu devront être prises en compte.
-- **F4 — Préparation :** ordonner les opérations de préparation selon leurs dépendances et les équipements disponibles.
-- **F5 — Calendrier :** affecter les repas à des créneaux admissibles en tenant compte des dates et des coûts de placement retenus.
-- **F6 — Courses :** construire puis améliorer un parcours de courses à partir d'un plan de magasin de démonstration et des ingrédients nécessaires au menu.
+- **F1 — Découverte :** proposer des recettes en tenant compte des réactions de l'utilisateur et des recettes aimées sur les sept derniers jours. Le choix de LinUCB est précisé et évalué dans la fiche de fonctionnalité.
+- **F2 — Composition :** sélectionner de 1 à 14 repas parmi les recettes aimées, en maximisant l'utilité estimée par F1 et en pénalisant les restes dus aux formats de vente des ingrédients, puis calculer la liste de courses adaptée au nombre de personnes.
+
+**Pistes pour les versions v0.2.0 et v1.0.0**
+
+Les fonctionnalités suivantes ne sont pas encore arrêtées. L'équipe préfère tester d'abord certaines idées (faisabilité, intérêt pour l'utilisateur, algorithme identifiable) avant de les retenir. Les pistes étudiées à ce stade :
+
+- **Swipe d'ingrédients :** l'utilisateur aime ou rejette directement des ingrédients, ce qui affine ses préférences plus vite que recette par recette et peut enrichir le modèle de F1.
+- **Catégorisation des recettes par IA :** un modèle de classification étiquette chaque recette, par exemple selon sa complexité de préparation ou son niveau de prix indicatif sur trois niveaux, d'abordable à cher. Les étiquettes s'affichent sur les cartes et peuvent servir de filtres dans le flux ou dans le menu.
+- **Récupération de recettes depuis des sites de cuisine :** un adaptateur par site interroge la source à la demande. Seuls le nom, le lien et les ingrédients sont conservés, le contenu protégé restant sur le site d'origine.
+- **Ajout direct au menu** depuis une carte du flux.
+- **Plusieurs formats de vente par ingrédient**, avec le choix de la combinaison de paquets qui laisse le moins de restes.
 
 **Cohérence entre les fonctionnalités**
 
 Les fonctionnalités doivent s'appuyer sur un modèle métier commun, organisé autour du menu hebdomadaire, des repas, des recettes, des ingrédients et des quantités. Les modules devront échanger au moyen de ports définis afin de limiter leur couplage.
-
-Une attention particulière sera portée à F3 : la substitution ne devra pas se limiter à proposer un ingrédient similaire. Il faudra également définir comment le remplacement affecte les quantités nécessaires, les stocks et les autres calculs associés au menu.
-
 **Limites et validation**
 
 Les algorithmes et leurs modalités d'utilisation restent prévisionnels. Chaque fiche de fonctionnalité devra préciser la complexité, les alternatives étudiées, les invariants et les limites de l'approche retenue.
 
 Certaines recherches combinatoires pourront nécessiter des bornes afin de conserver des temps de calcul raisonnables. Les approches heuristiques envisagées ne garantissent pas nécessairement une solution optimale.
 
-Les tests devront notamment couvrir les contraintes de budget, les stocks non négatifs, les exclusions de recettes et les conflits de ressources. Des graines fixes et de petites instances de référence pourront être utilisées pour rendre les résultats reproductibles.
+Les tests devront notamment couvrir les invariants métier, les cas limites des algorithmes et les exclusions de recettes. Des graines fixes et de petites instances de référence pourront être utilisées pour rendre les résultats reproductibles.
 
 # Architecture
 
@@ -173,15 +170,14 @@ Les dépendances doivent être orientées vers le domaine. Les modules fonctionn
 
 **Modèle métier commun**
 
-Le socle de données envisagé comprend les menus, les repas, les recettes, les ingrédients et les quantités associées. Les stocks, les conditionnements, les prix indicatifs et les unités normalisées permettront de réaliser les calculs nécessaires.
+Le socle de données envisagé comprend les menus, les repas, les recettes, les ingrédients et les quantités associées. Les quantités sont exprimées dans l'unité de base de chaque ingrédient (gramme, millilitre ou pièce), et un format de vente (taille de paquet) permet de calculer les achats et les restes.
 
-Le coût estimé des achats devra tenir compte des conditionnements entiers. Les restes seront évalués par ingrédient, à partir des quantités nécessaires et disponibles. Les dates seront renseignées explicitement ; l'application ne cherchera pas à déduire des règles de sécurité alimentaire.
-
+Les achats sont comptés en paquets entiers. Les restes sont évalués par ingrédient, comme la part du dernier paquet entamé qui n'est pas utilisée.
 **Initialisation et données de démonstration**
 
 Le processus d'initialisation du dépôt fourni dans le cadre du projet a été suivi. Les éléments d'exemple issus du template ont été retirés afin de repartir d'une base propre pour MenuSwipe.
 
-À ce stade, les fonctionnalités métier ne sont pas encore implémentées et aucune base de données de démonstration propre à MenuSwipe n'a été constituée. La mise en place éventuelle d'un profil `demo`, de données de test et d'un script SQL répétable et idempotent reste donc à réaliser. Les modalités de chargement et le volume des données seront définis ultérieurement.
+Le schéma du socle commun, de F1 et de F2 est créé par des migrations Flyway. Un jeu de démonstration est chargé par le profil `demo` : le script SQL répétable et idempotent `src/main/resources/db/demo/R__donnees_demo.sql` insère un utilisateur, 40 ingrédients (avec leur format de vente, sauf ceux qui s'achètent à l'unité) et 33 recettes. Les fonctionnalités métier ne sont pas encore implémentées.
 
 **Qualité du code et sécurité**
 
