@@ -1,6 +1,9 @@
 // Client de l'API REST : seul module du front qui connaît les URL du back.
 export const API_URL = 'http://localhost:8080/api/v1';
 
+// pas encore d'authentification : le front agit pour l'utilisateur du jeu de démonstration
+export const UTILISATEUR_DEMO = 1;
+
 async function appeler(chemin, options = {}) {
   const reponse = await fetch(`${API_URL}${chemin}`, {
     headers: { 'Content-Type': 'application/json' },
@@ -8,8 +11,11 @@ async function appeler(chemin, options = {}) {
   });
   const corps = await reponse.json().catch(() => null);
   if (!reponse.ok) {
-    // erreurs au format problem+json (RFC 9457)
-    throw new Error(corps?.detail ?? corps?.title ?? `Erreur HTTP ${reponse.status}`);
+    // erreurs au format problem+json (RFC 9457) : on garde le statut et le détail pour réagir selon le cas
+    const erreur = new Error(corps?.detail ?? corps?.title ?? `Erreur HTTP ${reponse.status}`);
+    erreur.statut = reponse.status;
+    erreur.probleme = corps;
+    throw erreur;
   }
   return corps;
 }
@@ -17,3 +23,11 @@ async function appeler(chemin, options = {}) {
 const envoyer = (methode, chemin, corps) => appeler(chemin, { method: methode, body: JSON.stringify(corps) });
 
 export const info = () => appeler('/info');
+
+export const utilisateur = (id) => appeler(`/utilisateurs/${id}`);
+
+// F2 : composition du menu
+export const genererApercu = (id, demande) => envoyer('POST', `/utilisateurs/${id}/menu/apercus`, demande);
+export const validerMenu = (id, menu) => envoyer('PUT', `/utilisateurs/${id}/menu`, menu);
+export const menu = (id) => appeler(`/utilisateurs/${id}/menu`);
+export const listeCourses = (id) => appeler(`/utilisateurs/${id}/menu/liste-courses`);

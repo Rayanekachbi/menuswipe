@@ -13,15 +13,15 @@
   <!--
     PAGE DE PROJET publiée sur GitHub Pages à chaque push sur main (workflow pages.yml).
     À compléter par l'équipe : remplacer les textes entre crochets, ORG/REPO, et une carte par feature.
-    dossier.pdf et part-ia.svg sont ajoutés automatiquement à la publication.
+    dossier.pdf et les araignées des features (part-ia/) sont ajoutés automatiquement à la publication.
   -->
   <header class="hero">
     <div class="contenu">
       <p class="sur-titre">Projet M1 MIAGE Apprentissage</p>
       <h1>MenuSwipe</h1>
       <p class="accroche">
-        Découvrez des recettes qui vous ressemblent et organisez vos repas
-        de la semaine selon vos goûts, votre budget et vos ingrédients disponibles.
+        Découvrez des recettes qui vous ressemblent, puis composez un menu de 1 à 14 repas
+        à votre goût, qui limite le gaspillage des fonds de paquets.
       </p>
       <nav class="actions">
         <a class="bouton" href="dossier.pdf">Dossier de projet (PDF)</a>
@@ -36,11 +36,12 @@
       <h2>Le projet</h2>
       <p>
         MenuSwipe est une application de découverte et de planification de repas.
-        Elle permet aux utilisateurs de découvrir des recettes et d'exprimer
-        leurs préférences, afin de construire progressivement un menu hebdomadaire
-        adapté à leurs envies, leur budget et leurs ingrédients disponibles.
-        L'objectif est de faciliter l'organisation des repas, de mieux réutiliser
-        les ingrédients et de limiter les achats inutiles ainsi que les restes.
+        L'utilisateur aime ou passe des recettes présentées une à une. À partir des
+        recettes aimées, MenuSwipe compose un menu de 1 à 14 repas, pour le nombre
+        de personnes choisi : repas du soir seulement, invités, colocation…
+        Le menu cherche le meilleur compromis entre le plaisir de manger des plats
+        qu'on aime et les restes laissés par les ingrédients vendus en paquets,
+        puis donne la liste de courses correspondante.
       </p>
     </section>
 
@@ -50,14 +51,15 @@
         
         <!-- une carte par feature livrée -->
         <article class="carte">
-          <p>Les fonctionnalités de MenuSwipe sont en cours de conception.</p>
-          <!-- 
           <p class="version">v0.1.0</p>
-          <h3>[Nom de la feature]</h3>
-          <p>[Ce qu'elle permet à l'utilisateur.]</p>
-          <p class="algo">Algorithme : [nom]</p>
-          <p class="auteur">[Prénom Nom]</p> 
-          -->
+          <h3>Composition du menu</h3>
+          <p>
+            Choisir un nombre de repas et de personnes, générer un menu parmi les recettes
+            aimées (avec, au choix, un ou deux repas « aventure » jamais vus), le valider,
+            puis obtenir la liste de courses en paquets.
+          </p>
+          <p class="algo">Algorithme : branch-and-bound</p>
+          <p class="auteur">Rayane Kachbi</p>
         </article>
       </div>
     </section>
@@ -65,6 +67,10 @@
     <section>
       <h2>Architecture</h2>
       <p>Front web → API REST (Spring Boot) → back Java en architecture hexagonale → PostgreSQL.</p>
+      <p>
+        Schéma versionné par des migrations Flyway, erreurs au format RFC 9457,
+        application complète lancée par Docker Compose (base, back et front).
+      </p>
     </section>
 
     <section>
@@ -85,8 +91,10 @@
 
     <section>
       <h2>Part IA / part humaine</h2>
-      <p>Part de l'IA générative déclarée par compétence, comparée aux plafonds que l'équipe s'est fixés.</p>
-      <img class="araignee" src="part-ia.svg" alt="Graphe en araignée de la part de l'IA par compétence">
+      <p>Part de l'IA générative déclarée par compétence pour chaque feature, comparée aux plafonds que l'équipe s'est fixés.</p>
+      <h3>Composition du menu (v0.1.0)</h3>
+      <img class="araignee" src="part-ia/F2-composition-menu.svg"
+           alt="Graphe en araignée de la part de l'IA par compétence pour la composition du menu">
     </section>
   </main>
 

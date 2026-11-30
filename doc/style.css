@@ -315,6 +315,21 @@ p:has(> img.araignee) {
   break-before: page;
 }
 
+/* ---------- Parties du dossier (lancement, releases) ---------- */
+
+h1.partie {
+  break-before: page;
+  padding: 3mm 0 3mm 4mm;
+  font-size: 18pt;
+  color: var(--terracotta);
+  border-left: 2mm solid var(--rouge);
+  background: var(--peche);
+}
+
+h1.partie.sans-saut {
+  break-before: auto;
+}
+
 /* ---------- Impression ---------- */
 
 img, table, pre {
