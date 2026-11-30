@@ -14,13 +14,13 @@ qui ne sont pas encore implémentés restent prévisionnels et pourront évoluer
 Compilation : make -C doc
 -->
 
-**# Équipe, comptes développeurs et dépôt**
+# Équipe, comptes développeurs et dépôt
 
-L'équipe est actuellement composée de deux membres. Chaque membre prend en charge ses fonctionnalités de bout en bout, de la conception à l'interface utilisateur. Les pull requests font l'objet d'une relecture croisée.
+L'équipe est actuellement composée de deux membres. Ce binôme, en dessous de l'effectif de 3 à 5 personnes prévu par les consignes, a été validé par M. Poizat. Chaque membre prend en charge ses fonctionnalités de bout en bout, de la conception à l'interface utilisateur. Les pull requests font l'objet d'une relecture croisée.
 
 | Membre | Compte GitHub | Email des commits |
 |---|---|---|
-| Hajar JELTHI | [@Hajar-JLT2](https://github.com/Hajar-JLT2) | jelthihajar@gmail.com |
+| Hajar JELTHI | [@Hajar-JLT23](https://github.com/Hajar-JLT23) | jelthihajar@gmail.com |
 | Rayane KACHBI | [@Rayanekachbi](https://github.com/Rayanekachbi) | kachbirayane27@gmail.com |
 
 Les adresses indiquées correspondent aux emails utilisés pour les commits. L'association de chaque adresse à son compte GitHub devra être vérifiée par les membres.
@@ -30,7 +30,7 @@ Les adresses indiquées correspondent aux emails utilisés pour les commits. L'a
 
 La composition de l'équipe est celle retenue à ce stade. Toute évolution éventuelle sera répercutée dans le document.
 
-**# Projet et caractère innovant**
+# Projet et caractère innovant
 
 **Problème et public visé.** MenuSwipe s'adresse principalement aux étudiants et aux actifs qui souhaitent organiser leurs repas en tenant compte de leurs goûts, de leur budget et des ingrédients dont ils disposent. Préparer les repas d'une semaine implique plusieurs décisions liées : choisir des recettes, vérifier les ingrédients disponibles, estimer les achats nécessaires et organiser la préparation.
 
@@ -48,7 +48,7 @@ La comparaison détaillée avec les solutions existantes reste à réaliser. À 
 
 Les recettes, prix et plans de magasin utilisés pour les démonstrations seront des données de test ou de démonstration. Aucune connexion à un catalogue commercial ou à des prix de magasins en temps réel n'est prévue dans le périmètre initial.
 
-**# Scénarios d'usage**
+# Scénarios d'usage
 
 Les scénarios suivants décrivent les usages visés. Ils correspondent aux fonctionnalités prévues et ne signifient pas que celles-ci sont déjà disponibles.
 
@@ -64,7 +64,7 @@ Les scénarios suivants décrivent les usages visés. Ils correspondent aux fonc
 
 6. **F6 — Parcours de courses.** En tant qu'utilisateur, je souhaite obtenir une liste de courses organisée selon un plan de magasin de démonstration afin de faciliter mon parcours et de limiter les déplacements inutiles.
 
-**# Plan des features**
+# Plan des features
 
 Le développement est organisé autour de six fonctionnalités majeures réparties sur trois itérations prévisionnelles. Avec deux membres, le plan actuel prévoit une fonctionnalité par membre et par itération.
 
@@ -76,9 +76,9 @@ Les affectations et les dates ci-dessous constituent une première planification
 
 | Version prévisionnelle | Hajar JELTHI | Rayane KACHBI |
 |---|---|---|
-| **v0.1.0** — 24 novembre | **F1 — Flux adaptatif de recettes.** Algorithme envisagé : LinUCB. | **F2 — Composition du menu sous budget.** Algorithme envisagé : branch-and-bound. |
-| **v0.2.0** — 8 décembre | **F3 — Substitution d'ingrédients.** Approche envisagée : filtrage métier et classement par similarité cosinus. | **F4 — Organisation du batch cooking.** Algorithme envisagé : ordonnancement par liste sous contraintes de ressources. |
-| **v1.0.0** — 19 janvier | **F5 — Calendrier des repas.** Algorithme envisagé : flot à coût minimal. | **F6 — Parcours de courses.** Approches envisagées : Dijkstra, plus proche voisin et amélioration 2-opt. |
+| **v0.1.0** — 24 novembre | **F1 — Flux adaptatif de recettes.** Proposition de recettes une à une, apprentissage à partir des réactions « J'aime » / « Je passe » et du contexte des recettes aimées sur les sept derniers jours. Algorithme : LinUCB, avec un modèle par utilisateur. | **F2 — Composition du menu hebdomadaire.** Sélection des repas de la semaine à partir des préférences apprises par F1, puis calcul de la liste de courses en paquets. Algorithme envisagé : branch-and-bound. |
+| **v0.2.0** — 8 décembre | *À redéfinir.* | *À redéfinir.* |
+| **v1.0.0** — 19 janvier | *À redéfinir.* | *À redéfinir.* |
 
 **Périmètre fonctionnel prévisionnel**
 
@@ -103,7 +103,7 @@ Certaines recherches combinatoires pourront nécessiter des bornes afin de conse
 
 Les tests devront notamment couvrir les contraintes de budget, les stocks non négatifs, les exclusions de recettes et les conflits de ressources. Des graines fixes et de petites instances de référence pourront être utilisées pour rendre les résultats reproductibles.
 
-**# Architecture**
+# Architecture
 
 **Vue d'ensemble envisagée :**
 
@@ -204,7 +204,7 @@ Le site du projet est publié à l'adresse suivante : https://rayanekachbi.githu
 
 La compatibilité avec PostgreSQL devra être vérifiée en complément des tests réalisés avec H2. Les modalités précises de livraison seront consolidées au fur et à mesure de l'avancement.
 
-**# Démarche pour chaque feature**
+# Démarche pour chaque feature
 
 Chaque fonctionnalité suivra une démarche commune, découpée en étapes successives. Les étapes seront réalisées dans l'ordre : une étape ne sera considérée comme terminée qu'après vérification de ses critères et validation de la précédente.
 
@@ -218,7 +218,7 @@ Chaque fonctionnalité suivra une démarche commune, découpée en étapes succe
 
 La fiche de chaque fonctionnalité précisera également l'algorithme retenu, sa complexité, les choix alternatifs, les tests réalisés et les résultats obtenus. Un graphe araignée relatif à l'utilisation de l'IA pourra y être associé selon le protocole décrit ci-dessous.
 
-**# Protocole d'usage de l'IA**
+# Protocole d'usage de l'IA
 
 **Principe général : l'IA assiste, l'humain reste l'auteur.**
 
@@ -262,9 +262,9 @@ L'objectif est de rendre l'utilisation de l'IA transparente et de permettre de d
 
 **Suivi de la contribution de l'IA**
 
-Le fichier `doc/part-ia.json` est destiné à alimenter le graphe de répartition entre contribution de l'IA et contribution humaine. Les axes sont communs à toutes les équipes et ne doivent pas être modifiés. Les valeurs de contribution et les plafonds seront renseignés et discutés séparément par l'équipe, à partir des usages réellement observés.
+Le fichier `doc/part-ia.json` est destiné à alimenter le graphe de répartition entre contribution de l'IA et contribution humaine. Les axes sont communs à toutes les équipes et ne doivent pas être modifiés. Les valeurs de contribution et les plafonds sont renseignés et discutés par l'équipe, à partir des usages réellement observés.
 
-À ce stade, les valeurs de ce fichier ne sont pas encore déclarées dans le présent dossier. Elles seront complétées après discussion et validation par les deux membres. Les activités non réalisées ne devront pas être assimilées automatiquement à une contribution humaine de 100 %.
+Les valeurs actuellement déclarées portent sur le travail réalisé pour ce dossier de lancement : idéation, conception, spécification, validation et rédaction. Les axes à 0 % correspondent à des activités réalisées sans IA ou pas encore engagées à ce stade ; ils ne traduisent pas une contribution humaine mesurée. Les valeurs seront mises à jour à chaque livraison, à partir des usages réellement observés et des sections « Usage de l'IA » des pull requests.
 
 **Documentation et rendu**
 
@@ -276,11 +276,11 @@ make -C doc
 
 Le dossier est versionné dans le dépôt et doit être actualisé au fil des itérations. Chaque membre de l'équipe déposera individuellement le rendu collectif demandé.
 
-**# Annexe : part IA / part humaine**
+# Annexe : part IA / part humaine
 
-Cette annexe présentera la répartition de la contribution de l'IA et de la contribution humaine par compétence, ainsi que les plafonds que l'équipe se sera fixés.
+Cette annexe présente la répartition de la contribution de l'IA et de la contribution humaine par compétence, ainsi que les plafonds que l'équipe s'est fixés.
 
-Les valeurs seront renseignées dans `doc/part-ia.json` après discussion et validation par les deux membres. Le graphique ci-dessous sera généré à partir de ce fichier. Il ne devra être interprété comme une déclaration de l'équipe qu'une fois les valeurs vérifiées et validées.
+Le graphique ci-dessous est généré à partir de `doc/part-ia.json`. Il reflète l'état du projet au dossier de lancement et sera actualisé à chaque livraison.
 
 ![](part-ia.svg){.araignee}
 
