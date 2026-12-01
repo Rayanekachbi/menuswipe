@@ -42,8 +42,6 @@ Le projet cherche à faciliter ces décisions et à limiter les achats inutiles 
 
 **Caractère innovant recherché.** L'intérêt du projet réside dans l'association entre découverte personnalisée et planification globale. MenuSwipe ne doit pas seulement enregistrer des recettes ou afficher des listes : l'application a vocation à calculer des recommandations et des sélections de repas à partir de règles explicites.
 
-La comparaison détaillée avec les solutions existantes reste à réaliser. À ce stade, l'équipe ne revendique donc pas une nouveauté absolue, mais cherche à proposer une combinaison cohérente de fonctionnalités autour de la découverte de recettes et de la composition du menu.
-
 Les recettes utilisées actuellement sont des données de démonstration. La récupération de recettes depuis des sites de cuisine fait partie des pistes étudiées pour les prochaines fonctionnalités.
 
 # Scénarios d'usage
@@ -72,7 +70,7 @@ Les affectations et les dates ci-dessous correspondent au calendrier prévisionn
 | **v0.2.0** — 8 décembre | *À redéfinir.* | *À redéfinir.* |
 | **v1.0.0** — 19 janvier | *À redéfinir.* | *À redéfinir.* |
 
-Les bilans de réalisation figurent dans les sections [F1](#f1) et [F2](#f2). Au moment de cette rédaction, F1 est implémentée et testée sur sa branche ; son intégration finale dans `develop` reste à vérifier.
+Les bilans de réalisation figurent dans les sections [F1](#f1) et [F2](#f2). F1 et F2 sont intégrées dans `develop`, et leur liaison a été vérifiée dans l'application lancée.
 
 **Périmètre fonctionnel de F1 et F2**
 
@@ -167,7 +165,7 @@ Le processus d'initialisation du dépôt fourni dans le cadre du projet a été 
 
 Le schéma du socle commun, de F1 et de F2 est créé par des migrations Flyway. Un jeu de démonstration est chargé par le profil `demo` : le script SQL répétable et idempotent `src/main/resources/db/demo/R__donnees_demo.sql` insère un utilisateur, 40 ingrédients, avec leur format de vente sauf ceux qui s'achètent à l'unité, et 33 recettes.
 
-Ce jeu permet de découvrir des recettes dans F1, d'en aimer au moins 15 distinctes, puis de jouer le scénario de F2 de bout en bout.
+Ce jeu ne contient aucune réaction : l'utilisateur de démonstration part d'un historique vide. Pour jouer le scénario de F2, il faut donc d'abord aimer au moins 15 recettes distinctes dans F1. Avant, la génération d'un menu renvoie 409 (« pas assez de recettes aimées »). Pour le mode aventure, il faut aussi qu'il reste au moins une ou deux recettes jamais présentées par F1.
 
 **Qualité du code et sécurité**
 
@@ -210,7 +208,7 @@ La fiche de chaque fonctionnalité précise également l'algorithme retenu, sa c
 
 **Principe général : l'IA assiste, l'humain reste l'auteur.**
 
-L'intelligence artificielle peut être utilisée comme outil d'aide à la compréhension, à la réflexion et à la production. Elle ne remplace pas les décisions des membres de l'équipe. Chaque étudiant doit être capable d'expliquer, de comprendre, de modifier et de reproduire sans assistance le travail réalisé dans le cadre de ses fonctionnalités.
+L'intelligence artificielle peut être utilisée comme outil d'aide à la compréhension, à la réflexion et à la production. Elle ne remplace pas les décisions de l'équipe. Chaqun de nous doit être capable d'expliquer, de comprendre, de modifier et de reproduire sans assistance le travail réalisé dans le cadre de ses fonctionnalités.
 
 Le cœur des algorithmes métier doit être conçu et écrit par les étudiants. L'IA peut aider à comprendre une approche, à examiner des alternatives ou à relire une proposition, mais elle ne doit pas se substituer à l'apprentissage et à la maîtrise des choix algorithmiques.
 
@@ -284,7 +282,7 @@ Les fiches détaillées se trouvent dans :
 - [F1 — Flux adaptatif de recettes](features/v0.1.0-F1-flux-recettes.md) ;
 - [F2 — Composition du menu](features/v0.1.0-F2-composition-menu.md).
 
-Le bilan F1 décrit le code du commit `54e29fd`, testé et poussé sur la branche `feature/1-flux-recettes`. L'intégration finale dans `develop` et les contrôles de livraison restent à vérifier.
+Le bilan F1 décrit le code du commit `54e29fd`, fusionné dans `develop` par la PR n° 4. Après la fusion, le build passe sur `develop` (328 tests, aucun échec).
 
 # F1 — Flux adaptatif de recettes (Hajar) {#f1}
 
@@ -397,6 +395,12 @@ Un tri par utilité ne suffit pas : l'objectif n'est pas séparable. Sur l'exemp
 - **Back** : module `menu`. Le catalogue et les utilisateurs sont lus par les ports des modules `catalogue` et `utilisateur`. Les préférences de F1 passent par le port `PreferencesUtilisateur`.
 - **API** : `POST …/menu/apercus`, proposition non enregistrée ; `PUT …/menu`, avec une réponse 201 ou 200 ; `GET …/menu` ; `GET …/menu/liste-courses`. Les erreurs 400, 404 et 409 sont au format `problem+json`.
 - **Front** : écran « Mon menu » : génération, avec ou sans aventure, validation, menu validé et liste de courses en paquets.
+
+**Liaison avec F1.** F2 a d'abord été développée sur les données de démonstration, sans attendre F1. Un adaptateur provisoire branché sur le port `PreferencesUtilisateur` simulait les préférences à partir du catalogue : toutes les recettes comptaient comme aimées sauf les huit dernières, réservées à l'aventure, et chaque utilité était une valeur pseudo-aléatoire fixée par l'identifiant de la recette. F2 pouvait ainsi être codée, testée et démontrée seule.
+
+Une fois sa feature terminée, Hajar a reliée les sorties de F1 aux entrées de F2. Elle a remplacée l'adaptateur provisoire par `PreferencesDepuisFlux`, qui appelle le port `ConsulterPreferencesRecettes` de F1 et convertit les identifiants. Le port de F2 et son code métier n'ont pas changé. Seule la définition des recettes « aventure » a été précisée : ce sont les recettes jamais **présentées** par F1.
+
+La liaison a été vérifiée dans l'application lancée sous Docker. Après 33 réactions, dont 18 « J'aime », les menus proposés ne contenaient que des recettes aimées, avec les utilités estimées par LinUCB. Le mode aventure renvoyait 409, puisque toutes les recettes avaient été présentées.
 
 **Tests (164).**
 
