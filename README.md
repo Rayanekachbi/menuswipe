@@ -121,7 +121,7 @@ git tag -a v0.1.0 -m "Livraison v0.1.0" && git push origin v0.1.0
 
 ## Contribuer
 
-Voir [CONTRIBUTING.md](CONTRIBUTING.md) et [CLAUDE.md](CLAUDE.md).
+Voir [CLAUDE.md](CLAUDE.md).
 
 ## Licence
 

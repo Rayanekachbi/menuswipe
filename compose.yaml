@@ -1,14 +1,47 @@
+# MenuSwipe complet : docker compose up -d --build
+#   front  http://localhost:8000
+#   back   http://localhost:8080 (Swagger UI : /swagger-ui.html)
+#   base   localhost:5433 (pgAdmin), menuswipe / menuswipe
 services:
   db:
     image: postgres:17
     environment:
-      POSTGRES_DB: projet
-      POSTGRES_USER: projet
-      POSTGRES_PASSWORD: projet
+      POSTGRES_DB: menuswipe
+      POSTGRES_USER: menuswipe
+      POSTGRES_PASSWORD: menuswipe
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
+    # le back attend que la base accepte les connexions, sinon Flyway échoue au démarrage
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U menuswipe -d menuswipe"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  back:
+    build: .
+    environment:
+      # dans le réseau Docker, la base s'appelle « db » et écoute sur son port interne 5432
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/menuswipe
+      SPRING_PROFILES_ACTIVE: demo
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  front:
+    image: nginx:1.27-alpine
+    # fichiers statiques montés tels quels : une modification du front est visible après un simple rechargement
+    volumes:
+      - ./front:/usr/share/nginx/html:ro
+    # le navigateur appelle l'API sur localhost:8080 ; le CORS du back autorise l'origine localhost:8000
+    ports:
+      - "8000:80"
+    depends_on:
+      - back
 
 volumes:
   db-data:

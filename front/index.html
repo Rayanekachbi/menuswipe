@@ -5,13 +5,123 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MenuSwipe</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    [data-page="flux"] [hidden] {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
-  <header><h1>MenuSwipe</h1><p id="version" class="discret"></p></header>
+  <header>
+    <h1>MenuSwipe</h1>
+    <nav>
+      <a href="#/flux" data-lien="flux">Découvrir</a>
+      <a href="#/menu" data-lien="menu">Mon menu</a>
+    </nav>
+    <p id="version" class="discret"></p>
+  </header>
+
   <p class="erreur" id="erreur" role="alert"></p>
+
   <main>
-   
+    <!-- F1 : flux adaptatif de recettes -->
+    <section data-page="flux" hidden aria-labelledby="titre-flux">
+      <h2 id="titre-flux">Découvrir des recettes</h2>
+
+      <p class="discret">
+        Indique les recettes que tu aimes pour personnaliser les prochaines propositions.
+      </p>
+
+      <p id="flux-statut" class="discret" role="status" aria-live="polite"></p>
+      <p id="flux-erreur" class="erreur" role="alert"></p>
+
+      <article id="flux-carte" class="carte" hidden aria-labelledby="flux-nom">
+        <h3 id="flux-nom"></h3>
+        <p id="flux-portions"></p>
+        <p id="flux-source" class="discret"></p>
+
+        <p>
+          <a id="flux-lien"
+             target="_blank"
+             rel="noopener noreferrer"
+             hidden>
+            Consulter la recette d’origine
+          </a>
+        </p>
+
+        <div class="actions">
+          <button id="flux-passer" type="button" class="secondaire" disabled>
+            Passer
+          </button>
+          <button id="flux-aimer" type="button" disabled>
+            J’aime
+          </button>
+        </div>
+      </article>
+
+      <div class="actions">
+        <button id="flux-charger" type="button" hidden>
+          Charger une recette
+        </button>
+        <button id="flux-reessayer" type="button" class="secondaire" hidden>
+          Réessayer l’envoi
+        </button>
+      </div>
+    </section>
+
+    <!-- F2 : composition du menu -->
+    <section data-page="menu" hidden>
+      <h2>Mon menu</h2>
+
+      <form id="form-menu" class="carte">
+        <div class="champs">
+          <label>Nombre de repas
+            <input id="nombre-repas"
+                   type="number"
+                   min="1"
+                   max="14"
+                   value="7"
+                   required>
+          </label>
+
+          <label>Nombre de personnes
+            <input id="nombre-personnes"
+                   type="number"
+                   min="1"
+                   max="50"
+                   value="2"
+                   required>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Générer</button>
+
+          <button type="submit"
+                  class="secondaire"
+                  data-aventure="oui">
+            Générer avec de l’aventure
+          </button>
+
+          <label class="en-ligne">repas aventure
+            <select id="nombre-aventure">
+              <option value="1">1</option>
+              <option value="2">2</option>
+            </select>
+          </label>
+        </div>
+      </form>
+
+      <div id="proposition"></div>
+
+      <h3>Menu validé</h3>
+      <div id="menu-valide" class="carte"></div>
+
+      <h3>Liste de courses</h3>
+      <div id="liste-courses" class="carte"></div>
+    </section>
   </main>
+
   <script type="module" src="app.js"></script>
 </body>
 </html>

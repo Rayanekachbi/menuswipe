@@ -2,10 +2,16 @@
 # Prérequis : pandoc et weasyprint (pip install weasyprint)
 PANDOC_OPTS = --standalone --css=style.css --pdf-engine=weasyprint -V document-css=false -M lang=fr
 
-dossier.pdf: dossier.md style.css part-ia.svg
+# une araignée « part IA / part humaine » par feature : part-ia/<feature>.json -> part-ia/<feature>.svg
+ARAIGNEES_FEATURES = $(patsubst %.json,%.svg,$(wildcard part-ia/*.json))
+
+dossier.pdf: dossier.md style.css $(ARAIGNEES_FEATURES)
 	pandoc dossier.md -o $@ $(PANDOC_OPTS)
 
-# graphe en araignée « part IA / part humaine », généré depuis part-ia.json
+part-ia/%.svg: part-ia/%.json outils/araignee.py
+	python3 outils/araignee.py $< $@
+
+# araignée du projet (moyenne des features), prévue pour la fin du projet
 part-ia.svg: part-ia.json outils/araignee.py
 	python3 outils/araignee.py part-ia.json $@
 
@@ -20,10 +26,11 @@ exemples/part-ia-template.svg: exemples/part-ia-template.json outils/araignee.py
 	python3 outils/araignee.py $< $@
 
 # page de projet (GitHub Pages) : site/ + dernière version du dossier, assemblés dans build/site
-site: dossier.pdf part-ia.svg
-	rm -rf ../build/site && mkdir -p ../build/site
+site: dossier.pdf $(ARAIGNEES_FEATURES)
+	rm -rf ../build/site && mkdir -p ../build/site/part-ia
 	cp -R ../site/. ../build/site/
-	cp dossier.pdf part-ia.svg ../build/site/
+	cp dossier.pdf ../build/site/
+	cp $(ARAIGNEES_FEATURES) ../build/site/part-ia/
 
 .PHONY: clean documentation site
 clean:

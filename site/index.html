@@ -4,79 +4,180 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MenuSwipe</title>
-  <meta name="description" content="Projet M1 MIAGE Apprentissage">
+  <meta
+    name="description"
+    content="MenuSwipe, projet M1 MIAGE : découverte personnalisée de recettes et composition de menus avec liste de courses.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <!--
-    PAGE DE PROJET publiée sur GitHub Pages à chaque push sur main (workflow pages.yml).
-    À compléter par l'équipe : remplacer les textes entre crochets, ORG/REPO, et une carte par feature.
-    dossier.pdf et part-ia.svg sont ajoutés automatiquement à la publication.
+    Page de présentation du projet.
+    Publication sur GitHub Pages par le workflow pages.yml.
+    Le dossier PDF et les araignées sont ajoutés lors de
+    l'assemblage du site à partir des fichiers du dossier doc/.
   -->
+
   <header class="hero">
     <div class="contenu">
       <p class="sur-titre">Projet M1 MIAGE Apprentissage</p>
+
       <h1>MenuSwipe</h1>
+
       <p class="accroche">
-        Découvrez des recettes qui vous ressemblent et organisez vos repas
-        de la semaine selon vos goûts, votre budget et vos ingrédients disponibles.
+        Découvrez des recettes qui vous ressemblent, puis composez
+        un menu de 1 à 14 repas à votre goût, en tenant compte
+        des restes de paquets.
       </p>
+
       <nav class="actions">
-        <a class="bouton" href="dossier.pdf">Dossier de projet (PDF)</a>
-        <a class="bouton secondaire" href="https://github.com/Rayanekachbi/menuswipe">Code source</a>
-        <a class="bouton secondaire" href="https://github.com/Rayanekachbi/menuswipe/releases">Versions</a>
+        <a class="bouton" href="dossier.pdf">
+          Dossier de projet (PDF)
+        </a>
+
+        <a
+          class="bouton secondaire"
+          href="https://github.com/Rayanekachbi/menuswipe">
+          Code source
+        </a>
+
+        <a
+          class="bouton secondaire"
+          href="https://github.com/Rayanekachbi/menuswipe/releases">
+          Versions
+        </a>
       </nav>
     </div>
   </header>
 
   <main class="contenu">
+
     <section>
       <h2>Le projet</h2>
+
       <p>
-        MenuSwipe est une application de découverte et de planification de repas.
-        Elle permet aux utilisateurs de découvrir des recettes et d'exprimer
-        leurs préférences, afin de construire progressivement un menu hebdomadaire
-        adapté à leurs envies, leur budget et leurs ingrédients disponibles.
-        L'objectif est de faciliter l'organisation des repas, de mieux réutiliser
-        les ingrédients et de limiter les achats inutiles ainsi que les restes.
+        MenuSwipe est une application de découverte et de planification
+        de repas. L'utilisateur aime ou passe des recettes présentées
+        une à une. Ses réponses alimentent un modèle personnel utilisé
+        pour les prochaines propositions.
+      </p>
+
+      <p>
+        À partir des recettes aimées, MenuSwipe compose un menu de
+        1 à 14 repas, pour le nombre de personnes choisi :
+        repas du soir seulement, invités, colocation…
+        Le menu cherche un compromis entre les préférences de
+        l'utilisateur et les restes laissés par les ingrédients
+        vendus en paquets, puis fournit la liste de courses correspondante.
+      </p>
+
+      <p>
+        Un « J'aime » exprime une préférence : il n'ajoute pas
+        automatiquement la recette au menu.
+        La démonstration utilise un catalogue de recettes
+        et un utilisateur prédéfinis.
       </p>
     </section>
 
     <section>
       <h2>Fonctionnalités</h2>
+
       <div class="grille">
-        
-        <!-- une carte par feature livrée -->
+
         <article class="carte">
-          <p>Les fonctionnalités de MenuSwipe sont en cours de conception.</p>
-          <!-- 
           <p class="version">v0.1.0</p>
-          <h3>[Nom de la feature]</h3>
-          <p>[Ce qu'elle permet à l'utilisateur.]</p>
-          <p class="algo">Algorithme : [nom]</p>
-          <p class="auteur">[Prénom Nom]</p> 
-          -->
+
+          <h3>F1 — Flux adaptatif de recettes</h3>
+
+          <p>
+            Découvrir une recette à la fois et répondre « J'aime »
+            ou « Passer ». Chaque réponse acceptée met à jour
+            un modèle personnel qui intervient dans le choix
+            des propositions suivantes.
+          </p>
+
+          <p>
+            Le modèle utilise les ingrédients des recettes
+            et un contexte calculé à partir des recettes aimées
+            pendant les sept derniers jours. Une recette ayant
+            reçu une réponse est temporairement exclue du flux,
+            pendant trois jours par défaut.
+          </p>
+
+          <p class="algo">Algorithme : LinUCB</p>
+          <p class="auteur">Hajar Jelthi</p>
         </article>
+
+        <article class="carte">
+          <p class="version">v0.1.0</p>
+
+          <h3>F2 — Composition du menu</h3>
+
+          <p>
+            Choisir un nombre de repas et de personnes, générer
+            un menu parmi les recettes aimées
+            (avec, au choix, un ou deux repas « aventure »
+            jamais vus), le valider, puis obtenir la liste
+            de courses en paquets.
+          </p>
+
+          <p>
+            La génération nécessite au moins 15 recettes distinctes
+            aimées. Elle utilise les préférences réellement
+            enregistrées dans le flux F1.
+          </p>
+
+          <p class="algo">Algorithme : branch-and-bound</p>
+          <p class="auteur">Rayane Kachbi</p>
+        </article>
+
       </div>
     </section>
 
     <section>
       <h2>Architecture</h2>
-      <p>Front web → API REST (Spring Boot) → back Java en architecture hexagonale → PostgreSQL.</p>
+
+      <p>
+        Front web → API REST (Spring Boot) →
+        back Java en architecture hexagonale → PostgreSQL.
+      </p>
+
+      <p>
+        Le schéma est versionné par des migrations Flyway.
+        Les erreurs de l'API utilisent le format RFC 9457.
+        L'application complète est lancée par Docker Compose :
+        base de données, back et front.
+      </p>
+
+      <p>
+        Les modules échangent par leurs ports :
+        la composition du menu consulte les préférences
+        du flux sans accéder directement à ses tables.
+      </p>
     </section>
 
     <section>
       <h2>Équipe</h2>
+
       <ul class="equipe">
         <li>
-          <a href="https://github.com/Hajar-JLT23" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://github.com/Hajar-JLT23"
+            target="_blank"
+            rel="noopener noreferrer">
             Hajar Jelthi
           </a>
         </li>
+
         <li>
-          <a href="https://github.com/Rayanekachbi" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://github.com/Rayanekachbi"
+            target="_blank"
+            rel="noopener noreferrer">
             Rayane Kachbi
           </a>
         </li>
@@ -85,13 +186,41 @@
 
     <section>
       <h2>Part IA / part humaine</h2>
-      <p>Part de l'IA générative déclarée par compétence, comparée aux plafonds que l'équipe s'est fixés.</p>
-      <img class="araignee" src="part-ia.svg" alt="Graphe en araignée de la part de l'IA par compétence">
+
+      <p>
+        Part de l'IA générative déclarée par compétence
+        pour chaque fonctionnalité, comparée aux plafonds
+        que l'équipe s'est fixés.
+        Ces valeurs sont des estimations des contributions
+        au développement, pas des mesures du niveau de compréhension.
+        Les dépassements sont expliqués dans le dossier.
+      </p>
+
+      <h3>F1 — Flux adaptatif de recettes (v0.1.0)</h3>
+
+      <img
+        class="araignee"
+        src="part-ia/F1-flux-recettes.svg"
+        alt="Graphe en araignée de la part de l'IA par compétence pour le flux adaptatif de recettes">
+
+      <h3>F2 — Composition du menu (v0.1.0)</h3>
+
+      <img
+        class="araignee"
+        src="part-ia/F2-composition-menu.svg"
+        alt="Graphe en araignée de la part de l'IA par compétence pour la composition du menu">
     </section>
+
   </main>
 
   <footer class="contenu">
-    <p>MenuSwipe · M1 MIAGE Apprentissage · <a href="https://github.com/Rayanekachbi/menuswipe">Rayanekachbi/menuswipe</a></p>
+    <p>
+      MenuSwipe · M1 MIAGE Apprentissage ·
+      <a href="https://github.com/Rayanekachbi/menuswipe">
+        Rayanekachbi/menuswipe
+      </a>
+    </p>
   </footer>
+
 </body>
 </html>
