@@ -3,7 +3,7 @@ title: "MenuSwipe"
 subtitle: "Dossier de projet — M1 MIAGE Apprentissage — v0.1.0"
 author:
   - Hajar JELTHI, Rayane KACHBI
-date: 30 novembre 2026
+date: "1 décembre 2026"
 ---
 
 <!--
@@ -16,7 +16,7 @@ Compilation : make -C doc
 
 # Équipe, comptes développeurs et dépôt
 
-L'équipe est actuellement composée de deux membres. Ce binôme, en dessous de l'effectif de 3 à 5 personnes prévu par les consignes, a été validé par M. Poizat. Chaque membre prend en charge ses fonctionnalités de bout en bout, de la conception à l'interface utilisateur. Les pull requests font l'objet d'une relecture croisée.
+L'équipe est actuellement composée de deux membres. Ce binôme, en dessous de l'effectif de 3 à 5 personnes prévu par les consignes, a été validé par M. Poizat. Chaque membre prend en charge ses fonctionnalités de bout en bout, de la conception à l'interface utilisateur. La démarche de travail prévoit une relecture croisée des pull requests.
 
 | Membre | Compte GitHub | Email des commits |
 |---|---|---|
@@ -25,8 +25,8 @@ L'équipe est actuellement composée de deux membres. Ce binôme, en dessous de 
 
 Les adresses indiquées correspondent aux emails utilisés pour les commits. L'association de chaque adresse à son compte GitHub devra être vérifiée par les membres.
 
-- **Dépôt GitHub :** https://github.com/Rayanekachbi/menuswipe
-- **Page du projet :** https://rayanekachbi.github.io/menuswipe/
+- **Dépôt GitHub :** <https://github.com/Rayanekachbi/menuswipe>
+- **Page du projet :** <https://rayanekachbi.github.io/menuswipe/>
 
 La composition de l'équipe est celle retenue à ce stade. Toute évolution éventuelle sera répercutée dans le document.
 
@@ -36,123 +36,93 @@ La composition de l'équipe est celle retenue à ce stade. Toute évolution éve
 
 Le projet cherche à faciliter ces décisions et à limiter les achats inutiles ainsi que les restes alimentaires. Il ne vise toutefois pas à garantir une absence totale de gaspillage.
 
-**Proposition.** MenuSwipe proposera une découverte de recettes sous forme de cartes que l'utilisateur pourra apprécier ou rejeter. Ces réactions auront vocation à faire évoluer les recommandations. L'utilisateur pourra ensuite composer, à partir des recettes qu'il a aimées, un menu de 1 à 14 repas adapté à sa situation : repas du soir seulement, invités, colocation… Il peut à tout moment remplacer son menu par un nouveau, d'un seul repas comme de quatorze.
+**Proposition.** MenuSwipe propose une découverte de recettes sous forme de cartes. L'utilisateur répond « J'aime » ou « Passer », et ces réactions alimentent un modèle personnel qui intervient dans les propositions suivantes. Il peut ensuite composer, à partir de ses recettes aimées, un menu de 1 à 14 repas adapté au nombre de personnes choisi. Il peut remplacer son menu courant par un nouveau. Un « J'aime » exprime une préférence : il n'ajoute pas automatiquement la recette au menu.
 
-Un « j'aime » exprime une préférence, sans ajouter la recette au menu.
-
-**Entité pivot : le menu hebdomadaire.** Le menu constitue le point de convergence des fonctionnalités envisagées. Les recettes qui le composent serviront de base aux calculs de quantités et à la liste de courses, et de point d'appui aux fonctionnalités suivantes. Une recette pourra notamment être favorisée parce qu'elle réutilise un ingrédient déjà nécessaire à un autre repas.
+**Point de convergence : le menu courant.** Le menu rassemble les recettes retenues pour les repas choisis. Il sert de base au calcul des quantités, des achats et des restes. Il n'est pas obligatoirement associé à une semaine : l'utilisateur choisit de 1 à 14 repas. F1 fonctionne en amont et reste utilisable sans menu ; ses propositions sont reliées à un utilisateur et à une recette. F2 consulte ensuite les préférences apprises par F1 pour composer le menu.
 
 **Caractère innovant recherché.** L'intérêt du projet réside dans l'association entre découverte personnalisée et planification globale. MenuSwipe ne doit pas seulement enregistrer des recettes ou afficher des listes : l'application a vocation à calculer des recommandations et des sélections de repas à partir de règles explicites.
 
-La comparaison détaillée avec les solutions existantes reste à réaliser. À ce stade, l'équipe ne revendique donc pas une nouveauté absolue, mais cherche à proposer une combinaison cohérente de fonctionnalités autour du menu hebdomadaire.
+La comparaison détaillée avec les solutions existantes reste à réaliser. À ce stade, l'équipe ne revendique donc pas une nouveauté absolue, mais cherche à proposer une combinaison cohérente de fonctionnalités autour de la découverte de recettes et de la composition du menu.
 
-Les recettes utilisées pour les démonstrations sont des données de démonstration. Mais une prochaine feature s'occupera de récupérer les données de vrai sites de cuisine.
+Les recettes utilisées actuellement sont des données de démonstration. La récupération de recettes depuis des sites de cuisine fait partie des pistes étudiées pour les prochaines fonctionnalités.
 
 # Scénarios d'usage
 
 Les scénarios suivants décrivent les usages couverts par les fonctionnalités de la v0.1.0.
 
-1. **F1 — Découverte de recettes.** En tant qu'utilisateur, je souhaite apprécier ou rejeter des recettes afin d'obtenir progressivement un flux de suggestions adapté à mes goûts et aux recettes que j'ai aimées récemment.
+1. **F1 — Découverte de recettes.** En tant qu'utilisateur, je souhaite apprécier ou passer des recettes afin d'obtenir progressivement un flux de suggestions adapté à mes goûts et aux recettes que j'ai aimées récemment.
 
-2. **F2 — Composition du menu.** En tant qu'utilisateur, je souhaite choisir un nombre de repas (de 1 à 14) et un nombre de personnes afin d'obtenir un menu de recettes à mon goût qui limite le gaspillage des restes de paquets.
+2. **F2 — Composition du menu.** En tant qu'utilisateur, je souhaite choisir un nombre de repas, de 1 à 14, et un nombre de personnes afin d'obtenir un menu de recettes à mon goût qui limite le gaspillage des restes de paquets.
 
-Les scénarios des fonctionnalités suivantes seront rédigés au moment où elles seront choisies (voir les pistes dans le plan des features).
+Les scénarios des fonctionnalités suivantes seront rédigés au moment où elles seront choisies, à partir des pistes du plan des features.
 
 # Plan des features
 
 Le développement est organisé en trois itérations. Avec deux membres, le plan prévoit une fonctionnalité par membre et par itération, soit six fonctionnalités majeures. Les deux premières sont définies ; les quatre suivantes seront décidées au fur et à mesure.
 
-Chaque fonctionnalité doit traverser les quatre dimensions du projet : base de données, back-end, API REST et front-end. Elle devra également comporter une migration Flyway, un traitement métier reposant sur un algorithme identifié, des endpoints et un scénario démontrable.
+Chaque fonctionnalité doit traverser les quatre dimensions du projet : base de données, back-end, API REST et front-end. Elle doit également comporter une migration Flyway, un traitement métier reposant sur un algorithme identifié, des endpoints et un scénario démontrable.
 
-Chaque membre réalise ses fonctionnalités de bout en bout. Les choix de conception et les pull requests font l'objet d'une relecture croisée.
+Chaque membre réalise ses fonctionnalités de bout en bout. La démarche prévoit une relecture croisée des choix de conception et des pull requests.
 
-Les affectations et les dates ci-dessous constituent une première planification. Elles pourront être ajustées selon l'avancement, les difficultés techniques et les éventuelles consignes de l'équipe enseignante.
+Les affectations et les dates ci-dessous correspondent au calendrier prévisionnel initial. Elles ne constituent pas une confirmation des dates effectives de livraison. L'état de réalisation est présenté dans le bilan de la version.
 
 | Version prévisionnelle | Hajar JELTHI | Rayane KACHBI |
 |---|---|---|
-| **v0.1.0** — 24 novembre | **F1 — Flux adaptatif de recettes.** Proposition de recettes une à une, apprentissage à partir des réactions « J'aime » / « Je passe » et du contexte des recettes aimées sur les sept derniers jours. Algorithme : LinUCB, avec un modèle par utilisateur. | ✔ **F2 — Composition du menu hebdomadaire.** Sélection de 1 à 14 repas parmi les recettes aimées dans F1, afin de maximiser le plaisir de manger des repas à son goût tout en minimisant le gaspillage des restes, puis calcul de la liste de courses. Algorithme : branch-and-bound. |
+| **v0.1.0** — 24 novembre | **F1 — Flux adaptatif de recettes.** Proposition de recettes une à une, apprentissage à partir des réactions « J'aime » / « Passer » et du contexte des recettes aimées sur les sept derniers jours. Algorithme : LinUCB, avec un modèle par utilisateur. | **F2 — Composition du menu.** Sélection de 1 à 14 repas parmi les recettes aimées dans F1, afin de maximiser le plaisir de manger des repas à son goût tout en minimisant le gaspillage des restes, puis calcul de la liste de courses. Algorithme : branch-and-bound. |
 | **v0.2.0** — 8 décembre | *À redéfinir.* | *À redéfinir.* |
 | **v1.0.0** — 19 janvier | *À redéfinir.* | *À redéfinir.* |
 
-✔ livrée en v0.1.0 (voir la section [F2](#f2)).
+Les bilans de réalisation figurent dans les sections [F1](#f1) et [F2](#f2). Au moment de cette rédaction, F1 est implémentée et testée sur sa branche ; son intégration finale dans `develop` reste à vérifier.
 
-**Périmètre fonctionnel prévisionnel**
+**Périmètre fonctionnel de F1 et F2**
 
-- **F1 — Découverte :** proposer des recettes en tenant compte des réactions de l'utilisateur et des recettes aimées sur les sept derniers jours. Le choix de LinUCB est précisé et évalué dans la fiche de fonctionnalité.
+- **F1 — Découverte :** proposer des recettes en tenant compte des réactions de l'utilisateur et des recettes aimées sur les sept derniers jours. Le fonctionnement de LinUCB, les choix retenus et les limites sont décrits dans la fiche de fonctionnalité.
 - **F2 — Composition :** sélectionner de 1 à 14 repas parmi les recettes aimées, en maximisant l'utilité estimée par F1 et en pénalisant les restes dus aux formats de vente des ingrédients, puis calculer la liste de courses adaptée au nombre de personnes.
 
 **Pistes pour les versions v0.2.0 et v1.0.0**
 
-Les fonctionnalités suivantes ne sont pas encore arrêtées. L'équipe préfère tester d'abord certaines idées (faisabilité, intérêt pour l'utilisateur, algorithme identifiable) avant de les retenir. Les pistes étudiées à ce stade :
+Les fonctionnalités suivantes ne sont pas encore arrêtées. L'équipe préfère tester d'abord certaines idées, selon leur faisabilité, leur intérêt pour l'utilisateur et la présence d'un algorithme identifiable, avant de les retenir.
 
-- **Swipe d'ingrédients :** l'utilisateur aime ou rejette directement des ingrédients, ce qui affine ses préférences plus vite que recette par recette et peut enrichir le modèle de F1.
-- **Catégorisation des recettes par IA :** un modèle de classification étiquette chaque recette, par exemple selon sa complexité de préparation ou son niveau de prix indicatif sur trois niveaux, d'abordable à cher. Les étiquettes s'affichent sur les cartes et peuvent servir de filtres dans le flux ou dans le menu.
-- **Récupération de recettes depuis des sites de cuisine :** un adaptateur par site interroge la source à la demande. Seuls le nom, le lien et les ingrédients sont conservés, le contenu protégé restant sur le site d'origine.
+Les pistes étudiées à ce stade sont :
+
+- **Swipe d'ingrédients :** l'utilisateur aime ou rejette directement des ingrédients, ce qui pourrait affiner ses préférences plus vite que recette par recette et enrichir le modèle de F1.
+- **Catégorisation des recettes par IA :** un modèle de classification étiquette chaque recette, par exemple selon sa complexité de préparation ou son niveau de prix indicatif sur trois niveaux, d'abordable à cher. Les étiquettes s'afficheraient sur les cartes et pourraient servir de filtres dans le flux ou dans le menu.
+- **Récupération de recettes depuis des sites de cuisine :** un adaptateur par site interroge la source à la demande. Seuls le nom, le lien et les ingrédients seraient conservés, le contenu protégé restant sur le site d'origine.
 - **Ajout direct au menu** depuis une carte du flux.
 - **Plusieurs formats de vente par ingrédient**, avec le choix de la combinaison de paquets qui laisse le moins de restes.
 
 **Cohérence entre les fonctionnalités**
 
-Les fonctionnalités doivent s'appuyer sur un modèle métier commun, organisé autour du menu hebdomadaire, des repas, des recettes, des ingrédients et des quantités. Les modules devront échanger au moyen de ports définis afin de limiter leur couplage.
+Les fonctionnalités s'appuient sur un modèle métier commun, organisé autour du menu courant, des repas, des recettes, des ingrédients et des quantités. Les modules échangent au moyen de ports définis afin de limiter leur couplage.
 
 **Limites et validation**
 
-Les algorithmes et leurs modalités d'utilisation restent prévisionnels. Chaque fiche de fonctionnalité devra préciser la complexité, les alternatives étudiées, les invariants et les limites de l'approche retenue.
+Les algorithmes retenus pour F1 et F2 sont décrits dans leurs bilans et leurs fiches détaillées. Les choix des fonctionnalités suivantes restent prévisionnels. Chaque fiche doit préciser la complexité, les alternatives étudiées, les invariants et les limites de l'approche retenue.
 
-Certaines recherches combinatoires pourront nécessiter des bornes afin de conserver des temps de calcul raisonnables. Les approches heuristiques envisagées ne garantissent pas nécessairement une solution optimale.
+Certaines recherches combinatoires peuvent nécessiter des bornes afin de conserver des temps de calcul raisonnables. Une approche heuristique ne garantit pas nécessairement une solution optimale ; les garanties doivent être précisées pour chaque algorithme.
 
-Les tests devront notamment couvrir les invariants métier, les cas limites des algorithmes et les exclusions de recettes. Des graines fixes et de petites instances de référence pourront être utilisées pour rendre les résultats reproductibles.
+Les tests doivent notamment couvrir les invariants métier, les cas limites des algorithmes et les exclusions de recettes. Des graines fixes et de petites instances de référence permettent de rendre les vérifications reproductibles.
 
 # Architecture
 
-**Vue d'ensemble :**
+**Vue d'ensemble**
 
-```text
-┌─────────────────────────────┐
-│       Front-end             │
-│       HTML / CSS / JS       │
-└──────────────┬──────────────┘
-               │ API REST
-               ▼
-┌─────────────────────────────┐
-│       Adaptateur REST       │
-│       Contrôleurs / DTO     │
-└──────────────┬──────────────┘
-               │
-               ▼
-┌─────────────────────────────┐
-│       Application           │
-│       Cas d'utilisation     │
-│       Ports / Services      │
-└──────────────┬──────────────┘
-               │
-               ▼
-┌─────────────────────────────┐
-│       Domaine métier        │
-│       Règles / Algorithmes  │
-└─────────────────────────────┘
-               ▲
-               │ Ports
-┌──────────────┴──────────────┐
-│       Adaptateur JPA        │
-│       Persistance           │
-└──────────────┬──────────────┘
-               │
-               ▼
-┌─────────────────────────────┐
-│       PostgreSQL            │
-└─────────────────────────────┘
-```
+Le front-end HTML, CSS et JavaScript communique avec le back-end par l'API REST. Les contrôleurs et les objets de transfert de données constituent l'adaptateur entrant. Ils appellent les cas d'utilisation de la couche application, qui s'appuient sur les règles et les algorithmes du domaine.
 
-Chaque module fonctionnel du back reproduit cette architecture.
+Les accès à PostgreSQL passent par des adaptateurs de persistance JPA, raccordés aux ports applicatifs. Le domaine reste indépendant des contrôleurs, de la base de données et de Spring.
 
-**Modules réalisés pour F2**
+Chaque module fonctionnel du back suit cette organisation.
+
+**Modules utilisés par F1 et F2**
 
 | Module | Rôle | Tables |
 |---|---|---|
-| `catalogue` | Lecture des recettes et des ingrédients, par le port `ConsulterCatalogue`. | `recette`, `ingredient`, `recette_ingredient` |
-| `utilisateur` | Lecture des utilisateurs, par le port `ConsulterUtilisateurs`. | `utilisateur` |
-| `menu` | Composition du menu, menu validé, liste de courses. | `menu`, `repas` |
+| `catalogue` | Lecture des recettes et des ingrédients par les ports `ConsulterCatalogue` et `ConsulterCatalogueFlux`. | `recette`, `ingredient`, `recette_ingredient` |
+| `utilisateur` | Lecture des utilisateurs et gestion du verrou nécessaire aux transactions d'apprentissage. | `utilisateur` |
+| `flux` | Proposition de recettes, enregistrement des réactions, apprentissage et consultation des préférences. | `proposition`, `reaction`, `etat_apprentissage` |
+| `menu` | Composition du menu, conservation du menu validé et calcul de la liste de courses. | `menu`, `repas` |
+
+F2 accède aux préférences réelles par l'adaptateur `PreferencesDepuisFlux`, qui appelle le port public `ConsulterPreferencesRecettes` de F1. Les anciennes préférences simulées ont été remplacées. Cette communication passe par les interfaces Java des modules, sans lecture directe des tables de F1 par F2.
 
 **Technologies**
 
@@ -161,12 +131,12 @@ Chaque module fonctionnel du back reproduit cette architecture.
 | Front-end | HTML, CSS, JavaScript natif | Interface utilisateur dans le dossier `front/`, consommant uniquement l'API REST. |
 | API REST | Spring Boot 4, Spring MVC, OpenAPI | Exposition des fonctionnalités sous `/api/v1`, documentation avec Swagger UI et gestion des erreurs au format RFC 9457 (`application/problem+json`). |
 | Back-end | Java 21, Spring Boot 4, Spring Data JPA, Bean Validation | Mise en œuvre des cas d'utilisation, règles métier et adaptateurs. |
-| Base de données | PostgreSQL 17 ; H2 pour les tests | Stockage des données et migrations Flyway, avec une migration prévue par fonctionnalité. |
+| Base de données | PostgreSQL 17 ; H2 pour les tests | Stockage des données et migrations Flyway associées aux évolutions fonctionnelles. |
 | Qualité et tests | JUnit 5, AssertJ, ArchUnit, JaCoCo, Codecov, SonarCloud | Tests automatisés, couverture, contrôle des règles d'architecture et analyse de qualité. |
 | Intégration continue | GitHub Actions | Automatisation progressive du build, des tests et des contrôles. |
-| Conteneurisation | Docker, Docker Compose | `docker compose up -d --build` lance trois conteneurs : PostgreSQL, le back (image construite par le `Dockerfile`, profil `demo`) et le front (nginx). |
+| Conteneurisation | Docker, Docker Compose | `docker compose up -d --build` lance trois conteneurs : PostgreSQL, le back, construit par le `Dockerfile` avec le profil `demo`, et le front servi par nginx. |
 
-Ces versions et outils pourront être adaptés en fonction des contraintes de compatibilité et des besoins rencontrés.
+Ces versions et outils pourront être adaptés en fonction des contraintes de compatibilité et des besoins rencontrés. La présence d'un outil dans cette liste ne constitue pas, à elle seule, une confirmation de la réussite de ses contrôles pour une livraison donnée.
 
 **Architecture hexagonale**
 
@@ -177,17 +147,17 @@ Chaque module distingue quatre responsabilités :
 - `adapter` : adaptateurs techniques, notamment REST et JPA ;
 - `config` : assemblage et configuration des composants.
 
-Les dépendances sont orientées vers le domaine. Quatre règles ArchUnit le vérifient à chaque build :
+Les dépendances sont orientées vers le domaine. Les règles ArchUnit vérifient notamment que :
 
 - le domaine ne dépend ni de Spring ni des autres couches ;
 - l'application ne dépend ni des adaptateurs ni du framework ;
 - les adaptateurs entrants et sortants s'ignorent.
 
-Les modules communiquent par leurs ports : F2 lit par exemple le catalogue par `ConsulterCatalogue`, jamais par ses tables. Cette dernière règle n'est pas encore vérifiée par ArchUnit.
+Les modules communiquent par leurs ports : F2 lit par exemple le catalogue par `ConsulterCatalogue`, jamais directement par ses tables. Cette dernière règle n'est pas encore vérifiée par ArchUnit.
 
 **Modèle métier commun**
 
-Le socle de données envisagé comprend les menus, les repas, les recettes, les ingrédients et les quantités associées. Les quantités sont exprimées dans l'unité de base de chaque ingrédient (gramme, millilitre ou pièce), et un format de vente (taille de paquet) permet de calculer les achats et les restes.
+Le socle de données comprend les menus, les repas, les recettes, les ingrédients et les quantités associées. Les quantités sont exprimées dans l'unité de base de chaque ingrédient, en grammes, millilitres ou pièces. Un format de vente, correspondant à une taille de paquet, permet de calculer les achats et les restes.
 
 Les achats sont comptés en paquets entiers. Les restes sont évalués par ingrédient, comme la part du dernier paquet entamé qui n'est pas utilisée.
 
@@ -195,7 +165,9 @@ Les achats sont comptés en paquets entiers. Les restes sont évalués par ingr�
 
 Le processus d'initialisation du dépôt fourni dans le cadre du projet a été suivi. Les éléments d'exemple issus du template ont été retirés afin de repartir d'une base propre pour MenuSwipe.
 
-Le schéma du socle commun, de F1 et de F2 est créé par des migrations Flyway. Un jeu de démonstration est chargé par le profil `demo` : le script SQL répétable et idempotent `src/main/resources/db/demo/R__donnees_demo.sql` insère un utilisateur, 40 ingrédients (avec leur format de vente, sauf ceux qui s'achètent à l'unité) et 33 recettes. Avec ce jeu, le scénario de F2 se joue de bout en bout.
+Le schéma du socle commun, de F1 et de F2 est créé par des migrations Flyway. Un jeu de démonstration est chargé par le profil `demo` : le script SQL répétable et idempotent `src/main/resources/db/demo/R__donnees_demo.sql` insère un utilisateur, 40 ingrédients, avec leur format de vente sauf ceux qui s'achètent à l'unité, et 33 recettes.
+
+Ce jeu permet de découvrir des recettes dans F1, d'en aimer au moins 15 distinctes, puis de jouer le scénario de F2 de bout en bout.
 
 **Qualité du code et sécurité**
 
@@ -208,19 +180,21 @@ Les principes visés sont notamment :
 - valider les données entrantes et utiliser des requêtes paramétrées ;
 - éviter l'exposition de secrets et de données sensibles dans le dépôt.
 
-Les contrôles automatisés et l'analyse SonarCloud seront intégrés au processus de développement. L'objectif est de maintenir une qualité vérifiable, avec un quality gate satisfaisant avant les livraisons concernées.
+Les contrôles automatisés et l'analyse SonarCloud font partie du processus de qualité prévu. L'objectif est de maintenir une qualité vérifiable, avec un quality gate satisfaisant avant les livraisons concernées. L'état effectif de ces contrôles doit être vérifié sur le commit livré.
 
 **Livraison et intégration continue**
 
 La chaîne d'intégration continue a vocation à exécuter progressivement la compilation, les tests, les contrôles de couverture et la génération de la documentation. Les tags de version `v*` pourront être associés à la production des livrables, notamment le JAR et le PDF du dossier.
 
-Le site du projet est publié à l'adresse suivante : https://rayanekachbi.github.io/menuswipe/.
+L'adresse du site du projet est : <https://rayanekachbi.github.io/menuswipe/>.
 
-Les tests automatisés tournent sur H2 en mode PostgreSQL. La compatibilité avec PostgreSQL 17 a été vérifiée manuellement pour la v0.1.0 : migrations V1 à V5, jeu de démonstration et scénario complet de F2, lancés avec Docker Compose.
+Les tests de persistance et d'intégration concernés utilisent H2 en mode PostgreSQL. Le fonctionnement avec PostgreSQL 17 a également été vérifié manuellement dans l'application lancée avec Docker Compose : démarrage avec les migrations jusqu'à V6, chargement des données de démonstration, proposition de recettes, enregistrement des réactions et parcours de composition du menu.
+
+Le parcours F1–F2 a été vérifié avec 15 recettes distinctes aimées, puis la génération de 3 repas pour 2 personnes, la validation du menu et l'affichage de la liste de courses. Cette vérification manuelle ne remplace pas une suite automatisée complète sur PostgreSQL.
 
 # Démarche pour chaque feature
 
-Chaque fonctionnalité suivra une démarche commune, découpée en étapes successives. Les étapes seront réalisées dans l'ordre : une étape ne sera considérée comme terminée qu'après vérification de ses critères et validation de la précédente.
+La démarche prévue pour chaque fonctionnalité est découpée en étapes successives. Une étape doit être considérée comme terminée après vérification de ses critères et validation de la précédente.
 
 | Étape | Travail prévu | Critère de fin envisagé |
 |---|---|---|
@@ -230,7 +204,7 @@ Chaque fonctionnalité suivra une démarche commune, découpée en étapes succe
 | **4. API REST** | Exposer les cas d'utilisation par des endpoints, définir les DTO, valider les entrées, gérer les erreurs et documenter l'API avec OpenAPI. | Les tests API passent et les endpoints sont consultables dans Swagger UI. |
 | **5. Front-end** | Développer les écrans qui consomment uniquement l'API REST et réaliser le scénario utilisateur de bout en bout. | Le scénario est vérifié, la pull request est relue et la fiche de fonctionnalité est complétée. |
 
-La fiche de chaque fonctionnalité précisera également l'algorithme retenu, sa complexité, les choix alternatifs, les tests réalisés et les résultats obtenus. Un graphe araignée relatif à l'utilisation de l'IA pourra y être associé selon le protocole décrit ci-dessous.
+La fiche de chaque fonctionnalité précise également l'algorithme retenu, sa complexité, les choix alternatifs, les tests réalisés et les résultats obtenus. Un graphe araignée relatif à l'utilisation de l'IA lui est associé selon le protocole décrit ci-dessous.
 
 # Protocole d'usage de l'IA
 
@@ -265,7 +239,7 @@ Les règles d'utilisation retenues par l'équipe ont vocation à être précisé
 
 **Traçabilité dans les pull requests**
 
-Chaque pull request devra comporter une section « Usage de l'IA » lorsque celle-ci a été utilisée. Cette section précisera :
+Chaque pull request doit comporter une section « Usage de l'IA » lorsque celle-ci a été utilisée. Cette section précise :
 
 - l'outil utilisé ;
 - l'objet des demandes adressées à l'IA ;
@@ -276,9 +250,13 @@ L'objectif est de rendre l'utilisation de l'IA transparente et de permettre de d
 
 **Suivi de la contribution de l'IA**
 
-Chaque feature a son propre graphe de répartition entre contribution de l'IA et contribution humaine, généré depuis `doc/part-ia/<feature>.json` et présenté dans sa section. Le graphe du projet, moyenne des features, sera établi en fin de projet à partir de `doc/part-ia.json`. Les axes sont communs à toutes les équipes et ne doivent pas être modifiés. Les valeurs de contribution et les plafonds sont renseignés et discutés par l'équipe, à partir des usages réellement observés.
+Chaque feature a son propre graphe de répartition entre contribution de l'IA et contribution humaine, généré depuis `doc/part-ia/<feature>.json` et présenté dans sa section. Le graphe du projet, moyenne des features, sera établi en fin de projet à partir de `doc/part-ia.json`.
 
-Les valeurs déclarées à la v0.1.0 de F2 portent sur le travail réalisé par Rayane Kachbi pour la F2. Elles sont mises à jour à chaque livraison pour chaque feature, à partir des usages réellement observés et des sections « Usage de l'IA » des pull requests.
+Les axes sont communs à toutes les équipes et ne doivent pas être modifiés. Les valeurs de contribution et les plafonds sont renseignés et discutés par l'équipe, à partir des usages réellement observés.
+
+Les déclarations sont propres à chaque fonctionnalité : celle de F1 porte sur le travail de Hajar JELTHI et celle de F2 sur celui de Rayane KACHBI. Elles distinguent les contributions personnelles de l'assistance reçue. Les dépassements des plafonds sont expliqués dans les bilans correspondants.
+
+Le protocole décrit les règles visées par l'équipe. Les bilans déclarent les pratiques effectivement suivies et les écarts constatés, notamment lorsque la contribution de l'IA au développement algorithmique a dépassé le rôle d'explication ou de relecture initialement prévu.
 
 **Documentation et rendu**
 
@@ -296,9 +274,107 @@ Le dossier est versionné dans le dépôt et doit être actualisé au fil des it
 
 | Feature | Responsable | Algorithme | BD | API | Tests | Couverture |
 |---|---|---|---|---|---|---|
+| F1 Flux adaptatif de recettes | Hajar | LinUCB | `V3__flux_recettes`, `V6__sequence_propositions` | `…/propositions`, `…/propositions/{id}`, `…/propositions/{id}/reactions` | Voir le bilan F1 ; build local réussi | À relever dans le rapport |
 | F2 Composition du menu | Rayane | branch-and-bound | `V5__menu_courant` | `…/menu`, `…/menu/apercus`, `…/menu/liste-courses` | 164 | 98 % |
 
-L'application complète se lance par `docker compose up -d --build` (PostgreSQL, back et front). La fiche complète est dans `doc/features/v0.1.0-F2-composition-menu.md`.
+L'application se lance avec `docker compose up -d --build`, qui démarre PostgreSQL, le back et le front.
+
+Les fiches détaillées se trouvent dans :
+
+- [F1 — Flux adaptatif de recettes](features/v0.1.0-F1-flux-recettes.md) ;
+- [F2 — Composition du menu](features/v0.1.0-F2-composition-menu.md).
+
+Le bilan F1 décrit le code du commit `54e29fd`, testé et poussé sur la branche `feature/1-flux-recettes`. L'intégration finale dans `develop` et les contrôles de livraison restent à vérifier.
+
+# F1 — Flux adaptatif de recettes (Hajar) {#f1}
+
+**Besoin.** L'utilisateur souhaite découvrir des recettes adaptées à ses goûts sans parcourir tout le catalogue. F1 lui présente une recette à la fois, avec les boutons « J'aime » et « Passer ». Chaque réponse acceptée alimente son modèle personnel. F1 fonctionne sans menu : aimer une recette ne l'ajoute pas automatiquement aux repas.
+
+**Algorithme.** F1 utilise LinUCB, avec un modèle par utilisateur partagé entre ses recettes. Le choix combine une estimation de préférence et un bonus d'exploration.
+
+1. **Candidates.** Le service charge les recettes du catalogue. Il écarte celles sans ingrédient et celles auxquelles l'utilisateur a répondu pendant les trois derniers jours. Ce délai est configurable. Une recette seulement affichée, sans réponse, n'est pas exclue par cette règle.
+2. **Caractéristiques.** Chaque recette devient un vecteur contenant une constante égale à 1, un indicateur de présence par ingrédient et une valeur de contexte appelée `lienSemaine`.
+3. **Contexte récent.** `lienSemaine` est la proportion d'ingrédients de la candidate présents dans les recettes associées à des réactions « J'aime » pendant les sept derniers jours. Les ingrédients sont réunis sans doublons.
+4. **Sélection.** Le modèle calcule une estimation et un bonus d'exploration. La candidate au score total le plus élevé est retenue. En cas d'égalité exacte, les identifiants sont comparés dans leur ordre lexicographique.
+5. **Apprentissage.** « J'aime » correspond à une récompense de 1 et « Passer » à une récompense de 0. Le modèle est mis à jour avec les caractéristiques enregistrées lors de la présentation, sans les recalculer au moment de la réponse.
+
+**Exemple de contexte.** Une recette récemment aimée contient des pâtes, de la crème et des lardons. La candidate contient des pâtes, de la crème et du fromage. Deux de ses trois ingrédients sont communs, donc `lienSemaine = 2/3`. Cela décrit un recouvrement d'ingrédients, pas une probabilité d'aimer la candidate.
+
+**Calcul du modèle.** L'état conserve une matrice `A` et un vecteur `b`. Au départ, `A = λI` et `b = 0`. Les coefficients appris vérifient `Aθ = b`. Pour une candidate de vecteur `x`, le score est :
+
+`score = xᵀθ + α × √(xᵀA⁻¹x)`
+
+Le premier terme estime la préférence. Le second permet l'exploration. Le code utilise une factorisation de Cholesky pour résoudre les systèmes nécessaires, sans construire explicitement l'inverse de `A`. Les paramètres par défaut sont `λ = 1` et `α = 1`.
+
+Après une réaction de récompense `r`, la mise à jour est :
+
+`A ← A + xxᵀ`
+
+`b ← b + rx`
+
+Ainsi, « J'aime » modifie `A` et `b`, tandis que « Passer » modifie `A` mais laisse `b` inchangé. Afficher une recette sans répondre ne produit aucun apprentissage.
+
+**Fiabilité de l'enregistrement.** La réaction et le nouvel état sont sauvegardés dans une même transaction. Un verrou sur la ligne de l'utilisateur évite que ses mises à jour concurrentes écrasent leurs résultats. Répéter la même réaction à la même proposition renvoie la réponse existante sans apprendre une deuxième fois. Une réponse différente sur cette proposition est refusée.
+
+**Liaison avec F2.** F1 fournit les recettes distinctes dont la dernière réaction est « J'aime », les recettes jamais présentées et les utilités estimées. Pour F2, l'estimation est calculée sans bonus d'exploration, avec `lienSemaine = 0`, puis bornée dans `[0 ; 1]`. Cette consultation ne modifie pas le modèle.
+
+F2 exige au moins **15 recettes distinctes aimées**. Quinze réactions comprenant des « Passer » ne suffisent donc pas. Les repas aventure utilisent des recettes jamais présentées : une recette affichée sans réponse ne fait plus partie de cet ensemble.
+
+**Complexité.** Pour `K` candidates et `d` caractéristiques, la factorisation coûte `O(d³)` et l'évaluation des candidates `O(Kd²)`. La sélection numérique coûte donc `O(d³ + Kd²)`, hors lectures en base, filtrage et construction des vecteurs. La mise à jour numérique coûte `O(d²)` et l'état occupe `O(d²)` en mémoire. La restauration d'un état sauvegardé réalise également un contrôle de Cholesky en `O(d³)` : ce coût s'ajoute à celui de la mise à jour lorsqu'un modèle existant est rechargé.
+
+**Couches.**
+
+- **BD :** `V3__flux_recettes` crée les propositions, les réactions et les états d'apprentissage. La migration Java `V6__sequence_propositions` ajoute la séquence de réservation des identifiants sans supprimer les propositions existantes.
+- **Back :** module `flux`, avec un domaine Java indépendant de Spring, des services applicatifs, des ports et des adaptateurs. Les accès au catalogue et aux utilisateurs passent par les ports des modules communs.
+- **API :** `POST …/propositions` renvoie 201 avec une proposition et un en-tête `Location`, ou 204 sans candidate ; `GET …/propositions/{id}` permet la relecture ; `POST …/propositions/{id}/reactions` renvoie 200 pour une nouvelle réaction ou sa répétition identique. Les erreurs prévues sont 400, 404 et 409, au format `problem+json`.
+- **Front :** écran « Découvrir », avec affichage d'une recette, boutons « J'aime » et « Passer », états de chargement, messages d'erreur et reprise d'un envoi non confirmé. Les appels HTTP sont centralisés dans `front/api.js`.
+
+**Tests et vérification.**
+
+- **Domaine :** construction des vecteurs, calculs de référence, mises à jour, sélection et départage des égalités.
+- **Services :** fenêtre de sept jours, délai d'exclusion, utilisateurs distincts, réactions répétées ou contradictoires et utilités destinées à F2.
+- **Persistance :** sauvegarde et relecture des propositions, réactions et états, contraintes de la base et conservation des scores après restauration.
+- **Transactions :** annulation des écritures après un échec et traitement de réactions concurrentes.
+- **Migration et assemblage :** conservation des propositions existantes lors de V6, génération des identifiants et raccordement des composants.
+- **API :** création, relecture, réactions, entrées invalides, propriété de la proposition, absence de candidate et présence des routes dans OpenAPI.
+- **Liaison F1–F2 :** préférences réelles, seuil de 15 recettes distinctes aimées et sélection d'une recette jamais présentée pour l'aventure.
+
+La commande `.\gradlew.bat build` a terminé avec **BUILD SUCCESSFUL** avant le commit `54e29fd`.
+
+Le parcours manuel a été vérifié dans l'application Docker avec PostgreSQL : découverte d'une recette, enregistrement d'une réaction, puis génération de 3 repas pour 2 personnes après 15 recettes distinctes aimées, validation du menu et affichage de la liste de courses.
+
+Les tests d'intégration concernés utilisent H2 en mode PostgreSQL. Le nombre exact de tests et le taux de couverture de F1 restent à relever dans les rapports ; le nombre de tâches Gradle ne permet pas de les déduire. La conservation du modèle après redémarrage manuel du backend reste à consigner.
+
+**Limites.** Le front utilise un utilisateur de démonstration fixe, sans authentification. Le modèle utilise la présence des ingrédients, pas leurs quantités ni les techniques de préparation. « Passer » peut traduire une préférence ponctuelle plutôt qu'un rejet durable. Les anciennes réactions restent dans l'apprentissage, même lorsqu'elles sortent du contexte de sept jours. Le dictionnaire est supposé stable pour une version du modèle. Les paramètres n'ont pas été établis comme optimaux par une comparaison expérimentale, et aucun gain chiffré de satisfaction ou de réduction du gaspillage n'est annoncé.
+
+**Part IA / part humaine.** J'ai apporté mes idées, précisé mes attentes, intégré les fichiers, exécuté les tests et les commandes Git, transmis les erreurs rencontrées et vérifié le parcours dans l'application. J'ai également coordonné le raccordement avec le travail de mon binôme.
+
+L'IA a contribué aux explications, à la formalisation des règles, aux traitements algorithmiques, à la production et à la correction du code et des tests, ainsi qu'à la documentation et au débogage.
+
+Les estimations déclarées pour F1 sont :
+
+| Compétence | Part IA estimée | Plafond |
+|---|---:|---:|
+| Idéation | 17 % | 30 % |
+| Conception | 30 % | 30 % |
+| Spécification | 78 % | 50 % |
+| Algorithmique | 77 % | 40 % |
+| Validation | 19 % | 20 % |
+| Code | 88 % | 70 % |
+| Tests | 98 % | 100 % |
+| CI/CD | 80 % | 80 % |
+| Rédaction | 58 % | 70 % |
+| Débogage | 60 % | 60 % |
+
+Ces valeurs sont des estimations personnelles, pas des mesures automatiques. Trois dépassements sont déclarés :
+
+- **Spécification : 28 points** (`78 − 50`), en raison de l'assistance importante à la formalisation des règles temporelles, des cas d'erreur et des contrats entre composants.
+- **Algorithmique : 37 points** (`77 − 40`), l'aide ayant porté sur les traitements et leurs corrections, au-delà de la seule explication de LinUCB.
+- **Code : 18 points** (`88 − 70`), une grande partie du code ayant été produite ou corrigée avec assistance, puis intégrée et vérifiée dans le projet.
+
+L'exécution personnelle des commandes et des tests est distinguée de la production du code. Les justifications détaillées figurent dans la fiche F1.
+
+![Part IA par compétence pour F1](part-ia/F1-flux-recettes.svg){.araignee}
 
 # F2 — Composition du menu (Rayane) {#f2}
 
@@ -306,25 +382,25 @@ L'application complète se lance par `docker compose up -d --build` (PostgreSQL,
 
 **Algorithme.**
 
-1. *Candidates* : les recettes aimées, avec leur utilité dans [0 ; 1] estimée par F1. Au-delà de 20, on en tire 20 uniformément (mélange de Fisher-Yates partiel). En mode « aventure », 1 ou 2 recettes jamais swipées sont tirées et imposées au menu.
-2. *Objectif* : maximiser `Σ utilité − μ × restes`, avec μ = 0,35. Les restes sont la somme, sur les ingrédients, de la fraction du dernier paquet non utilisée. Les quantités sont mises à l'échelle du nombre de personnes, sommées sur le menu, puis arrondies une seule fois, en arithmétique exacte (fractions 1/D, D étant le PPCM des portions).
+1. *Candidates* : les recettes aimées, avec leur utilité dans [0 ; 1] estimée par F1. Au-delà de 20, on en tire 20 uniformément, par un mélange de Fisher-Yates partiel. En mode « aventure », 1 ou 2 recettes jamais présentées sont tirées et imposées au menu.
+2. *Objectif* : maximiser `Σ utilité − μ × restes`, avec μ = 0,35. Les restes sont la somme, sur les ingrédients, de la fraction du dernier paquet non utilisée. Les quantités sont mises à l'échelle du nombre de personnes, sommées sur le menu, puis arrondies une seule fois, en arithmétique exacte : fractions 1/D, D étant le PPCM des portions.
 3. *Règle de répétition* : un plat au plus deux fois, et au plus 0, 1, 2 ou 3 plats répétés selon k.
-4. *Branch-and-bound* : candidates triées par utilité décroissante, choisies par rang croissant (chaque menu est visité une fois). La borne d'un menu partiel de j repas est `U_choisis + (k − j) × u_max_restante − μ × restes_définitifs`. Les restes définitifs sont ceux des ingrédients qu'aucune candidate restante n'utilise ; ils ne peuvent plus baisser. Une branche est coupée si sa borne ne dépasse pas le meilleur score trouvé.
+4. *Branch-and-bound* : candidates triées par utilité décroissante, choisies par rang croissant ; chaque menu est visité une fois. La borne d'un menu partiel de j repas est `U_choisis + (k − j) × u_max_restante − μ × restes_définitifs`. Les restes définitifs sont ceux des ingrédients qu'aucune candidate restante n'utilise ; ils ne peuvent plus baisser. Une branche est coupée si sa borne ne dépasse pas le meilleur score trouvé.
 
-Un tri par utilité ne suffit pas : l'objectif n'est pas séparable. Sur l'exemple de la fiche, le gratin, 3e par utilité, bat le curry, car il finit le paquet de pâtes de la carbonara.
+Un tri par utilité ne suffit pas : l'objectif n'est pas séparable. Sur l'exemple de la fiche, le gratin, troisième par utilité, bat le curry, car il finit le paquet de pâtes de la carbonara.
 
-**Complexité.** Le nombre de menus possibles est `Σ_r C(n, k − r) × C(k − r, r)`, soit environ 3,7 × 10⁷ pour 20 candidates et 14 repas. Au pire, le branch-and-bound les parcourt tous, comme la recherche exhaustive, en O(N × k × m). En pratique, le cas maximal se calcule en environ 60 ms. Mémoire : O(k + I).
+**Complexité.** Le nombre de menus possibles est `Σ_r C(n, k − r) × C(k − r, r)`, soit environ 3,7 × 10⁷ pour 20 candidates et 14 repas. Au pire, le branch-and-bound les parcourt tous, comme la recherche exhaustive, en O(N × k × m). Le bilan de F2 rapporte un temps d'environ 60 ms pour le cas maximal dans les conditions de mesure utilisées. Ce résultat ne constitue pas une garantie de durée sur toutes les machines. Mémoire : O(k + I).
 
 **Couches.**
 
 - **BD** : `V5__menu_courant`, un menu courant par utilisateur (`menu`, `repas`, `nb_personnes`) ; formats de vente dans `ingredient.taille_paquet`.
 - **Back** : module `menu`. Le catalogue et les utilisateurs sont lus par les ports des modules `catalogue` et `utilisateur`. Les préférences de F1 passent par le port `PreferencesUtilisateur`.
-- **API** : `POST …/menu/apercus` (proposition non enregistrée), `PUT …/menu` (201 ou 200), `GET …/menu`, `GET …/menu/liste-courses`, avec les erreurs 400, 404 et 409 en `problem+json`.
-- **Front** : écran « Mon menu » : génération (avec ou sans aventure), validation, menu validé et liste de courses en paquets.
+- **API** : `POST …/menu/apercus`, proposition non enregistrée ; `PUT …/menu`, avec une réponse 201 ou 200 ; `GET …/menu` ; `GET …/menu/liste-courses`. Les erreurs 400, 404 et 409 sont au format `problem+json`.
+- **Front** : écran « Mon menu » : génération, avec ou sans aventure, validation, menu validé et liste de courses en paquets.
 
 **Tests (164).**
 
-- **Domaine** : règles, calcul exact des quantités, tirage uniforme, et l'exemple de la fiche.
+- **Domaine** : règles, calcul exact des quantités, tirage uniforme et exemple de la fiche.
 - **Contrat commun** : une classe abstraite est héritée par le branch-and-bound et par la recherche exhaustive. Le branch-and-bound trouve **le même score que l'exhaustif sur 500 problèmes aléatoires** à graine fixe, et les invariants sont vérifiés sur des problèmes de taille réelle.
 - **Services** : faux adaptateurs en mémoire.
 - **Persistance** : sur le vrai schéma Flyway, dont le remplacement d'un menu et les contraintes de la BD.
@@ -334,13 +410,15 @@ Un tri par utilité ne suffit pas : l'objectif n'est pas séparable. Sur l'exemp
 **Limites.** Un seul format de vente par ingrédient. Ni stock ni prix. μ est fixé arbitrairement. Le menu est optimal dans l'échantillon tiré, pas sur toutes les recettes aimées. Un seul menu est conservé, sans historique.
 
 **Part IA / part humaine.** Les décisions de la feature ont été prises par le responsable au fil d'un échange de questions avec l'IA :
+
 - périmètre ;
 - règles de répétition et d'aventure ;
 - seuils ;
 - arrondi ;
 - choix d'un menu courant sans semaine.
 
-L'IA a proposé les options et la borne du branch-and-bound. Elle a rédigé la fiche, et écrit le code, les tests et le front. Le responsable a relu, tranché chaque choix et testé l'application. Plusieurs axes dépassent leur plafond, en particulier l'Algorithmique (80 % pour un plafond de 40 %) et la Spécification (70 % pour 50 %), ettant donné le peu de temps disponible ainsi que l'utilisations d'outils et d'algorithmes qui me sont inconnu, les pilliers de cette première release comptent grandement sur l'IA.
+L'IA a proposé les options et la borne du branch-and-bound. Elle a rédigé la fiche et écrit le code, les tests et le front. Le responsable a relu, tranché chaque choix et testé l'application.
 
-![](part-ia/F2-composition-menu.svg){.araignee}
+Plusieurs axes dépassent leur plafond, en particulier l'algorithmique, avec 80 % pour un plafond de 40 %, et la spécification, avec 70 % pour un plafond de 50 %. Le responsable explique cette assistance importante par le peu de temps disponible et par l'utilisation d'outils et d'algorithmes qui lui étaient encore peu familiers. Cette première version repose donc largement sur l'assistance de l'IA pour ces tâches.
 
+![Part IA par compétence pour F2](part-ia/F2-composition-menu.svg){.araignee}

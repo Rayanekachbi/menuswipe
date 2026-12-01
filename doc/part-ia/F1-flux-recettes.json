@@ -1,0 +1,16 @@
+{
+  "titre": "F1 — Flux adaptatif de recettes",
+  "commentaire": "Estimations déclarées par Hajar JELTHI. Dépassements : spécification de 28 points, algorithmique de 37 points et code de 18 points.",
+  "axes": [
+    { "nom": "Code",          "niveau": "bas",  "ia": 88, "plafond": 70 },
+    { "nom": "Tests",         "niveau": "bas",  "ia": 98, "plafond": 100 },
+    { "nom": "CI/CD",         "niveau": "bas",  "ia": 80, "plafond": 80 },
+    { "nom": "Rédaction",     "niveau": "bas",  "ia": 58, "plafond": 70 },
+    { "nom": "Débogage",      "niveau": "bas",  "ia": 60, "plafond": 60 },
+    { "nom": "Validation",    "niveau": "haut", "ia": 19, "plafond": 20 },
+    { "nom": "Algorithmique", "niveau": "haut", "ia": 77, "plafond": 40 },
+    { "nom": "Spécification", "niveau": "haut", "ia": 78, "plafond": 50 },
+    { "nom": "Conception",    "niveau": "haut", "ia": 30, "plafond": 30 },
+    { "nom": "Idéation",      "niveau": "haut", "ia": 17, "plafond": 30 }
+  ]
+}
