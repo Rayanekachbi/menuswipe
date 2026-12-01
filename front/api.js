@@ -31,3 +31,17 @@ export const genererApercu = (id, demande) => envoyer('POST', `/utilisateurs/${i
 export const validerMenu = (id, menu) => envoyer('PUT', `/utilisateurs/${id}/menu`, menu);
 export const menu = (id) => appeler(`/utilisateurs/${id}/menu`);
 export const listeCourses = (id) => appeler(`/utilisateurs/${id}/menu/liste-courses`);
+
+// F1 : propositions et réactions
+export const proposerRecette = (id) =>
+  appeler(
+    `/utilisateurs/${encodeURIComponent(id)}/propositions`,
+    { method: 'POST' }
+  );
+
+export const enregistrerReaction = (id, propositionId, type) =>
+  envoyer(
+    'POST',
+    `/utilisateurs/${encodeURIComponent(id)}/propositions/${encodeURIComponent(propositionId)}/reactions`,
+    { type }
+  );
