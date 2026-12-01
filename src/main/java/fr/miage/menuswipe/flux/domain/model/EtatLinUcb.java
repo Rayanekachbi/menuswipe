@@ -50,7 +50,99 @@ public final class EtatLinUcb {
         this.a = a;
         this.b = b;
     }
+        /** Reconstruit un état sauvegardé, sans réinitialiser son apprentissage. */
+    public static EtatLinUcb restaurer(
+            String versionDictionnaire,
+            double[][] matriceA,
+            double[] vecteurB
+    ) {
+        if (versionDictionnaire == null || versionDictionnaire.isBlank()) {
+            throw new IllegalArgumentException(
+                    "La version du dictionnaire est obligatoire."
+            );
+        }
 
+        if (matriceA == null || vecteurB == null || vecteurB.length < 3
+                || matriceA.length != vecteurB.length) {
+            throw new IllegalArgumentException(
+                    "Les dimensions de A et b sont invalides."
+            );
+        }
+
+        int taille = vecteurB.length;
+        double[][] copieA = new double[taille][];
+        double[] copieB = vecteurB.clone();
+
+        for (int i = 0; i < taille; i++) {
+            if (matriceA[i] == null || matriceA[i].length != taille) {
+                throw new IllegalArgumentException(
+                        "La matrice A doit être carrée."
+                );
+            }
+
+            copieA[i] = matriceA[i].clone();
+
+            if (!Double.isFinite(copieB[i])) {
+                throw new IllegalArgumentException(
+                        "Le vecteur b doit contenir des nombres finis."
+                );
+            }
+
+            for (double valeur : copieA[i]) {
+                if (!Double.isFinite(valeur)) {
+                    throw new IllegalArgumentException(
+                            "La matrice A doit contenir des nombres finis."
+                    );
+                }
+            }
+        }
+
+        for (int i = 0; i < taille; i++) {
+            for (int j = 0; j < i; j++) {
+                if (copieA[i][j] != copieA[j][i]) {
+                    throw new IllegalArgumentException(
+                            "La matrice A doit être symétrique."
+                    );
+                }
+            }
+        }
+
+        verifierMatriceDefiniePositive(copieA);
+
+        return new EtatLinUcb(versionDictionnaire, copieA, copieB);
+    }
+
+    /** Vérification de validité par Cholesky, comme dans le calculateur existant. */
+    private static void verifierMatriceDefiniePositive(double[][] matrice) {
+        int taille = matrice.length;
+        double[][] l = new double[taille][taille];
+
+        for (int i = 0; i < taille; i++) {
+            for (int j = 0; j <= i; j++) {
+                double valeur = matrice[i][j];
+
+                for (int k = 0; k < j; k++) {
+                    valeur -= l[i][k] * l[j][k];
+                }
+
+                if (!Double.isFinite(valeur) || (i == j && valeur <= 0)) {
+                    throw new IllegalArgumentException(
+                            "La matrice A ne permet pas une factorisation de Cholesky valide."
+                    );
+                }
+
+                l[i][j] = i == j
+                        ? Math.sqrt(valeur)
+                        : valeur / l[j][j];
+
+                if (!Double.isFinite(l[i][j])) {
+                    throw new IllegalArgumentException(
+                            "La matrice A dépasse les limites numériques."
+                    );
+                }
+            }
+        }
+    }
     public EtatLinUcb apresReaction(
             VecteurCaracteristiques caracteristiques,
             TypeReaction reaction
