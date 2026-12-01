@@ -10,7 +10,7 @@ public interface PreferencesUtilisateur {
     /** Recettes dont la dernière réaction de l'utilisateur est « J'aime ». */
     List<Long> recettesAimees(long utilisateurId);
 
-    /** Recettes auxquelles l'utilisateur n'a jamais réagi. */
+    /** Recettes jamais présentées à l'utilisateur, même sans réaction. */
     List<Long> recettesJamaisSwipees(long utilisateurId);
 
     /** Utilité de chaque recette demandée, dans [0 ; 1], sans bonus d'exploration, en un seul appel. */
