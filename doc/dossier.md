@@ -1,9 +1,9 @@
 ---
 title: "MenuSwipe"
-subtitle: "Dossier de projet — M1 MIAGE Apprentissage — v0.1.0"
+subtitle: "Dossier de projet — M1 MIAGE Apprentissage — v0.2.0 — préparation"
 author:
   - Hajar JELTHI, Rayane KACHBI
-date: "1 décembre 2026"
+date: "7 décembre 2026"
 ---
 
 <!--
@@ -67,7 +67,7 @@ Les affectations et les dates ci-dessous correspondent au calendrier prévisionn
 | Version prévisionnelle | Hajar JELTHI | Rayane KACHBI |
 |---|---|---|
 | **v0.1.0** — 24 novembre | **F1 — Flux adaptatif de recettes.** Proposition de recettes une à une, apprentissage à partir des réactions « J'aime » / « Passer » et du contexte des recettes aimées sur les sept derniers jours. Algorithme : LinUCB, avec un modèle par utilisateur. | **F2 — Composition du menu.** Sélection de 1 à 14 repas parmi les recettes aimées dans F1, afin de maximiser le plaisir de manger des repas à son goût tout en minimisant le gaspillage des restes, puis calcul de la liste de courses. Algorithme : branch-and-bound. |
-| **v0.2.0** — 8 décembre | *À redéfinir.* | *À redéfinir.* |
+| **v0.2.0** — 8 décembre | **F3 — Comparaison des recettes aimées selon une priorité carbone ou saison.** Écran séparé ; calcul des indicateurs, sélection et classement des alternatives ; menu inchangé.| *À redéfinir.* |
 | **v1.0.0** — 19 janvier | *À redéfinir.* | *À redéfinir.* |
 
 Les bilans de réalisation figurent dans les sections [F1](#f1) et [F2](#f2). F1 et F2 sont intégrées dans `develop`, et leur liaison a été vérifiée dans l'application lancée.
@@ -426,3 +426,441 @@ L'IA a proposé les options et la borne du branch-and-bound. Elle a rédigé la 
 Plusieurs axes dépassent leur plafond, en particulier l'algorithmique, avec 80 % pour un plafond de 40 %, et la spécification, avec 70 % pour un plafond de 50 %. Le responsable explique cette assistance importante par le peu de temps disponible et par l'utilisation d'outils et d'algorithmes qui lui étaient encore peu familiers. Cette première version repose donc largement sur l'assistance de l'IA pour ces tâches.
 
 ![Part IA par compétence pour F2](part-ia/F2-composition-menu.svg){.araignee}
+
+
+# Préparation de la livraison v0.2.0 {.partie}
+
+# F3 — Choisir une recette alternative : priorité à l’empreinte carbone ou aux ingrédients de saison (Hajar) {#f3}
+
+**Responsable :** Hajar JELTHI (`@Hajar-JLT23`).
+
+**État :** fonctionnalité développée sur la branche
+`feature/f3-alternatives-carbone-saison`.
+Les tests et le parcours manuel décrits ci-dessous ont été exécutés.
+L’intégration à la version commune et la préparation de la livraison
+restent à finaliser.
+
+## Besoin et scénario utilisateur
+
+L’utilisateur souhaite comparer des recettes qu’il aime déjà
+pour décider quoi cuisiner en tenant compte du carbone
+ou des ingrédients de saison.
+
+Effectuer cette comparaison à la main demande de retrouver
+les ingrédients, de convertir leurs quantités, de calculer
+leurs contributions carbone et de consulter un calendrier de saison.
+
+F3 réalise ces traitements et explique les résultats.
+
+*En tant qu’utilisateur, je souhaite comparer une recette aimée
+avec mes autres recettes aimées, selon le carbone ou la saison,
+afin de choisir quoi cuisiner en comprenant les différences.*
+
+Dans l’écran « Comparer mes recettes », l’utilisateur :
+
+1. sélectionne une recette de départ ;
+2. choisit une priorité ;
+3. clique sur « Comparer » ;
+4. consulte les alternatives et leurs différences
+   avec la recette de départ.
+
+La priorité est soit « moins de carbone par portion »,
+soit « davantage d’ingrédients de saison ».
+
+Les deux indicateurs restent affichés lorsqu’ils sont disponibles.
+Une alternative peut améliorer la priorité choisie tout en étant
+moins favorable sur l’autre indicateur.
+
+L’utilisateur reste libre de conserver sa recette initiale.
+
+## Articulation avec F1 et F2
+
+La recette de départ et les alternatives proviennent
+des recettes aimées dans F1. Une recette est considérée
+comme aimée lorsque sa dernière réaction est « J’aime ».
+
+F3 consulte les préférences et le catalogue par les interfaces
+des modules existants.
+
+Elle fonctionne dans un écran séparé, sans nécessiter
+la création d’un menu.
+
+Consulter une alternative ne modifie ni les réactions de F1,
+ni son apprentissage, ni le menu de F2.
+Cette version ne propose pas de remplacement automatique
+d’une recette dans le menu.
+
+Contrairement à la génération du menu dans F2,
+F3 n’exige pas quinze recettes aimées.
+Avec une seule recette aimée, ses indicateurs sont consultables,
+mais aucune autre recette ne peut être proposée.
+
+## Calculs et sélection des alternatives
+
+### Carbone estimé par portion
+
+Les quantités sont converties en kilogrammes.
+Pour chaque ingrédient, la masse est multipliée
+par son facteur carbone.
+
+Les contributions sont additionnées, puis divisées
+par le nombre de portions de la recette :
+
+    Carbone par portion =
+    somme des masses en kg × facteurs correspondants
+    ÷ nombre de portions
+
+Dans cette formule, chaque masse est multipliée
+par le facteur de son propre ingrédient avant la somme.
+
+Le résultat est exprimé en kg CO2e par portion.
+Il s’agit d’une estimation liée aux références retenues,
+pas d’une mesure exacte du plat réellement préparé.
+
+### Proportion d’ingrédients de saison
+
+Le calcul concerne les fruits et légumes frais
+du périmètre retenu.
+
+Chaque ingrédient distinct concerné compte une fois,
+sans pondération par son poids :
+
+    Pourcentage de saison =
+    nombre d’ingrédients concernés qui sont de saison
+    ÷ nombre total d’ingrédients concernés
+    × 100
+
+Par exemple, deux ingrédients de saison sur trois
+correspondent à environ 66,7 %.
+
+Les ingrédients explicitement hors du périmètre,
+comme les pâtes ou le fromage, ne sont pas comptés
+comme des ingrédients hors saison.
+
+Le mois courant est déterminé dans le fuseau `Europe/Paris`
+et affiché dans l’interface.
+
+### Règles de sélection
+
+Pour la priorité carbone, une alternative doit avoir
+une estimation strictement inférieure à celle de la référence.
+Les résultats sont classés par carbone croissant.
+
+Pour la priorité saison, une alternative doit avoir
+une proportion strictement supérieure à celle de la référence.
+Les résultats sont classés par proportion décroissante.
+
+La référence est toujours exclue des alternatives.
+En cas d’égalité entre alternatives, leur identifiant numérique
+croissant détermine un ordre stable.
+
+La sélection utilise les valeurs avant les arrondis d’affichage.
+
+Le traitement repose sur des calculs, un filtrage et un tri.
+Il n’utilise pas d’algorithme de Pareto et ne combine pas
+les deux indicateurs dans une note globale.
+
+### Complexité
+
+Pour R recettes aimées et L lignes d’ingrédients,
+le traitement métier demande un temps de l’ordre de :
+
+    O(L + R log R)
+
+La mémoire utilisée est de l’ordre de :
+
+    O(R + L)
+
+Ces estimations supposent des recherches par identifiant
+de coût moyen constant et des opérations numériques de coût borné.
+Elles ne constituent pas une mesure de durée et n’estiment
+pas les temps réseau ou les accès SQL.
+
+## Données, sources et informations manquantes
+
+Les sources ont des rôles distincts.
+
+| Source | Rôle dans F3 |
+|---|---|
+| AGRIBALYSE v3.2, ADEME | Facteurs carbone en kg CO2e par kg d’aliment |
+| Calendrier ADEME, référence 011910, septembre 2022 | Mois de saison |
+| Fichier canadien sur les éléments nutritifs, références FCEN 2015 utilisées | Conversion de certaines pièces et de certains volumes en masses |
+
+Le FCEN ne fournit donc pas les facteurs carbone.
+Il permet, par exemple, d’associer une masse de référence
+à une tomate comptée à l’unité.
+
+Les conversions restent des hypothèses de calibre.
+Elles ne représentent pas nécessairement les produits réellement
+achetés par l’utilisateur.
+
+Les correspondances, les versions et les liens des sources
+sont conservés avec les références.
+La fiche F3 explique également le choix du FCEN
+et la référence française CTIFL examinée pour la tomate.
+
+Les références sont enregistrées dans la base.
+Aucun appel à un site externe n’est nécessaire
+pendant une comparaison.
+
+### Traitement des informations manquantes
+
+Si un facteur ou une conversion indispensable manque,
+le carbone de toute la recette est indiqué comme indisponible.
+Une somme partielle n’est pas présentée comme un résultat complet.
+
+Pour la saison, trois situations sont distinguées :
+
+- **0 % :** les données sont connues, mais aucun ingrédient
+  concerné n’est de saison ;
+- **non applicable :** aucun ingrédient n’entre dans le périmètre ;
+- **indisponible :** une information nécessaire manque.
+
+Une absence de données n’est jamais transformée en zéro.
+
+L’absence du second indicateur ne bloque pas une comparaison
+possible sur la priorité choisie. Par exemple, une recette
+peut être proposée pour sa saison même si son carbone
+est indisponible.
+
+## Réalisation dans les quatre couches
+
+### Base de données
+
+La migration `V7__comparaison_recettes.sql` ajoute :
+
+- `comparaison_reference`, pour les facteurs, les conversions,
+  les statuts et les sources ;
+- `comparaison_mois_saison`, pour les mois documentés.
+
+Les contraintes contrôlent notamment les valeurs numériques,
+les sources exigées, les mois autorisés et l’absence de doublons.
+
+Le script `R__references_f3.sql` renseigne les références
+du catalogue de démonstration avec le profil `demo`.
+
+### Back Java
+
+Le module `comparaison` sépare les responsabilités :
+
+- `CalculateurCarbone` calcule le carbone par portion ;
+- `CalculateurSaison` calcule le statut et la proportion de saison ;
+- `SelectionneurAlternatives` filtre et classe les recettes ;
+- `ServiceComparaison` rassemble les préférences, le catalogue
+  et les références ;
+- les adaptateurs assurent les lectures en base et les échanges HTTP.
+
+Les calculs du domaine restent indépendants de Spring,
+de la base et de l’écran.
+
+### API REST
+
+Les deux points d’accès sont :
+
+    GET /api/v1/utilisateurs/{utilisateurId}/comparaisons/recettes
+
+    GET /api/v1/utilisateurs/{utilisateurId}/comparaisons/recettes/{recetteId}/alternatives?priorite=CARBONE
+
+La priorité peut être `CARBONE` ou `SAISON`.
+
+Les réponses distinguent un critère indisponible
+d’une comparaison possible sans alternative trouvée.
+
+Les codes prévus sont :
+
+- 200 pour une consultation traitée ;
+- 400 pour une demande invalide ;
+- 404 pour un utilisateur inconnu ou une référence absente
+  des recettes aimées disponibles.
+
+Les erreurs utilisent le format `application/problem+json`.
+Les routes sont documentées dans OpenAPI.
+
+### Front
+
+L’écran « Comparer mes recettes » reprend la présentation
+du front existant.
+
+Il propose la sélection de la référence et de la priorité,
+le lancement de la comparaison, les résultats,
+les différences et les explications des indicateurs.
+
+Il gère aussi le chargement, l’absence de recettes,
+les résultats vides et les erreurs.
+
+Le front consomme l’API sans accès direct à la base.
+
+## Tests et vérification
+
+### Tests automatisés
+
+La version examinée comprend 74 tests propres à F3 :
+
+| Catégorie | Nombre | Principaux éléments vérifiés |
+|---|---:|---|
+| Domaine | 36 | Calculs, conversions, saison, sélection, égalités et données manquantes |
+| Service | 10 | Assemblage des données, recettes aimées par utilisateur et mois de Paris |
+| Persistance | 10 | Lecture des références, sources, mois et contraintes |
+| Données de démonstration | 7 | Chargement, calculs attendus et absence de doublons |
+| API REST | 11 | Réponses, erreurs, OpenAPI et conservation du menu et des réactions |
+| **Total F3** | **74** | **46 tests unitaires et 28 tests d’intégration** |
+
+Les rapports des tests F3 vérifiés indiquent zéro échec,
+zéro erreur et zéro test ignoré.
+
+Ce total n’inclut pas les tests d’architecture
+ni les tests des autres fonctionnalités.
+
+La commande `.\gradlew.bat build` a également terminé
+avec `BUILD SUCCESSFUL` pendant le développement.
+
+Le pourcentage de couverture F3 reste à relever dans le rapport
+correspondant à la version livrée. Il n’est pas déduit
+du nombre de tests ou du succès du build.
+
+### Vérifications manuelles
+
+Le parcours a été essayé dans l’application lancée avec Docker :
+
+- comparaison selon le carbone ;
+- comparaison selon la saison ;
+- affichage des deux indicateurs et de leurs différences ;
+- affichage d’un carbone indisponible ;
+- affichage d’une saison non applicable ;
+- conservation du menu après comparaison et actualisation.
+
+Ces résultats concernent les états testés.
+La version commune devra être vérifiée après intégration.
+
+## Limites
+
+Les résultats dépendent des références, des correspondances
+entre aliments et des conversions.
+
+L’origine réelle, le calibre et le mode de production
+des produits achetés ne sont pas connus.
+La cuisson propre à chaque recette n’est pas calculée séparément.
+
+La saison compte les ingrédients distincts concernés,
+sans pondération par leur poids.
+
+Les alternatives sont des recettes aimées,
+mais pas nécessairement des plats similaires.
+La comparaison ne tient pas compte des calories,
+du prix ou du temps de préparation.
+
+Certaines données restent absentes :
+facteurs carbone des champignons et de la ricotta,
+certaines conversions de quantité et calendrier
+de la pomme de terre.
+
+Un nouvel ingrédient nécessite une référence adaptée.
+L’application signale les informations manquantes.
+
+Le front utilise l’utilisateur de démonstration.
+F3 n’ajoute pas de système d’authentification.
+
+## Part IA / part humaine
+
+### Ma contribution
+
+J’ai choisi et précisé le fonctionnement de F3,
+notamment l’utilisation des recettes aimées,
+le choix d’une priorité et l’écran séparé du menu.
+
+Avant d’intégrer les fichiers proposés, je demandais
+des explications sur leur rôle, leur fonctionnement
+et les choix effectués.
+
+Mon travail ne se limitait donc pas à copier les fichiers :
+je cherchais à comprendre comment ils fonctionnaient ensemble
+dans l’application et j’apportais des modifications ponctuelles.
+
+J’ai également échangé avec mon binôme, intégré les fichiers,
+exécuté les commandes et les tests, puis vérifié
+le parcours dans l’application.
+
+Je distingue mon travail de compréhension, d’adaptation
+et de vérification de la rédaction initiale des fichiers,
+largement assistée par l’IA.
+
+### Assistance de ChatGPT
+
+ChatGPT a contribué à la formalisation des règles,
+à la recherche et à l’explication des références,
+à la production d’une part importante du code et des tests,
+au débogage et à la rédaction de la documentation.
+
+L’assistance algorithmique concerne les calculs des indicateurs,
+le filtrage et le classement. L’absence de Pareto ne signifie
+pas une absence de traitement algorithmique.
+
+La configuration CI/CD existante est réutilisée.
+L’estimation sur cet axe concerne l’assistance déclarée
+pour le travail lié à F3 ; elle ne signifie pas qu’une nouvelle
+chaîne CI/CD a été entièrement développée pour cette fonctionnalité.
+
+### Estimations déclarées
+
+Les valeurs suivantes sont mes estimations personnelles.
+Elles ne résultent pas d’une mesure automatique.
+
+Elles décrivent la contribution estimée à chaque activité,
+pas une note de compréhension ou de maîtrise.
+
+Pour F3, les plafonds reprennent ceux du modèle de fiche fourni.
+Les déclarations historiques de F1 et F2 conservent
+leurs plafonds propres, indiqués dans leurs bilans.
+
+| Compétence | Part IA | Plafond |
+|---|---|---|
+| Idéation | 10 % | 30 % |
+| Conception | 30 % | 30 % |
+| Spécification | 79 % | 40 % |
+| Algorithmique | 65 % | 30 % |
+| Validation | 15 % | 20 % |
+| Code | 89 % | 70 % |
+| Tests | 89 % | 60 % |
+| CI/CD | 89 % | 80 % |
+| Rédaction | 68 % | 70 % |
+| Débogage | 60 % | 70 % |
+
+### Dépassements et explications
+
+Cinq estimations dépassent les plafonds retenus pour F3 :
+
+- **Spécification : 39 points, soit 79 − 40.**
+  L’assistance a été importante pour formaliser les règles,
+  les cas particuliers et les réponses API.
+
+- **Algorithmique : 35 points, soit 65 − 30.**
+  ChatGPT a contribué à définir et écrire les calculs,
+  le filtrage, les comparaisons et le classement.
+
+- **Code : 19 points, soit 89 − 70.**
+  Une grande partie des fichiers a été proposée avec assistance,
+  puis étudiée, intégrée et ponctuellement modifiée.
+
+- **Tests : 29 points, soit 89 − 60.**
+  L’assistance a porté sur les cas à couvrir et la rédaction
+  d’une grande partie des tests.
+
+- **CI/CD : 9 points, soit 89 − 80.**
+  L’estimation déclarée traduit une forte assistance
+  pour les opérations concernées, dans le cadre
+  de la configuration existante.
+
+Mes demandes d’explication et mes vérifications personnelles
+sont prises en compte sans masquer cette assistance.
+
+L’exécution des tests et la vérification de l’application
+sont distinguées de la production des fichiers de tests.
+
+![Part IA par compétence pour F3](part-ia/F3-alternatives-carbone-saison.svg){.araignee}
+
+## Fiche détaillée
+
+Les règles, les exemples de calcul, les références précises,
+les invariants et les tests sont détaillés dans la fiche :
+
+[F3 — Choisir une recette alternative : priorité carbone ou saison](features/v0.2.0-F3-alternatives-carbone-saison.md).

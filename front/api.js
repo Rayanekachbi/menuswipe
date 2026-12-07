@@ -45,3 +45,13 @@ export const enregistrerReaction = (id, propositionId, type) =>
     `/utilisateurs/${encodeURIComponent(id)}/propositions/${encodeURIComponent(propositionId)}/reactions`,
     { type }
   );
+  // F3 : consultations en lecture seule.
+export const recettesComparables = (id, signal) => appeler(
+  `/utilisateurs/${encodeURIComponent(id)}/comparaisons/recettes`,
+  { signal, cache: 'no-store' }
+);
+
+export const comparerRecettes = (id, recetteId, priorite, signal) => appeler(
+  `/utilisateurs/${encodeURIComponent(id)}/comparaisons/recettes/${encodeURIComponent(recetteId)}/alternatives?priorite=${encodeURIComponent(priorite)}`,
+  { signal, cache: 'no-store' }
+);
