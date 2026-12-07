@@ -17,6 +17,7 @@
     <nav>
       <a href="#/flux" data-lien="flux">Découvrir</a>
       <a href="#/menu" data-lien="menu">Mon menu</a>
+      <a href="#/comparaison" data-lien="comparaison">Comparer mes recettes</a>
     </nav>
     <p id="version" class="discret"></p>
   </header>
@@ -119,6 +120,92 @@
 
       <h3>Liste de courses</h3>
       <div id="liste-courses" class="carte"></div>
+    </section>
+        <!-- F3 : comparaison des recettes aimees -->
+    <section data-page="comparaison" hidden aria-labelledby="titre-comparaison">
+      <h2 id="titre-comparaison">Comparer mes recettes</h2>
+
+      <p>
+        Choisis une recette aimée et ta priorité. Tu verras les différences
+        sur le carbone et la saison pour chaque alternative.
+      </p>
+      <p class="discret">
+        Une alternative peut être moins favorable sur l’autre critère.
+        Tu restes libre de garder ta recette. Ton menu reste inchangé.
+      </p>
+
+      <button id="comparaison-actualiser" type="button" class="secondaire">
+        Actualiser mes recettes aimées
+      </button>
+
+      <p id="comparaison-statut" role="status" aria-live="polite"></p>
+      <p id="comparaison-erreur" class="erreur" role="alert"></p>
+
+      <p id="comparaison-vide" hidden>
+        Tu n’as pas encore de recette aimée disponible.
+        <a href="#/flux">Découvrir des recettes</a>
+      </p>
+
+      <form id="comparaison-formulaire" class="carte" hidden>
+        <div class="champs">
+          <label for="comparaison-recette">
+            Ma recette de départ
+            <select id="comparaison-recette" required></select>
+          </label>
+
+          <label for="comparaison-priorite">
+            Ma priorité
+            <select id="comparaison-priorite">
+              <option value="CARBONE">Moins de carbone par portion</option>
+              <option value="SAISON">Davantage d’ingrédients de saison</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="comparaison-comparer" type="submit">Comparer</button>
+        </div>
+      </form>
+
+      <p id="comparaison-mois" class="discret"></p>
+      <div id="comparaison-reference"></div>
+      <div id="comparaison-resultats"></div>
+
+      <details class="carte comparaison-explications">
+        <summary>Comprendre les indicateurs</summary>
+
+        <p>
+          <strong>Carbone :</strong> estimation en kg CO₂e par portion,
+          calculée à partir des quantités et des facteurs des ingrédients.
+          Les masses des ingrédients comptés en pièces reposent sur des
+          hypothèses de calibre.
+        </p>
+
+        <p>
+          <strong>Saison :</strong> proportion de fruits et légumes frais
+          distincts qui sont de saison selon le calendrier retenu, sans
+          pondération par leur poids. Le mois utilisé est celui de Paris.
+        </p>
+
+        <p>
+          « Indisponible » signifie qu’une donnée nécessaire manque.
+          « Non applicable » signifie qu’aucun ingrédient ne relève du
+          calcul de saison. Les valeurs affichées sont arrondies ;
+          la sélection utilise les valeurs du serveur.
+        </p>
+
+        <p class="discret">
+          Références :
+          <a href="https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-synthese"
+             target="_blank" rel="noopener noreferrer">AGRIBALYSE v3.2</a>,
+          <a href="https://librairie.ademe.fr/index.php?controller=attachment&amp;id_attachment=6732"
+             target="_blank" rel="noopener noreferrer">calendrier ADEME</a>
+          et
+          <a href="https://aliments-nutrition.canada.ca/cnf-fce/"
+             target="_blank" rel="noopener noreferrer">FCEN 2015 pour les masses</a>.
+          Les correspondances détaillées sont documentées dans la fiche F3.
+        </p>
+      </details>
     </section>
   </main>
 

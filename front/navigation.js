@@ -1,5 +1,5 @@
 // Navigation entre les pages sans rechargement du document.
-const PAGES = ['flux', 'menu'];
+const PAGES = ['flux', 'menu', 'comparaison'];
 const PAGE_PAR_DEFAUT = 'flux';
 
 export function demarrerNavigation() {
