@@ -39,6 +39,17 @@ export const proposerRecette = (id) =>
     { method: 'POST' }
   );
 
+// F4 : étiquettes d'une recette, import des recettes d'un site et suivi de l'import
+export const etiquettes = (recetteId) => appeler(`/recettes/${encodeURIComponent(recetteId)}/etiquettes`);
+export const lancerImport = (site) => envoyer('POST', '/imports', { site });
+export const suiviImport = (importId) => appeler(`/imports/${encodeURIComponent(importId)}`);
+// F4 : repartir de zéro, pour son profil (propositions F1 et menu F2) ou pour tout le catalogue importé
+export async function reinitialiserProfil(id) {
+  await appeler(`/utilisateurs/${encodeURIComponent(id)}/propositions`, { method: 'DELETE' });
+  await appeler(`/utilisateurs/${encodeURIComponent(id)}/menu`, { method: 'DELETE' });
+}
+export const supprimerRecettesImportees = () => appeler('/imports', { method: 'DELETE' });
+
 export const enregistrerReaction = (id, propositionId, type) =>
   envoyer(
     'POST',

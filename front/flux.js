@@ -13,6 +13,10 @@ export function initialiserFlux() {
   const passer = document.getElementById('flux-passer');
   const charger = document.getElementById('flux-charger');
   const reessayer = document.getElementById('flux-reessayer');
+  const pastilles = document.getElementById('flux-pastilles');
+  const pastillePrix = document.getElementById('flux-pastille-prix');
+  const pastilleHealthy = document.getElementById('flux-pastille-healthy');
+  const photo = document.getElementById('flux-photo');
 
   let proposition = null;
   let enCours = false;
@@ -67,6 +71,71 @@ export function initialiserFlux() {
     }
 
     proposition = donnees;
+    void afficherEtiquettesEtPhoto(donnees.recette.recetteId);
+  }
+
+  // F4 : une pastille par niveau connu ; un niveau inconnu (Laya abstenu ou indisponible) n'en donne aucune
+  const PASTILLES_PRIX = {
+    1: { texte: '$', titre: 'Recette abordable' },
+    2: { texte: '$$', titre: 'Recette de prix moyen' },
+    3: { texte: '$$$', titre: 'Recette chère' },
+  };
+  const PASTILLES_SANTE = {
+    1: { texte: 'gourmand', titre: 'Recette gourmande' },
+    2: { texte: 'équilibré', titre: 'Recette équilibrée' },
+    3: { texte: 'healthy', titre: 'Recette healthy' },
+  };
+
+  function afficherPastille(pastille, descriptions, niveau) {
+    const description = descriptions[niveau];
+
+    pastille.hidden = description === undefined;
+    if (description === undefined) return;
+
+    pastille.textContent = description.texte;
+    pastille.title = `${description.titre} (indication posée à l'import)`;
+    pastille.dataset.niveau = String(niveau);
+  }
+
+  // F4 : une photo absente, d'une adresse non web ou qui ne charge pas laisse la carte sans photo
+  photo.addEventListener('error', () => {
+    photo.hidden = true;
+  });
+
+  function afficherPhoto(adresse) {
+    photo.hidden = true;
+    photo.removeAttribute('src');
+    if (!adresse) return;
+
+    try {
+      const url = new URL(adresse);
+
+      if (url.protocol === 'https:' || url.protocol === 'http:') {
+        photo.src = url.href;
+        photo.hidden = false;
+      }
+    } catch {
+      // une adresse invalide laisse simplement la carte sans photo
+    }
+  }
+
+  async function afficherEtiquettesEtPhoto(recetteId) {
+    pastilles.hidden = true;
+    afficherPhoto(null);
+
+    try {
+      const etiquettes = await api.etiquettes(recetteId);
+
+      // la recette a pu changer pendant l'appel : on n'affiche que les pastilles de la recette visible
+      if (proposition?.recette?.recetteId !== recetteId) return;
+
+      afficherPhoto(etiquettes.photo);
+      afficherPastille(pastillePrix, PASTILLES_PRIX, etiquettes.niveauPrix);
+      afficherPastille(pastilleHealthy, PASTILLES_SANTE, etiquettes.niveauHealthy);
+      pastilles.hidden = pastillePrix.hidden && pastilleHealthy.hidden;
+    } catch {
+      // sans étiquettes, la recette reste proposée, simplement sans pastille
+    }
   }
 
   async function chargerProposition(message = '') {
@@ -185,6 +254,16 @@ export function initialiserFlux() {
       void chargerProposition();
     }
   }
+
+  // F4 : après une réinitialisation, la proposition affichée n'existe plus : on en demande une autre
+  document.addEventListener('reinitialisation', () => {
+    proposition = null;
+    typeEnAttente = null;
+    actualiserBoutons();
+    if (initialise) {
+      void chargerProposition();
+    }
+  });
 
   actualiserBoutons();
 

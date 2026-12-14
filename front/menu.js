@@ -5,7 +5,10 @@ import { $, echapper, signalerErreur, tenter } from './commun.js';
 const UTILISATEUR = api.UTILISATEUR_DEMO;
 const STATUT_INTROUVABLE = 404;
 const STATUT_CONFLIT = 409;
-const UNITES = { G: 'g', ML: 'ml', PIECE: '' };
+// pincée et cuillères : unités des recettes importées (F4)
+const UNITES = {
+  G: 'g', ML: 'ml', PIECE: '', PINCEE: 'pincée', CUILLERE_CAFE: 'c. à café', CUILLERE_SOUPE: 'c. à soupe',
+};
 
 let proposition = null;
 
@@ -15,6 +18,12 @@ export async function initialiserMenu() {
     if (evenement.target.id === 'valider') {
       valider();
     }
+  });
+  // F4 : une réinitialisation efface le menu validé, et l'aperçu peut citer des recettes supprimées
+  document.addEventListener('reinitialisation', () => {
+    proposition = null;
+    $('#proposition').innerHTML = '';
+    afficherMenuValide();
   });
   await tenter(async () => {
     const { nombrePersonnes } = await api.utilisateur(UTILISATEUR);
@@ -115,6 +124,10 @@ function afficherListeCourses(liste) {
     </table>`;
 }
 
-const quantite = (valeur, unite) => `${valeur} ${UNITES[unite] ?? ''}`.trim();
+const quantite = (valeur, unite) => {
+  const libelle = UNITES[unite] ?? '';
+  const accorde = unite === 'PINCEE' && valeur > 1 ? `${libelle}s` : libelle;
+  return `${valeur} ${accorde}`.trim();
+};
 
 const nombre = (valeur) => valeur.toLocaleString('fr-FR', { maximumFractionDigits: 2 });

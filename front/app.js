@@ -4,10 +4,14 @@ import { $, tenter } from './commun.js';
 import { demarrerNavigation } from './navigation.js';
 import { initialiserMenu } from './menu.js';
 import { initialiserFlux } from './flux.js';
+import { initialiserImport } from './import.js';
+import { initialiserReinitialisation } from './reinitialisation.js';
 
 demarrerNavigation();
 initialiserMenu();
 initialiserFlux();
+initialiserImport();
+initialiserReinitialisation();
 
 tenter(async () => {
   const { name, version } = await api.info();

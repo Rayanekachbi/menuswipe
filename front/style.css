@@ -75,3 +75,25 @@ th { font-size: 13px; color: var(--texte-doux); font-weight: 600; }
 .discret { color: var(--texte-doux); font-size: 13px; }
 .erreur { margin: 8px 24px; color: var(--terracotta); font-weight: 600; }
 .erreur:empty { display: none; }
+
+/* F4 : photo du plat en tête de carte */
+.carte-photo { display: block; width: 100%; height: 220px; margin: 0 0 12px; object-fit: cover; border-radius: 12px;
+  background: var(--peche); }
+.carte-photo[hidden] { display: none; }
+
+/* F4 : pastilles de prix et de santé au-dessus du nom de la recette, une couleur par niveau */
+.pastilles { display: flex; gap: 6px; margin: 0 0 4px; }
+.pastille { padding: 2px 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; border-radius: 10px; }
+.pastille-prix { color: var(--brun); background: #F2D49B; }
+.pastille-prix[data-niveau="1"] { background: #F8EBCF; }
+.pastille-prix[data-niveau="3"] { background: #E8B655; }
+.pastille-sante[data-niveau="1"] { color: var(--blanc); background: var(--terracotta); }
+.pastille-sante[data-niveau="2"] { color: var(--brun); background: var(--beige); }
+.pastille-sante[data-niveau="3"] { color: var(--blanc); background: #4F7A52; }
+
+/* F4 : boutons d'import, en bas de la page Découvrir */
+.import, .reinitialisation { margin-top: 32px; }
+.import h3, .reinitialisation h3 { margin-top: 0; }
+button.site { display: inline-flex; align-items: center; gap: 6px; }
+button.site img { width: 16px; height: 16px; }
+#import-suivis p { margin: 8px 0 0; }
