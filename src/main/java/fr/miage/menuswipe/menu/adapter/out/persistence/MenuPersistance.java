@@ -38,4 +38,17 @@ class MenuPersistance implements MenuRepository {
         menus.save(ligne);
         return existant.isPresent();
     }
+
+    @Override
+    @Transactional
+    public void supprimer(long utilisateurId) {
+        menus.supprimerParUtilisateur(utilisateurId);
+    }
+
+    /** Une seule requête « delete from menu » : la base supprime les repas avec leur menu. */
+    @Override
+    @Transactional
+    public void supprimerTous() {
+        menus.deleteAllInBatch();
+    }
 }

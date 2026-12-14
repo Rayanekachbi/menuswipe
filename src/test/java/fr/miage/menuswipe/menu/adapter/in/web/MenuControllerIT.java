@@ -1,5 +1,6 @@
 package fr.miage.menuswipe.menu.adapter.in.web;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.endsWith;
@@ -9,6 +10,7 @@ import static org.hamcrest.Matchers.is;
 import static org.mockito.ArgumentMatchers.anyCollection;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -258,6 +260,41 @@ class MenuControllerIT {
                 .andExpect(jsonPath("$.lignes[?(@.nom == 'Pâtes')].reste").value(200))
                 .andExpect(jsonPath("$.lignes[?(@.nom == 'Oignon')].quantite").value(1))
                 .andExpect(jsonPath("$.lignes[?(@.nom == 'Oignon')].nombrePaquets").doesNotExist());
+    }
+
+    // --- DELETE …/menu ---------------------------------------------------------------------------------------
+
+    @Test
+    void supprimerLeMenuValideRepond204EtLeMenuDevientIntrouvable() throws Exception {
+        valider("{\"recettes\": [2001, 2002], \"nombrePersonnes\": 4}");
+
+        mockMvc.perform(delete(MENU)).andExpect(status().isNoContent());
+
+        mockMvc.perform(get(MENU)).andExpect(status().isNotFound());
+        mockMvc.perform(get(MENU + "/liste-courses")).andExpect(status().isNotFound());
+        assertThat(jdbc.queryForObject("select count(*) from repas", Long.class)).isZero();
+        mockMvc.perform(delete(MENU)).andExpect(status().isNoContent());
+    }
+
+    @Test
+    void supprimerLeMenuDUnUtilisateurInconnuRepond404() throws Exception {
+        mockMvc.perform(delete("/api/v1/utilisateurs/" + INCONNU + "/menu")).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void laListeDeCoursesNeCompteQuePeuDeCuilleres() throws Exception {
+        jdbc.update("insert into ingredient (id, nom, unite) values (3005, 'Huile de tournesol', 'CUILLERE_SOUPE')");
+        jdbc.update("insert into ingredient (id, nom, unite) values (3006, 'Cumin', 'CUILLERE_CAFE')");
+        ligne(CARBONARA, 3005, 4);
+        ligne(CARBONARA, 3006, 1);
+        valider("{\"recettes\": [2001, 2002], \"nombrePersonnes\": 4}");
+
+        mockMvc.perform(get(MENU + "/liste-courses"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.lignes[?(@.nom == 'Huile de tournesol')].unite").value("ML"))
+                .andExpect(jsonPath("$.lignes[?(@.nom == 'Huile de tournesol')].quantite").value(60))
+                .andExpect(jsonPath("$.lignes[?(@.nom == 'Cumin')].unite").value("CUILLERE_CAFE"))
+                .andExpect(jsonPath("$.lignes[?(@.nom == 'Cumin')].quantite").value(1));
     }
 
     @Test

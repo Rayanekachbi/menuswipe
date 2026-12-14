@@ -66,12 +66,18 @@ class EtatApprentissageJpa {
                 etat.versionDictionnaire()
         );
 
-        if (dimension != 0
-                && (dimension != etat.dimension()
-                || versionCaracteristiques != nouvelleVersion)) {
+        if (dimension != 0 && versionCaracteristiques != nouvelleVersion) {
             throw new DataIntegrityViolationException(
-                    "Un changement de dimension ou de version "
+                    "Un changement de version "
                             + "nécessite une migration du modèle."
+            );
+        }
+
+        // F4 : l'état grandit avec le catalogue, mais ne rétrécit jamais.
+        if (etat.dimension() < dimension) {
+            throw new DataIntegrityViolationException(
+                    "L'état d'apprentissage ne peut pas rétrécir : "
+                            + "un ingrédient n'est jamais supprimé du catalogue."
             );
         }
 

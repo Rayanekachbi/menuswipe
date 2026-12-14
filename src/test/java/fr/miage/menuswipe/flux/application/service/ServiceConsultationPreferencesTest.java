@@ -283,15 +283,41 @@ class ServiceConsultationPreferencesTest {
     }
 
     @Test
-    void refuseUneDimensionDeModeleIncompatible() {
+    void agranditUnEtatEnregistreAvantLaCreationDIngredients() {
+        // F4 : l'état ne connaît que 2 des 3 ingrédients ; agrandi, il estime comme un état neuf
         donnees.etats.put(
                 "u1",
                 new EtatLinUcb(VERSION, 4, 1.0)
         );
 
+        assertEquals(
+                service.estimerUtilites("u2", List.of("r1", "r3")),
+                service.estimerUtilites("u1", List.of("r1", "r3"))
+        );
+    }
+
+    @Test
+    void refuseUnEtatPlusGrandQueLeCatalogue() {
+        // un ingrédient n'est jamais supprimé : un état plus grand que le catalogue est incohérent
+        donnees.etats.put(
+                "u1",
+                new EtatLinUcb(VERSION, 6, 1.0)
+        );
+
         assertThrows(
                 IllegalArgumentException.class,
                 () -> service.estimerUtilites("u1", List.of("r1"))
+        );
+    }
+
+    @Test
+    void neRenvoiePasUneRecetteAimeeMiseDeCote() {
+        // F4 : « r-demo » a été aimée, puis rendue inactive ; le catalogue ne la fournit plus
+        donnees.aimees.put("u1", Set.of("r1", "r-demo"));
+
+        assertEquals(
+                Set.of("r1"),
+                service.trouverRecettesAimees("u1")
         );
     }
 

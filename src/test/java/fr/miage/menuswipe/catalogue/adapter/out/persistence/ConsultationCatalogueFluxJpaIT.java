@@ -2,6 +2,7 @@ package fr.miage.menuswipe.catalogue.adapter.out.persistence;
 
 import fr.miage.menuswipe.catalogue.application.port.in.ConsulterCatalogueFlux.FicheRecette;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -68,6 +69,33 @@ class ConsultationCatalogueFluxJpaIT {
                 ),
                 catalogue.fichesRecettes()
         );
+    }
+
+    @Test
+    void neProposeQueLesRecettesActivesMaisRetrouveToutesLesFiches() {
+        sql("insert into ingredient (id, nom, unite) "
+                + "values (2, 'Tomate test', 'G')");
+        sql("insert into recette (id, nom, portions, source) "
+                + "values (7, 'Importée test', 2, 'Marmiton')");
+        sql("insert into recette (id, nom, portions, source, active) "
+                + "values (8, 'Démo test', 1, 'DEMO', false)");
+        sql("insert into recette_ingredient "
+                + "(recette_id, ingredient_id, quantite) values (8, 2, 100)");
+
+        assertEquals(
+                List.of(7L),
+                catalogue.fichesRecettes().stream()
+                        .map(FicheRecette::id)
+                        .toList()
+        );
+        // F4 : une proposition déjà faite sur une recette mise de côté reste affichable
+        assertEquals(
+                Optional.of(new FicheRecette(
+                        8, "Démo test", 1, "DEMO", null, Set.of(2L)
+                )),
+                catalogue.ficheRecette(8)
+        );
+        assertTrue(catalogue.ficheRecette(999).isEmpty());
     }
 
     @Test
