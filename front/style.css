@@ -75,3 +75,44 @@ th { font-size: 13px; color: var(--texte-doux); font-weight: 600; }
 .discret { color: var(--texte-doux); font-size: 13px; }
 .erreur { margin: 8px 24px; color: var(--terracotta); font-weight: 600; }
 .erreur:empty { display: none; }
+/* F3 : comparaison, avec controles utilisables sur petit ecran. */
+nav {
+  flex-wrap: wrap;
+}
+
+[data-page="comparaison"] [hidden] {
+  display: none !important;
+}
+
+[data-page="comparaison"] select {
+  width: 100%;
+  max-width: 100%;
+}
+
+[data-page="comparaison"] .champs > label {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+[data-page="comparaison"] .carte {
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+
+[data-page="comparaison"] .carte h3 {
+  margin-top: 0;
+}
+
+[data-page="comparaison"] .erreur {
+  margin: 12px 0;
+}
+
+[data-page="comparaison"] button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+[data-page="comparaison"] summary {
+  cursor: pointer;
+  font-weight: 600;
+}
