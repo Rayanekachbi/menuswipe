@@ -249,12 +249,12 @@ Depuis la racine du dépôt, nous générons le PDF à partir de `doc/dossier.md
 
 | Feature | Responsable | Algorithme | BD | API | Tests | Couverture |
 |---|---|---|---|---|---|---|
-| F1 Flux adaptatif de recettes | Hajar | LinUCB | `V3__flux_recettes`, `V6__sequence_propositions` | `…/propositions`, `…/propositions/{id}`, `…/propositions/{id}/reactions` | Voir le bilan F1 ; build local réussi | À relever dans le rapport |
+| F1 Flux adaptatif de recettes | Hajar | LinUCB | `V3__flux_recettes`, `V6__sequence_propositions` | `…/propositions`, `…/propositions/{id}`, `…/propositions/{id}/reactions` | 157 tests du module flux | 95,81 % des lignes |
 | F2 Composition du menu | Rayane | branch-and-bound | `V5__menu_courant` | `…/menu`, `…/menu/apercus`, `…/menu/liste-courses` | 164 | 98 % |
 
 Pour lancer l’application, nous utilisons `docker compose up -d --build`. Docker Compose démarre PostgreSQL, le back-end et le front-end.
 
-Les fiches [F1 — Flux adaptatif de recettes](https://github.com/Rayanekachbi/menuswipe/blob/2dc88b938502d6b06a397840e1661656272a3ff3/doc/features/v0.1.0-F1-flux-recettes.md) et [F2 — Composition du menu](https://github.com/Rayanekachbi/menuswipe/blob/2dc88b938502d6b06a397840e1661656272a3ff3/doc/features/v0.1.0-F2-composition-menu.md) détaillent le travail réalisé pour cette première version.
+Les fiches [F1 — Flux adaptatif de recettes](https://github.com/Rayanekachbi/menuswipe/blob/feature/f3-alternatives-carbone-saison/doc/features/v0.1.0-F1-flux-recettes.md) et [F2 — Composition du menu](https://github.com/Rayanekachbi/menuswipe/blob/2dc88b938502d6b06a397840e1661656272a3ff3/doc/features/v0.1.0-F2-composition-menu.md) détaillent le travail réalisé pour cette première version.
 
 Le bilan de F1 porte sur le commit `54e29fd`, intégré à `develop` par la [pull request nº 4](https://github.com/Rayanekachbi/menuswipe/pull/4). Après la fusion, le build sur `develop` a réussi. Les 328 tests exécutés à cette occasion concernent le projet dans son ensemble.
 
@@ -313,7 +313,7 @@ F2 exige au moins **15 recettes distinctes aimées**. Quinze réponses dont cert
 
 Avant le commit `54e29fd`, la commande `.\gradlew.bat build` a donné **BUILD SUCCESSFUL**. Avec Docker et PostgreSQL, j’ai aimé 15 recettes distinctes, puis généré et validé un menu de 3 repas pour 2 personnes avant de consulter la liste de courses.
 
-Les tests d’intégration utilisent H2 en mode PostgreSQL. Il reste à relever dans les rapports le nombre de tests propres à F1 et leur couverture, puis à vérifier la conservation du modèle après un redémarrage manuel du back-end.
+Les tests d’intégration utilisent H2 en mode PostgreSQL. Une nouvelle vérification locale de la version v0.1.0, réalisée avec Java 21, Maven et JaCoCo, a permis de confirmer la réussite des 328 tests du projet, dont 157 appartiennent au module `flux`. La suite complète couvre 778 des 812 lignes exécutables de ce module, soit une couverture de 95,81 %. La conservation du modèle après un redémarrage manuel du back-end reste à vérifier.
 
 **Limites.** La démonstration utilise un seul utilisateur, sans authentification. Le modèle sait qu’un ingrédient figure dans une recette, mais il ignore sa quantité et la manière dont on le cuisine. Une réponse « Passer » peut simplement signifier que l’utilisateur n’a pas envie de ce plat aujourd’hui. Cette nuance importe car les anciennes réactions continuent d’influencer le modèle après leur sortie de la fenêtre de sept jours.
 
