@@ -18,6 +18,11 @@ public record LigneCourses(Ingredient ingredient, long quantite) {
         }
     }
 
+    /** La quantité à lire dans la liste : en grammes ou en millilitres plutôt qu'en dizaines de cuillères. */
+    public QuantiteLisible quantiteLisible() {
+        return ConversionCourses.lisible(ingredient, quantite);
+    }
+
     /** Nombre de paquets à acheter ; absent si l'ingrédient s'achète à la quantité exacte. */
     public OptionalLong nombrePaquets() {
         return ingredient.taillePaquet().isPresent()

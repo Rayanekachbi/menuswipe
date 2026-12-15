@@ -130,6 +130,42 @@ class ServiceComparaisonTest {
                         resultat.carboneParPortion().orElseThrow()));
     }
 
+    /** F4 : une cuillère est un volume (15 ml ou 5 ml), une pincée pèse 0,5 g. */
+    @Test
+    void convertitLesCuilleresEtLesPinceesDeF4() {
+        var service = service(
+                Map.of(10L, reference(10, "3", "1", null),
+                        20L, reference(20, "3", null, null)),
+                DECEMBRE,
+                List.of(recette(1, 10, Unite.CUILLERE_SOUPE, 2),
+                        recette(2, 20, Unite.PINCEE, 4),
+                        c));
+
+        var recettes = service.lister(1).recettes();
+
+        // 2 c. à soupe × 15 ml × 1 g/ml = 30 g ; 0,03 kg × 3 / 2 portions
+        assertEquals(0, new BigDecimal("0.045").compareTo(
+                recettes.get(0).carboneParPortion().orElseThrow()));
+        // 4 pincées × 0,5 g = 2 g ; 0,002 kg × 3 / 2 portions
+        assertEquals(0, new BigDecimal("0.003").compareTo(
+                recettes.get(1).carboneParPortion().orElseThrow()));
+    }
+
+    @Test
+    void uneCuillereSansMasseVolumiqueResteSansCarbone() {
+        var service = service(
+                Map.of(10L, reference(10, "3", null, null)),
+                DECEMBRE,
+                List.of(recette(1, 10, Unite.CUILLERE_CAFE, 2), b, c));
+
+        var recette = service.lister(1).recettes().stream()
+                .filter(r -> r.id() == 1)
+                .findFirst()
+                .orElseThrow();
+
+        assertTrue(recette.carboneParPortion().isEmpty());
+    }
+
     @Test
     void utiliseLeMoisDeParisALaFrontiereDeLAnnee() {
         Clock finAnnee = Clock.fixed(
@@ -198,11 +234,18 @@ class ServiceComparaisonTest {
     private ServiceComparaison service(
             Map<Long, LireReferencesEnvironnementales.Reference> donnees,
             Clock horloge) {
+        return service(donnees, horloge, List.of(a, b, c));
+    }
+
+    private ServiceComparaison service(
+            Map<Long, LireReferencesEnvironnementales.Reference> donnees,
+            Clock horloge,
+            List<Recette> recettesDuCatalogue) {
 
         ConsulterCatalogue catalogue = new ConsulterCatalogue() {
             @Override
             public List<Recette> recettes(Collection<Long> ids) {
-                return List.of(a, b, c).stream()
+                return recettesDuCatalogue.stream()
                         .filter(r -> ids.contains(r.id()))
                         .toList();
             }

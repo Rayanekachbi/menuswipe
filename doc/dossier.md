@@ -43,17 +43,19 @@ Le bouton « J’aime » permet d’exprimer une préférence sans s’engager �
 
 **Caractère innovant recherché.** Pour un même ensemble de recettes, le choix dépend de la question que l’on se pose. Une recette peut être particulièrement appréciée, une autre peut permettre de finir un paquet déjà entamé et une troisième peut contenir davantage de légumes de saison. MenuSwipe utilise les mêmes données pour répondre à ces questions, tout en laissant à l’utilisateur le choix du critère qui compte pour lui.
 
-La version présentée ici utilise un catalogue de démonstration. La récupération de recettes depuis des sites de cuisine figure parmi les pistes étudiées pour la suite du projet.
+La version v0.1.0 utilisait un catalogue de démonstration. Depuis la v0.2.0, F4 importe de vraies recettes depuis trois sites de cuisine et les étiquette selon leur prix et leur côté sain.
 
 # Scénarios d'usage
 
-Les deux premiers scénarios correspondent à la version v0.1.0. Le troisième présente la comparaison des recettes que nous préparons pour la version v0.2.0.
+Les deux premiers scénarios correspondent à la version v0.1.0. Les deux suivants, la comparaison des recettes et l'import de recettes, correspondent à la version v0.2.0.
 
 1. **F1 — Découverte de recettes.** En tant qu’utilisateur, je souhaite indiquer les recettes qui me plaisent et celles que je préfère passer afin que les prochaines suggestions tiennent compte de mes goûts et de mes choix récents.
 
 2. **F2 — Composition du menu.** En tant qu'utilisateur, je souhaite choisir un nombre de repas, de 1 à 14, et un nombre de personnes afin d'obtenir un menu de recettes à mon goût qui limite le gaspillage des restes de paquets.
 
 3. **F3 — Comparaison des recettes aimées.** En tant qu’utilisateur, je souhaite savoir si une autre recette que j’aime présente une empreinte carbone plus faible par portion ou une plus grande proportion d’ingrédients de saison. Je veux comprendre les écarts entre les recettes avant de choisir, tout en conservant mon menu actuel.
+
+4. **F4 — Import et étiquetage des recettes.** En tant qu'utilisateur, je souhaite importer en un clic de nouvelles recettes depuis un site de cuisine afin de découvrir de vrais plats dans le flux, avec leur photo et une indication de prix et de santé.
 
 # Plan des features
 
@@ -66,24 +68,27 @@ Le tableau reprend les dates du calendrier prévisionnel initial. Les bilans de 
 | Version prévisionnelle | Hajar JELTHI | Rayane KACHBI |
 |---|---|---|
 | **v0.1.0** — 24 novembre | **F1 — Flux adaptatif de recettes.** LinUCB s’appuie sur les réactions de chaque utilisateur et sur les recettes qu’il a aimées au cours des sept derniers jours pour choisir la prochaine suggestion. | **F2 — Composition du menu.** Sélection de 1 à 14 repas parmi les recettes aimées dans F1, afin de maximiser le plaisir de manger des repas à son goût tout en minimisant le gaspillage des restes, puis calcul de la liste de courses. Algorithme : branch-and-bound. |
-| **v0.2.0** — 8 décembre | **F3 — Comparaison des recettes aimées selon une priorité carbone ou saison.** L’application calcule les deux indicateurs, retient les recettes qui améliorent le critère choisi et les classe dans un écran séparé. Le menu reste inchangé. | *À redéfinir.* |
+| **v0.2.0** — 8 décembre | **F3 — Comparaison des recettes aimées selon une priorité carbone ou saison.** L’application calcule les deux indicateurs, retient les recettes qui améliorent le critère choisi et les classe dans un écran séparé. Le menu reste inchangé. | **F4 — Import et étiquetage des recettes.** Import de recettes depuis Marmiton, 750g ou Cuisine AZ, sans limite de nombre (mais se fait par tranches de 50 recettes par clic), rapprochement de leurs ingrédients avec le catalogue, puis étiquetage par prix et par santé. Algorithmes : distance de Levenshtein normalisée, règles d'étiquetage. |
 | **v1.0.0** — 19 janvier | *À redéfinir.* | *À redéfinir.* |
 
 Nous avons intégré [F1](#f1) et [F2](#f2) dans `develop` et vérifié leur fonctionnement ensemble dans l’application. Hajar a développé et testé [F3](#f3) sur une branche dédiée, puis proposé son intégration dans `develop` dans la [pull request nº 6](https://github.com/Rayanekachbi/menuswipe/pull/6).
 
-**Périmètre fonctionnel de F1, F2 et F3**
+Rayane a développé [F4](#f4) sur une branche dédiée, dans laquelle F3 a été fusionnée depuis `develop`.
+
+**Périmètre fonctionnel de F1 à F4**
 
 - **F1 — Découverte.** L’utilisateur réagit aux recettes proposées. L’application apprend de ses réponses et tient compte des ingrédients présents dans les recettes qu’il a aimées au cours des sept derniers jours.
 - **F2 — Composition.** L’application sélectionne de 1 à 14 repas parmi les recettes aimées. Elle cherche à maximiser l’utilité estimée par F1 tout en pénalisant les restes liés aux formats de vente. Elle calcule ensuite la liste de courses pour le nombre de personnes indiqué.
 - **F3 — Comparaison des recettes aimées.** L’utilisateur choisit une recette de départ et une priorité. L’application lui présente uniquement les recettes qui font strictement mieux sur ce critère. Elle affiche aussi les écarts sur l’autre critère lorsqu’elle peut les calculer.
+- **F4 — Import et étiquetage.** L’utilisateur importe autant de recettes qu’il le souhaite depuis un site de cuisine. L’application rapproche leurs ingrédients de ceux du catalogue, leur attribue un niveau de prix et un niveau santé et garde l’adresse de leur photo. Deux boutons permettent de réinitialiser son profil ou de supprimer les recettes importées.
 
 **Pistes pour les versions v0.2.0 et v1.0.0**
 
 Nous évaluons chaque piste en fonction de son utilité, des données disponibles et de l’algorithme à développer.
 
 - **Swipe d'ingrédients.** L’utilisateur pourrait indiquer directement s’il aime un ingrédient. Nous pourrions ainsi préciser ses préférences sans attendre qu’il ait réagi à plusieurs recettes qui contiennent cet ingrédient.
-- **Catégorisation des recettes par IA.** Un modèle pourrait classer les recettes selon leur difficulté ou leur prix indicatif. Le prix pourrait, par exemple, prendre trois niveaux allant d’abordable à cher. L’utilisateur retrouverait ces indications sur les cartes et pourrait filtrer les propositions.
-- **Récupération de recettes depuis des sites de cuisine.** Un adaptateur propre à chaque site interrogerait la source à la demande. L’application conserverait le nom de la recette, son lien et ses ingrédients. Le contenu protégé resterait sur le site d’origine.
+- **Catégorisation des recettes par IA.** Un modèle pourrait classer les recettes selon leur difficulté ou leur prix indicatif. Le prix pourrait, par exemple, prendre trois niveaux allant d’abordable à cher. L’utilisateur retrouverait ces indications sur les cartes et pourrait filtrer les propositions. *Réalisée en partie dans F4 : le modèle Laya s’est montré trop imprécis, et ce sont des règles qui étiquettent les recettes par défaut.*
+- **Récupération de recettes depuis des sites de cuisine.** Un adaptateur propre à chaque site interrogerait la source à la demande. L’application conserverait le nom de la recette, son lien et ses ingrédients. Le contenu protégé resterait sur le site d’origine. *Réalisée dans F4.*
 - **Ajout direct au menu.** L’utilisateur pourrait ajouter une recette à son menu depuis une carte du flux.
 - **Plusieurs formats de vente par ingrédient.** Si un même produit existe en plusieurs tailles de paquet, l’application pourrait rechercher la combinaison qui laisse le moins de restes.
 
@@ -109,7 +114,7 @@ Lorsque l’utilisateur clique sur « Comparer », le navigateur envoie une requ
 
 Les autres fonctionnalités suivent la même organisation. Les contrôleurs et les objets qui transportent les données constituent l’adaptateur entrant. Pour accéder à PostgreSQL, les services utilisent des interfaces appelées *ports*. Les adaptateurs de persistance implémentent ces interfaces avec JPA. Ainsi, on peut tester les règles métier sans lancer le serveur, ouvrir le navigateur ou se connecter à la base.
 
-**Modules utilisés par F1, F2 et F3**
+**Modules utilisés par F1 à F4**
 
 | Module | Rôle | Tables |
 |---|---|---|
@@ -118,10 +123,13 @@ Les autres fonctionnalités suivent la même organisation. Les contrôleurs et l
 | `flux` | Il propose des recettes, enregistre les réactions, met à jour le modèle et fournit les préférences apprises. | `proposition`, `reaction`, `etat_apprentissage` |
 | `menu` | Il compose le menu, conserve le menu validé et calcule les achats nécessaires. | `menu`, `repas` |
 | `comparaison` | Il calcule les deux indicateurs et classe les recettes qui améliorent le critère choisi. | `comparaison_reference`, `comparaison_mois_saison` |
+| `importation` | Il importe les recettes des sites de cuisine, rapproche leurs ingrédients du catalogue et les étiquette. | `curseur_import`, `import_recettes` |
 
 Pour connaître les préférences de l’utilisateur, F2 passe par l’adaptateur `PreferencesDepuisFlux`. Celui-ci appelle le port public `ConsulterPreferencesRecettes` de F1. Depuis que les deux modules sont reliés, F2 utilise les préférences apprises dans l’application à la place des préférences simulées qui ont servi pendant son développement.
 
 F3 demande au module `flux` quelles recettes l’utilisateur a aimées. Elle consulte ensuite le `catalogue` pour retrouver les ingrédients, leurs quantités et le nombre de portions. Le module `comparaison` conserve dans ses propres tables les facteurs carbone, les conversions, les mois de saison et les sources correspondantes. Il peut ainsi comparer les plats sans modifier les préférences ni le menu.
+
+F4 écrit les recettes importées par le port `AlimenterCatalogue` du `catalogue`, sans accéder à ses tables. Pour supprimer les recettes importées, elle efface d’abord les profils et les menus par les ports `ReinitialiserPreferences` du `flux` et `SupprimerMenu` du `menu`.
 
 **Technologies**
 
@@ -167,6 +175,8 @@ L’utilisateur de démonstration commence avec un historique vide. Pour génér
 La migration `V7__comparaison_recettes.sql` ajoute deux tables pour F3. La première, `comparaison_reference`, conserve les facteurs carbone, les conversions, le statut de chaque ingrédient pour le calcul de saison et les sources associées. La seconde, `comparaison_mois_saison`, précise les mois de saison documentés pour chaque fruit ou légume concerné.
 
 Le profil `demo` exécute également le script `src/main/resources/db/demo/R__references_f3.sql`. Celui-ci associe aux ingrédients du catalogue les références issues d’AGRIBALYSE, du calendrier de l’ADEME et du Fichier canadien sur les éléments nutritifs (FCEN). Le [bilan F3](#f3) explique à quelle étape du calcul intervient chacune de ces sources.
+
+Les migrations `V8__import_recettes.sql` et `V9__photo_recettes.sql` ajoutent ce dont F4 a besoin : les étiquettes, la durée et l’adresse de la photo des recettes, les trois unités pincée, c. à café et c. à soupe, et les tables `curseur_import` et `import_recettes`. Elles ajoutent aussi une colonne `active` à `recette` : les recettes de démonstration passent inactives, et F1 et F2 ne proposent plus que les recettes importées.
 
 Il suffit d’aimer une recette pour consulter ses indicateurs. Pour voir apparaître une alternative, il faut en aimer au moins une autre qui améliore le critère choisi. On peut donc essayer la comparaison avant d’avoir suffisamment de recettes pour générer un menu.
 
@@ -237,7 +247,7 @@ Chaque pull request qui fait intervenir l’IA comporte une rubrique « Usage de
 
 Nous générons le graphique en araignée de chaque fonctionnalité à partir de `doc/part-ia/<feature>.json`. Les axes sont communs à toutes les équipes. En fin de projet, nous calculerons une moyenne par compétence dans `doc/part-ia.json` pour établir le graphique du projet.
 
-Hajar JELTHI déclare ses estimations dans les bilans de [F1](#f1) et de [F3](#f3), et Rayane KACHBI dans celui de [F2](#f2). Chaque bilan précise les contributions personnelles et l’aide reçue, et explique les éventuels dépassements des plafonds.
+Hajar JELTHI déclare ses estimations dans les bilans de [F1](#f1) et de [F3](#f3), et Rayane KACHBI dans ceux de [F2](#f2) et de [F4](#f4). Chaque bilan précise les contributions personnelles et l’aide reçue, et explique les éventuels dépassements des plafonds.
 
 **Documentation et rendu**
 
@@ -637,6 +647,118 @@ J’ai renseigné ces estimations dans `doc/part-ia/F3-alternatives-carbone-sais
 ## Fiche détaillée
 
 La [fiche F3 — Choisir une recette alternative](https://github.com/Rayanekachbi/menuswipe/blob/feature/f3-alternatives-carbone-saison/doc/features/v0.2.0-F3-alternatives-carbone-saison.md) présente les calculs pas à pas, les références par ingrédient, les règles de sélection et les tests associés.
+
+# F4 — Import et étiquetage des recettes (Rayane) {#f4}
+
+**Responsable :** Rayane KACHBI (`@Rayanekachbi`).
+
+**État :** F4 est développée sur la branche `feature/4-import-recettes`, dans laquelle F3 a été fusionnée depuis `develop` pour adapter F4 à son arrivée. Au moment de la rédaction, l’intégration de F4 dans `develop` reste à faire.
+
+**Besoin.** Le catalogue de démonstration ne compte que 33 recettes inventées. F1 a besoin de beaucoup de recettes pour apprendre des goûts variés, et F2 de vraies quantités pour des courses crédibles. Les sites de cuisine publient leurs recettes sous une forme structurée, le JSON-LD schema.org `Recipe`, mais leurs ingrédients restent du texte libre : « 2 c. à soupe d’huile d’olive vierge », « 200 g de tomates fraîches ». Il faut les **rapprocher** des ingrédients du catalogue. Sinon, chaque variante d’écriture devient un ingrédient différent : F2 ne peut plus cumuler les quantités, et F1 ne peut plus généraliser les goûts. F4 ajoute aussi à chaque recette sa **photo** et deux **étiquettes** : un niveau de prix (`$`, `$$` ou `$$$`) et un niveau santé (« gourmand », « équilibré » ou « healthy »).
+
+**Scénario.** En bas de la page du flux, l’utilisateur clique sur le bouton de "Marmiton", de "750g" ou de "Cuisine AZ". L’application importe en une minute environ les 50 recettes suivantes de ce site (cherche les recettes tendances); chaque clic importe un nouveau lot, sans limite de nombre. Les recettes apparaissent dans le flux avec leur photo et leurs pastilles. Une section « Repartir de zéro » propose deux boutons : « Réinitialiser mon profil », qui efface les réactions, l’apprentissage et le menu de l’utilisateur, et « Supprimer les recettes importées ».
+
+**Algorithme.** À chaque clic :
+
+1. *Listing* : un adaptateur par site (pattern Strategy) lit les pages de liste des plats. Un curseur par site retient le rang de la prochaine recette, pour ne jamais reprendre une recette déjà importée. Le robot respecte `robots.txt` et attend une seconde entre deux requêtes.
+2. *Doublon d’URL* : une URL déjà en base est comptée comme doublon.
+3. *Extraction* du bloc JSON-LD `Recipe` : nom, ingrédients, portions, durée et adresse de la photo. Sans bloc ou sans portions lisibles, la recette est rejetée, sans bloquer les autres.
+4. *Analyse de chaque ligne* : la quantité (fractions, borne basse d’une fourchette), l’unité, puis le nom. Aux unités du catalogue (g, ml, pièce), F4 ajoute la pincée, la c. à café et la c. à soupe. Des mesures usuelles d’une liste fermée sont converties : un verre vaut 200 ml, une noix de beurre 10 g. Une ligne sans quantité, comme « sel », vaut 1 pincée.
+5. *Normalisation du nom* : minuscules, sans accents ni ponctuation, sans les mots vides et les qualificatifs d’une liste fermée (« frais », « haché », « AOP »…), chaque mot au singulier.
+6. *Rapprochement* : si le nom normalisé est celui d’un ingrédient du catalogue, le rapprochement est exact, trouvé en O(1) dans une table de hachage. Sinon, on calcule la similarité `1 − levenshtein(a, b) / max(|a|, |b|)` avec chaque ingrédient. À partir de 0,85, on retient le plus proche ; si le deuxième est à moins de 0,05 du premier, le rapprochement est noté « à vérifier » dans le journal. En dessous de 0,85, l’ingrédient est créé. Si la ligne n’utilise pas l’unité de l’ingrédient, la quantité est convertie par une table d’équivalences.
+7. *Doublon de contenu* : une recette au même nom normalisé et aux mêmes ingrédients qu’une recette active est refusée.
+8. *Étiquetage*, puis enregistrement de la recette dans sa propre transaction : un échec n’annule pas les autres.
+
+| Ligne brute | Nom normalisé | Rapprochement |
+|---|---|---|
+| « 2 c. à soupe d’huile d’olive vierge » | « huile olive » | exact, si le catalogue connaît « huile d’olive » ; en ml, la ligne vaut 30 ml |
+| « 1 oignon rouge » | « oignon rouge » | similarité avec « oignon » : 1 − 6/12 = 0,5 → nouvel ingrédient |
+| « 3 tomates cerises » | « tomate cerise » | similarité avec « tomate » : 1 − 7/13 ≈ 0,46 → nouvel ingrédient, ce qui est voulu |
+
+**Étiquetage par règles.** Chaque ingrédient est comparé à des listes fermées, tirées de 250 recettes importées : viande rouge ou charcuterie, poisson ou volaille, produit de luxe, ingrédient gras, assaisonnement. Les ingrédients qui ne sont pas des assaisonnements sont les *principaux*, et la *variété* compte les principaux qui ne sont pas gras. Deux arbres de décision donnent ensuite les niveaux :
+
+- **prix** : `$$$` pour un produit de luxe, ou pour de la viande, du poisson ou de la volaille avec plus de 12 ingrédients principaux ; sinon `$$` pour de la viande, du poisson ou de la volaille ; sinon `$` ;
+- **santé** : « gourmand » dès 3 ingrédients gras ou pour un nom de plat gourmand (burger, tartiflette, gratin…) ; sinon « healthy » sans viande rouge ni charcuterie et avec une variété d’au moins 6 ; sinon « équilibré ».
+
+Par exemple, le hachis Parmentier contient de la viande, 7 ingrédients principaux et 3 ingrédients gras : le beurre, le fromage râpé et le parmesan. Il est donc `$$` et « gourmand ». Un ingrédient gras ne compte jamais dans la variété : ajouter du fromage ne rend pas un plat plus sain.
+
+**Pourquoi des règles plutôt que Laya.** L’idée de départ était de confier les étiquettes à Laya, un modèle de classification qui répond par une option typée, avec une probabilité, et qui peut s’abstenir. Mesuré sur nos recettes, il s’est montré trop imprécis :
+
+- aucune pastille `$$$` sur 200 recettes, même pour une terrine de foie gras ou une côte de bœuf ;
+- des « healthy » faux, comme des tagliatelles au poulet et à la crème ou un suprême de chapon aux morilles ;
+- 56 % d’accord seulement sur 250 recettes à la simple question « contient-elle de la viande ? », car il répond « oui » pour un burger végétarien, du saumon ou des moules.
+
+Les règles sont donc devenues la méthode par défaut. Laya reste branchable sans changer le code, par la variable `ETIQUETAGE_METHODE=laya` et un service Docker optionnel. S’il s’abstient ou hésite, aucune pastille n’est affichée.
+
+**Complexité.** Pour une recette de n lignes, un catalogue de I ingrédients et des noms d’au plus L caractères, le rapprochement coûte O(1) par ligne dans le cas exact et O(I × L²) sinon, soit O(n × I × L²) au pire : environ 7 × 10⁶ opérations pour n = 15, I = 500 et L = 30. L’étiquetage coûte O(n × M) pour M mots-clés. Le temps d’un import est dominé par le réseau, avec 50 pages et une seconde de pause entre deux requêtes. L’import s’exécute donc en tâche de fond, et l’API répond `202 Accepted`.
+
+**Couches.**
+
+- **BD** : `V8__import_recettes` ajoute à `recette` les niveaux de prix et de santé, la durée, la méthode d’étiquetage et la colonne `active` ; elle élargit les unités de `ingredient` et crée `curseur_import` et `import_recettes`. `V9__photo_recettes` ajoute l’adresse de la photo.
+- **Back** : module `importation`, dont le domaine contient l’analyse des lignes, la normalisation, Levenshtein, le rapprochement, la détection des doublons et les règles d’étiquetage. Il écrit dans le catalogue par le port `AlimenterCatalogue` et efface les profils par les ports des modules `flux` et `menu`.
+- **API** : `POST /api/v1/imports` (202, 400 pour un site inconnu, 409 si un import est en cours) ; `GET /api/v1/imports/{id}` ; `DELETE /api/v1/imports` (204, 409 pendant un import) ; `GET /api/v1/recettes/{id}/etiquettes` ; `DELETE …/utilisateurs/{id}/propositions` et `DELETE …/utilisateurs/{id}/menu` pour réinitialiser un profil. Les erreurs sont au format `problem+json`.
+- **Front** : les boutons d’import avec le logo de chaque site, la photo et les pastilles sur la carte du flux, et la section « Repartir de zéro », dont chaque bouton demande confirmation.
+
+**Impact sur F1, F2 et F3.**
+
+- **F1** : chaque ingrédient créé agrandit le vecteur des recettes dans LinUCB. Sans adaptation, le premier import aurait cassé le flux. F4 agrandit donc l’état enregistré de chaque utilisateur à son chargement : λ sur la diagonale de A et 0 dans b pour chaque nouvel ingrédient. C’est mathématiquement neutre, ce que vérifie un test de propriété.
+- **F2** : les unités de F4 donnaient des lignes illisibles dans la liste de courses, jusqu’à « 100 c. à café ». Une ligne passe en g, ou en ml pour un liquide, dès 25 g ou 25 ml.
+- **F3** : le calcul carbone accepte les trois unités de F4, avec 1 c. à soupe = 15 ml, 1 c. à café = 5 ml et 1 pincée = 0,5 g. Cette modification touche le code de Hajar et reste à faire relire par elle.
+
+**Tests.** `./gradlew build` se termine par `BUILD SUCCESSFUL` : 825 tests pour tout le projet, sans échec ni test ignoré. F4 en compte 421, en comptant chaque cas d’un test paramétré.
+
+- **Domaine** : analyse des lignes, normalisation, conversions, Levenshtein, rapprochement, doublons et règles d’étiquetage (234 tests).
+- **Propriétés, avec des graines fixes** : Levenshtein est comparé à sa définition récursive ; le statut du rapprochement est comparé à un calcul naïf ; un état LinUCB agrandi est égal à celui qu’on aurait obtenu en connaissant l’ingrédient dès le départ ; sur 500 recettes tirées au hasard, l’ordre des ingrédients ne change rien, un produit de luxe donne toujours `$$$` et ajouter un ingrédient gras ne rend jamais une recette plus saine.
+- **Service**, avec de faux adaptateurs en mémoire : notamment, importer, supprimer puis réimporter les mêmes recettes ne crée aucun ingrédient en double.
+- **Persistance** sur le schéma Flyway, et **API** avec MockMvc, cas d’erreur compris.
+- **Mutations volontaires** : des règles ont été cassées exprès (seuil de gras, luxe ignoré, conversion d’une pièce, ordre de la suppression…), et chaque mutation a été détectée par au moins un test.
+
+Couverture JaCoCo du module `importation` : 94,0 % des lignes et 83,3 % des branches ; pour tout le projet : 96,0 % et 86,0 %.
+
+**Vérifications en conditions réelles**, sur la pile Docker :
+
+- quatre imports de 50 recettes, en 55 à 66 secondes chacun, sans doublon, rejet ni erreur ; un deuxième clic sur Marmiton importe 50 nouvelles recettes ;
+- la suppression des recettes importées efface 250 recettes, avec les propositions, réactions et menus qui les désignaient, et garde les recettes de démonstration et les ingrédients ; pendant un import, elle répond 409 ;
+- sur 150 recettes réimportées, toutes ont une photo et deux étiquettes : `$` 53, `$$` 88 et `$$$` 9 ; gourmand 42, équilibré 103 et healthy 5 ;
+- après 25 « J’aime », F1 et F2 fonctionnent sur les recettes importées, et la liste de courses n’affiche plus de quantité au-delà de 4 c. à café ;
+- dans le navigateur, j’ai vérifié la photo et les pastilles sur les cartes, les boutons d’import et les deux réinitialisations, avec leur confirmation. Ces essais ont aussi révélé les deux premières limites ci-dessous.
+
+**Limites.**
+
+- **Liste de courses « au détail ».** F2 ne calcule paquets et restes que pour un ingrédient qui a un format de vente. Or les ingrédients créés par F4 n’en ont pas. Dans un menu de 7 repas tirés des recettes importées, 1 ligne sur 45 seulement est en paquets (« Œuf : 2 × 6, reste 1 »). Piste : des formats de vente par famille d’ingrédients (fromage 200 g, beurre 250 g, huile 1 L…), avec une unité choisie selon la famille.
+- **F3 n’évalue pas les recettes importées.** J'admets que F4 aurait dû être la première feature à programmer car toutes les autres dépendent fortement des recettes que l'on récupère, F3 est fonctionnelle avec la data de démo mais pas encore avec celles importées par F4. F3 n’estime le carbone et la part de saison que si **chaque** ingrédient a une référence environnementale, et ces références n’existent que pour 40 ingrédients de la démonstration. Sur 50 recettes importées, aucune n’est donc évaluée : l’écran affiche « Indisponible ». Une simple équivalence de noms (« Poivrons verts » → poivron) ne suffirait pas : le sel, le poivre, le vin blanc ou le thym n’ont aucune référence. Les pistes sont un lien d’équivalence entre ingrédients, une estimation sur les seuls ingrédients connus avec son taux de couverture, et davantage de références AGRIBALYSE. Elles touchent la règle « aucun résultat partiel » de F3 et sont donc à décider avec Hajar.
+- **« Healthy » est rare.** Les recettes que les sites mettent en tête sont surtout des plats traditionnels, riches en viande et en matières grasses. Sur les 50 premières recettes Marmiton, 35 contiennent de la viande rouge ou de la charcuterie, ce qui exclut « healthy », et 33 contiennent au moins un ingrédient gras. Seules 2 recettes sont « healthy ».
+- **Erreurs de classement.** Les règles comptent les ingrédients gras sans mesurer leur part dans le plat : « Mont d’Or au four », un fromage entier, sort « équilibré ». Un ingrédient mal nommé échappe aux listes : « Foie » dans une terrine de foie gras, ou un fromage désigné par sa seule marque dans une quiche. Le prix ignore les quantités, et un produit de luxe absent des listes n’est pas reconnu.
+- **Laya, en option, reste imprécis**, comme décrit plus haut.
+- **Quantités approchées.** Une ligne sans quantité vaut 1 pincée, et l’ingrédient qu’elle crée reste en pincées : l’huile d’olive en est l’exemple principal. Entre unités sans équivalence exacte, 1 pièce vaut environ 100 g, ce qui se trompe sur un poulet entier. Les lignes composées (« sel et poivre ») et les marques (« Jambon … HERTA® ») restent dans le nom des ingrédients.
+- **Droit des sites.** Seuls le nom, le lien, les ingrédients, la durée et l’adresse de la photo sont conservés ; l’image reste servie par le site d’origine. Les conditions d’utilisation de chaque site restent à vérifier.
+
+**Part IA / part humaine.** À ma demande, l’IA (Claude Code) a écrit la grande majorité du code. Je le déclare ici, et les estimations le reflètent.
+
+| Compétence | Part IA | Plafond |
+|---|---|---|
+| Idéation | 35 % | 30 % |
+| Conception | 65 % | 30 % |
+| Spécification | 80 % | 50 % |
+| Algorithmique | 90 % | 40 % |
+| Validation | 45 % | 20 % |
+| Code | 95 % | 70 % |
+| Tests | 100 % | 100 % |
+| CI/CD | 95 % | 80 % |
+| Rédaction | 90 % | 70 % |
+| Débogage | 70 % | 70 % |
+
+Ma part tient surtout aux décisions et à la validation :
+
+- l’idée de la feature : importer des recettes depuis des sites et les étiqueter ;
+- un choix à chaque question de conception : les sites, le lot de 50 et le curseur, les unités, le seuil de similarité, les pastilles, la colonne `active`, l’agrandissement de l’état de F1 ;
+- les règles d’étiquetage de départ, puis le choix de leurs ajustements, et l’abandon de Laya comme méthode par défaut ;
+- l’idée des photos, des deux réinitialisations et de la conversion de la liste de courses, avec son seuil ;
+- la relecture de chaque étape, et les essais dans l’application, qui ont révélé les pastilles rares, les « 100 c. à café », la liste de courses sans paquets et les recettes non évaluées par F3.
+
+![Part IA par compétence pour F4](part-ia/F4-import-recettes.svg){.araignee}
+
+**Fiche détaillée.** La [fiche F4 — Import et étiquetage des recettes](https://github.com/Rayanekachbi/menuswipe/blob/feature/4-import-recettes/doc/features/v0.2.0-F4-import-recettes.md) détaille l’algorithme pas à pas, les questions posées à Laya, les alternatives écartées, les décisions prises en cours de développement et l’ensemble des tests.
 
 
 

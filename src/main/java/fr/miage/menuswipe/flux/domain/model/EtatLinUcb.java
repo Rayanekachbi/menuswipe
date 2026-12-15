@@ -143,6 +143,65 @@ public final class EtatLinUcb {
             }
         }
     }
+    /**
+     * État adapté à un catalogue qui a gagné des ingrédients (F4).
+     *
+     * <p>Les nouveaux ingrédients ont les identifiants les plus grands : leurs cases s'insèrent juste avant la
+     * dernière composante (lien avec la semaine), qui passe en dernière position. Chacun reçoit λ sur la
+     * diagonale de A, 0 ailleurs dans A, et 0 dans b. C'est exactement l'état qu'on aurait obtenu si
+     * l'ingrédient avait existé dès le départ sans apparaître dans aucune recette notée : les estimations
+     * des recettes existantes ne changent pas.
+     *
+     * @throws IllegalArgumentException si la dimension diminue : un ingrédient n'est jamais supprimé
+     */
+    public EtatLinUcb agrandir(int nouvelleDimension, double lambda) {
+        int ancienneDimension = dimension();
+
+        if (nouvelleDimension < ancienneDimension) {
+            throw new IllegalArgumentException(
+                    "Un état ne rétrécit jamais : un ingrédient n'est jamais supprimé du catalogue."
+            );
+        }
+
+        if (!Double.isFinite(lambda) || lambda <= 0) {
+            throw new IllegalArgumentException(
+                    "Lambda doit être un nombre fini strictement positif."
+            );
+        }
+
+        if (nouvelleDimension == ancienneDimension) {
+            return this;
+        }
+
+        double[][] nouvelA = new double[nouvelleDimension][nouvelleDimension];
+        double[] nouveauB = new double[nouvelleDimension];
+
+        for (int i = 0; i < ancienneDimension; i++) {
+            int ligne = positionApresAgrandissement(i, ancienneDimension, nouvelleDimension);
+            nouveauB[ligne] = b[i];
+
+            for (int j = 0; j < ancienneDimension; j++) {
+                int colonne = positionApresAgrandissement(j, ancienneDimension, nouvelleDimension);
+                nouvelA[ligne][colonne] = a[i][j];
+            }
+        }
+
+        for (int nouvelle = ancienneDimension - 1; nouvelle < nouvelleDimension - 1; nouvelle++) {
+            nouvelA[nouvelle][nouvelle] = lambda;
+        }
+
+        return new EtatLinUcb(versionDictionnaire, nouvelA, nouveauB);
+    }
+
+    /** Seule la dernière composante se déplace : les ingrédients existants gardent leur case. */
+    private static int positionApresAgrandissement(
+            int position,
+            int ancienneDimension,
+            int nouvelleDimension
+    ) {
+        return position == ancienneDimension - 1 ? nouvelleDimension - 1 : position;
+    }
+
     public EtatLinUcb apresReaction(
             VecteurCaracteristiques caracteristiques,
             TypeReaction reaction

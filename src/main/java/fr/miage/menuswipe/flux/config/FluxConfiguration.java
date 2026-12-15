@@ -99,6 +99,15 @@ public class FluxConfiguration {
     }
 
     @Bean
+    ReinitialiserPreferences reinitialiserPreferences(
+            LecteurUtilisateurs utilisateurs,
+            EffaceurPreferences effaceur,
+            TransactionsFlux transactions
+    ) {
+        return new ServiceReinitialisationPreferences(utilisateurs, effaceur, transactions);
+    }
+
+    @Bean
     ConsulterPreferencesRecettes consulterPreferencesRecettes(
             LecteurUtilisateurs utilisateurs,
             CatalogueRecettes catalogue,

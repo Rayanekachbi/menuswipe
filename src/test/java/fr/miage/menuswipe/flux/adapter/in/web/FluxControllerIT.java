@@ -270,6 +270,27 @@ class FluxControllerIT {
     }
 
     @Test
+    void reinitialiserOublieLeProfilDeLUtilisateurEtSeulementLeSien() throws Exception {
+        String id = creer();
+        reagir(id, "{\"type\":\"AIME\"}").andExpect(status().isOk());
+        http.perform(post("/api/v1/utilisateurs/5202/propositions")).andExpect(status().isCreated());
+
+        http.perform(delete(BASE)).andExpect(status().isNoContent());
+
+        assertEquals(0L, compter("select count(*) from proposition where utilisateur_id = 5201"));
+        assertEquals(0L, compter("select count(*) from reaction"));
+        assertTrue(etats.trouverParUtilisateurId("5201").isEmpty());
+        assertEquals(1L, compter("select count(*) from proposition where utilisateur_id = 5202"));
+        http.perform(post(BASE)).andExpect(status().isCreated());
+    }
+
+    @Test
+    void reinitialiserUnUtilisateurInconnuRepond404() throws Exception {
+        http.perform(delete("/api/v1/utilisateurs/5999/propositions"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void lesRoutesF1ApparaissentDansOpenApi() throws Exception {
         String chemin =
                 "$.paths['/api/v1/utilisateurs/{utilisateurId}/propositions";
@@ -282,7 +303,12 @@ class FluxControllerIT {
                 ).exists())
                 .andExpect(jsonPath(
                         chemin + "/{propositionId}/reactions'].post"
-                ).exists());
+                ).exists())
+                .andExpect(jsonPath(chemin + "'].delete").exists());
+    }
+
+    private long compter(String requete) {
+        return sql.queryForObject(requete, Long.class);
     }
 
     private String creer() throws Exception {

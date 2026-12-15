@@ -113,6 +113,36 @@ class MenuServiceTest {
         assertThat(ligne(liste, "Pâtes").quantite()).isEqualTo(800);
     }
 
+    @Test
+    void supprimerLeMenuLeRendIntrouvable() {
+        service.enregistrer(UTILISATEUR, List.of(1L, 3L), 4);
+
+        service.supprimer(UTILISATEUR);
+
+        assertThat(menus.trouver(UTILISATEUR)).isEmpty();
+        assertThatThrownBy(() -> service.menu(UTILISATEUR)).isInstanceOf(MenuIntrouvableException.class);
+    }
+
+    @Test
+    void supprimerSansMenuNeChangeRienEtUnUtilisateurInconnuEstRefuse() {
+        service.supprimer(UTILISATEUR);
+
+        assertThat(menus.trouver(UTILISATEUR)).isEmpty();
+        assertThatThrownBy(() -> service.supprimer(INCONNU)).isInstanceOf(UtilisateurInconnuException.class);
+    }
+
+    @Test
+    void supprimerTousEnleveLesMenusDeTousLesUtilisateurs() {
+        utilisateurs.avec(new Utilisateur(2, "Autre", 1));
+        service.enregistrer(UTILISATEUR, List.of(1L), 2);
+        service.enregistrer(2, List.of(3L), 1);
+
+        service.supprimerTous();
+
+        assertThat(menus.trouver(UTILISATEUR)).isEmpty();
+        assertThat(menus.trouver(2)).isEmpty();
+    }
+
     private static LigneCourses ligne(ListeCourses liste, String nomIngredient) {
         return liste.lignes().stream().filter(l -> l.ingredient().nom().equals(nomIngredient)).findFirst()
                 .orElseThrow();

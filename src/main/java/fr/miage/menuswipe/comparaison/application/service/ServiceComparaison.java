@@ -32,6 +32,10 @@ public final class ServiceComparaison implements ConsulterComparaisons {
     private final LireReferencesEnvironnementales references;
     private final Clock horloge;
 
+    private static final BigDecimal ML_PAR_CUILLERE_SOUPE = BigDecimal.valueOf(15);
+    private static final BigDecimal ML_PAR_CUILLERE_CAFE = BigDecimal.valueOf(5);
+    private static final BigDecimal GRAMMES_PAR_PINCEE = new BigDecimal("0.5");
+
     private final CalculateurCarbone carbone = new CalculateurCarbone();
     private final CalculateurSaison saison = new CalculateurSaison();
     private final SelectionneurAlternatives selectionneur =
@@ -155,6 +159,10 @@ public final class ServiceComparaison implements ConsulterComparaisons {
                 case PIECE -> reference == null
                         ? Optional.empty()
                         : reference.grammesParPiece();
+                // unités de F4 : mêmes équivalences qu'à l'import, une cuillère est un volume
+                case CUILLERE_SOUPE -> masseDUnVolume(reference, ML_PAR_CUILLERE_SOUPE);
+                case CUILLERE_CAFE -> masseDUnVolume(reference, ML_PAR_CUILLERE_CAFE);
+                case PINCEE -> Optional.of(GRAMMES_PAR_PINCEE);
             };
 
             lignesCarbone.add(
@@ -174,5 +182,13 @@ public final class ServiceComparaison implements ConsulterComparaisons {
                 recette.nom(),
                 carbone.estimerParPortion(lignesCarbone, recette.portions()),
                 saison.evaluer(ingredientsSaison, mois));
+    }
+
+    /** Masse d'une mesure en ml : inconnue sans masse volumique de référence, comme pour une ligne en ML. */
+    private static Optional<BigDecimal> masseDUnVolume(LireReferencesEnvironnementales.Reference reference,
+                                                       BigDecimal millilitres) {
+        return reference == null
+                ? Optional.empty()
+                : reference.grammesParMl().map(millilitres::multiply);
     }
 }

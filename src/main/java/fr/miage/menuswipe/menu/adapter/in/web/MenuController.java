@@ -4,17 +4,21 @@ import fr.miage.menuswipe.menu.application.port.in.ConsulterMenu;
 import fr.miage.menuswipe.menu.application.port.in.EnregistrerMenu;
 import fr.miage.menuswipe.menu.application.port.in.GenererMenu;
 import fr.miage.menuswipe.menu.application.port.in.ResultatEnregistrement;
+import fr.miage.menuswipe.menu.application.port.in.SupprimerMenu;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -27,11 +31,14 @@ class MenuController {
     private final GenererMenu genererMenu;
     private final EnregistrerMenu enregistrerMenu;
     private final ConsulterMenu consulterMenu;
+    private final SupprimerMenu supprimerMenu;
 
-    MenuController(GenererMenu genererMenu, EnregistrerMenu enregistrerMenu, ConsulterMenu consulterMenu) {
+    MenuController(GenererMenu genererMenu, EnregistrerMenu enregistrerMenu, ConsulterMenu consulterMenu,
+                   SupprimerMenu supprimerMenu) {
         this.genererMenu = genererMenu;
         this.enregistrerMenu = enregistrerMenu;
         this.consulterMenu = consulterMenu;
+        this.supprimerMenu = supprimerMenu;
     }
 
     @PostMapping("/apercus")
@@ -68,6 +75,15 @@ class MenuController {
     @ApiResponse(responseCode = "404", description = "Utilisateur inconnu ou aucun menu validé")
     MenuDto menu(@PathVariable long utilisateurId) {
         return MenuDto.depuis(consulterMenu.menu(utilisateurId));
+    }
+
+    @DeleteMapping
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Supprimer le menu validé (F4 : repartir de zéro)")
+    @ApiResponse(responseCode = "204", description = "Menu supprimé, ou aucun menu à supprimer")
+    @ApiResponse(responseCode = "404", description = "Utilisateur inconnu")
+    void supprimer(@PathVariable long utilisateurId) {
+        supprimerMenu.supprimer(utilisateurId);
     }
 
     @GetMapping("/liste-courses")

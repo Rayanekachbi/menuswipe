@@ -4,6 +4,7 @@ import fr.miage.menuswipe.catalogue.application.port.in.ConsulterCatalogueFlux;
 import fr.miage.menuswipe.flux.application.port.in.ConsulterPropositionRecette;
 import fr.miage.menuswipe.flux.application.port.in.EnregistrerReaction;
 import fr.miage.menuswipe.flux.application.port.in.ProposerRecette;
+import fr.miage.menuswipe.flux.application.port.in.ReinitialiserPreferences;
 import fr.miage.menuswipe.flux.domain.model.Proposition;
 import fr.miage.menuswipe.flux.domain.model.TypeReaction;
 import io.swagger.v3.oas.annotations.Operation;
@@ -13,6 +14,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import java.net.URI;
 import java.time.Instant;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,17 +27,36 @@ public class FluxController {
     private final ConsulterPropositionRecette consultation;
     private final EnregistrerReaction reactions;
     private final ConsulterCatalogueFlux catalogue;
+    private final ReinitialiserPreferences reinitialisation;
 
     public FluxController(
             ProposerRecette propositions,
             ConsulterPropositionRecette consultation,
             EnregistrerReaction reactions,
-            ConsulterCatalogueFlux catalogue
+            ConsulterCatalogueFlux catalogue,
+            ReinitialiserPreferences reinitialisation
     ) {
         this.propositions = propositions;
         this.consultation = consultation;
         this.reactions = reactions;
         this.catalogue = catalogue;
+        this.reinitialisation = reinitialisation;
+    }
+
+    @DeleteMapping
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(
+            summary = "Réinitialiser le profil de l'utilisateur",
+            description = """
+                    F4 : oublie ses propositions, ses réactions et l'apprentissage LinUCB ;
+                    le flux repart de zéro. Les recettes ne sont pas touchées, et le menu
+                    validé a sa propre route DELETE.
+                    """
+    )
+    public void reinitialiser(
+            @PathVariable("utilisateurId") @Positive long utilisateurId
+    ) {
+        reinitialisation.reinitialiser(Long.toString(utilisateurId));
     }
 
     @PostMapping
@@ -113,10 +134,8 @@ public class FluxController {
     }
 
     private PropositionDto versDto(Proposition proposition) {
-        var recette = catalogue.fichesRecettes().stream()
-                .filter(fiche -> Long.toString(fiche.id())
-                        .equals(proposition.recetteId()))
-                .findFirst()
+        // F4 : même inactive, la recette d'une proposition déjà faite reste affichable
+        var recette = catalogue.ficheRecette(Long.parseLong(proposition.recetteId()))
                 .orElseThrow(() -> new IllegalStateException(
                         "La recette de la proposition est absente du catalogue."
                 ));
