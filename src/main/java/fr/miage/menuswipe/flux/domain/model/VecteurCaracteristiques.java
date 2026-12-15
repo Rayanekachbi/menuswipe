@@ -80,4 +80,29 @@ public final class VecteurCaracteristiques {
     public double[] copieValeurs() {
         return valeurs.clone();
     }
+
+    /**
+     * Vecteur d'une recette présentée avant que le catalogue ne gagne des ingrédients (F4).
+     * Elle ne contient aucun de ces ingrédients : leurs indicateurs valent 0 et s'insèrent juste avant
+     * le lien avec la semaine, comme dans {@link EtatLinUcb#agrandir(int, double)}.
+     *
+     * @throws IllegalArgumentException si la dimension diminue
+     */
+    public VecteurCaracteristiques agrandir(int nouvelleDimension) {
+        if (nouvelleDimension < valeurs.length) {
+            throw new IllegalArgumentException(
+                    "Un vecteur ne rétrécit jamais : un ingrédient n'est jamais supprimé du catalogue."
+            );
+        }
+
+        if (nouvelleDimension == valeurs.length) {
+            return this;
+        }
+
+        double[] agrandies = new double[nouvelleDimension];
+        System.arraycopy(valeurs, 0, agrandies, 0, valeurs.length - 1);
+        agrandies[nouvelleDimension - 1] = valeurs[valeurs.length - 1];
+
+        return new VecteurCaracteristiques(versionDictionnaire, agrandies);
+    }
 }

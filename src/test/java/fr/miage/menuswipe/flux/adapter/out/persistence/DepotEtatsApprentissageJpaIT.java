@@ -148,10 +148,35 @@ class DepotEtatsApprentissageJpaIT {
     }
 
     @Test
-    void refuseUnChangementImpliciteDeDimension() {
+    void accepteUnEtatAgranditApresUnImport() {
         depot.enregistrer(
                 "101",
                 new EtatLinUcb("ingredients-v1", 3, 1)
+        );
+
+        entites.clear();
+
+        depot.enregistrer(
+                "101",
+                new EtatLinUcb("ingredients-v1", 3, 1).agrandir(5, 1)
+        );
+
+        entites.flush();
+        entites.clear();
+
+        assertEquals(
+                5,
+                depot.trouverParUtilisateurId("101")
+                        .orElseThrow()
+                        .dimension()
+        );
+    }
+
+    @Test
+    void refuseUnEtatQuiRetrecit() {
+        depot.enregistrer(
+                "101",
+                new EtatLinUcb("ingredients-v1", 4, 1)
         );
 
         entites.clear();
@@ -160,7 +185,7 @@ class DepotEtatsApprentissageJpaIT {
                 DataIntegrityViolationException.class,
                 () -> depot.enregistrer(
                         "101",
-                        new EtatLinUcb("ingredients-v1", 4, 1)
+                        new EtatLinUcb("ingredients-v1", 3, 1)
                 )
         );
     }

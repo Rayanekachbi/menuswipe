@@ -2,6 +2,8 @@
 #   front  http://localhost:8000
 #   back   http://localhost:8080 (Swagger UI : /swagger-ui.html)
 #   base   localhost:5433 (pgAdmin), menuswipe / menuswipe
+#   laya   optionnel (F4) : ETIQUETAGE_METHODE=laya docker compose --profile laya up -d --build
+#          joignable par le back seulement ; premier démarrage long : téléchargement du modèle
 services:
   db:
     image: postgres:17
@@ -26,11 +28,31 @@ services:
       # dans le réseau Docker, la base s'appelle « db » et écoute sur son port interne 5432
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/menuswipe
       SPRING_PROFILES_ACTIVE: demo
+      # F4 : étiquetage par règles sur les ingrédients, ou par Laya si ETIQUETAGE_METHODE=laya sur l'hôte
+      ETIQUETAGE_METHODE: ${ETIQUETAGE_METHODE:-regles}
+      # Laya, dans le réseau Docker ; la clé vient de l'environnement de l'hôte, jamais du dépôt
+      LAYA_URL: http://laya:8000
+      LAYA_API_KEY: ${LAYA_API_KEY:-}
     ports:
       - "8080:8080"
+    # pas de dépendance à Laya : sans lui, l'import fonctionne quand même, les étiquettes restent inconnues
     depends_on:
       db:
         condition: service_healthy
+
+  laya:
+    build: ./laya
+    # démarré seulement avec « --profile laya » : l'étiquetage par règles n'en a pas besoin
+    profiles: ["laya"]
+    environment:
+      # vide par défaut : pas d'authentification, le port n'étant joignable que depuis le réseau Docker
+      LAYA_API_KEY: ${LAYA_API_KEY:-}
+    # pas de « ports: » : le port n'est pas publié sur l'hôte, seul le back appelle Laya
+    expose:
+      - "8000"
+    volumes:
+      # poids du modèle téléchargés au premier démarrage, gardés d'un lancement à l'autre
+      - laya-modeles:/home/laya/.cache/huggingface
 
   front:
     image: nginx:1.27-alpine
@@ -45,3 +67,4 @@ services:
 
 volumes:
   db-data:
+  laya-modeles:

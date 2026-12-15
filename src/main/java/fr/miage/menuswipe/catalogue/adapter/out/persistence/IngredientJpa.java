@@ -19,7 +19,7 @@ class IngredientJpa {
     private String nom;
 
     // chaîne plutôt qu'enum JPA : la colonne est un VARCHAR contrôlé par une contrainte CHECK
-    @Column(nullable = false, length = 10)
+    @Column(nullable = false, length = 20)
     private String unite;
 
     @Column(name = "taille_paquet")

@@ -260,20 +260,48 @@ class ServiceEnregistrementReactionTest {
     }
 
     @Test
-    void refuseUneDimensionDeModeleIncompatibleSansLeModifier() {
-        EtatLinUcb ancien = new EtatLinUcb(VERSION, 4, 1);
+    void agranditLeVecteurDUnePropositionAnterieureAUnImport() {
+        // F4 : l'état connaît deux ingrédients, la proposition date d'avant la création du second
+        donnees.etats.put("u1", new EtatLinUcb(VERSION, 4, 1));
 
+        service().enregistrer("u1", "p1", TypeReaction.AIME);
+
+        // vecteur agrandi : [1, 1, 0, 0.5] ; le nouvel ingrédient n'apprend rien
+        EtatLinUcb etat = donnees.etats.get("u1");
+
+        assertEquals(4, etat.dimension());
+        assertEquals(2.0, etat.coefficientA(1, 1));
+        assertEquals(1.0, etat.coefficientA(2, 2));
+        assertEquals(0.0, etat.coefficientA(1, 2));
+        assertEquals(1.25, etat.coefficientA(3, 3));
+        assertEquals(0.0, etat.coefficientB(2));
+        assertEquals(0.5, etat.coefficientB(3));
+    }
+
+    @Test
+    void agranditLEtatEnregistreAvantUnImport() {
+        // F4 : l'état a appris avant l'import, la proposition est postérieure et compte un ingrédient de plus
+        EtatLinUcb ancien = new EtatLinUcb(VERSION, 3, 1)
+                .apresReaction(vecteur(VERSION), TypeReaction.AIME);
         donnees.etats.put("u1", ancien);
+        donnees.propositions.put("p1", new Proposition(
+                "p1", "u1", "r1", MAINTENANT.minusSeconds(60),
+                new VecteurCaracteristiques(VERSION, new double[]{1, 0, 1, 0})));
 
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> service().enregistrer(
-                        "u1", "p1", TypeReaction.AIME
-                )
-        );
+        service().enregistrer("u1", "p1", TypeReaction.PASSE);
 
-        assertSame(ancien, donnees.etats.get("u1"));
-        verifierAucuneEcriture();
+        EtatLinUcb etat = donnees.etats.get("u1");
+
+        assertEquals(4, etat.dimension());
+        // appris avant l'import : conservé, le lien avec la semaine passe en dernière case
+        assertEquals(2.0, etat.coefficientA(1, 1));
+        assertEquals(1.0, etat.coefficientB(1));
+        assertEquals(1.25, etat.coefficientA(3, 3));
+        assertEquals(0.5, etat.coefficientB(3));
+        // appris après : le nouvel ingrédient, vu une fois, sans récompense
+        assertEquals(2.0, etat.coefficientA(2, 2));
+        assertEquals(0.0, etat.coefficientB(2));
+        assertEquals(3.0, etat.coefficientA(0, 0));
     }
 
     @Test

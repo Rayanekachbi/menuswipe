@@ -1,0 +1,16 @@
+{
+  "titre": "F4 — Import et étiquetage des recettes",
+  "commentaire": "Estimations proposées par l'assistant, puis fixées par Rayane KACHBI (validation et débogage revus à la baisse). À la demande du responsable, l'IA a écrit tout le code de F4, y compris le cœur de l'algorithme (dérogation à la règle 1.2 de CLAUDE.md, déclarée ici). Dépassements : algorithmique de 50 points, conception de 35, spécification de 30, validation de 25, code de 25, rédaction de 20, CI/CD de 15 et idéation de 5 points.",
+  "axes": [
+    { "nom": "Code",          "niveau": "bas",  "ia": 95,  "plafond": 70 },
+    { "nom": "Tests",         "niveau": "bas",  "ia": 100, "plafond": 100 },
+    { "nom": "CI/CD",         "niveau": "bas",  "ia": 95,  "plafond": 80 },
+    { "nom": "Rédaction",     "niveau": "bas",  "ia": 90,  "plafond": 70 },
+    { "nom": "Débogage",      "niveau": "bas",  "ia": 70,  "plafond": 70 },
+    { "nom": "Validation",    "niveau": "haut", "ia": 45,  "plafond": 20 },
+    { "nom": "Algorithmique", "niveau": "haut", "ia": 90,  "plafond": 40 },
+    { "nom": "Spécification", "niveau": "haut", "ia": 80,  "plafond": 50 },
+    { "nom": "Conception",    "niveau": "haut", "ia": 65,  "plafond": 30 },
+    { "nom": "Idéation",      "niveau": "haut", "ia": 35,  "plafond": 30 }
+  ]
+}

@@ -117,6 +117,16 @@ final class FauxAdaptateurs {
             return menus.put(utilisateurId, menu) != null;
         }
 
+        @Override
+        public void supprimer(long utilisateurId) {
+            menus.remove(utilisateurId);
+        }
+
+        @Override
+        public void supprimerTous() {
+            menus.clear();
+        }
+
         int nombreEnregistrements() {
             return enregistrements.size();
         }

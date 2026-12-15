@@ -5,6 +5,7 @@ import fr.miage.menuswipe.catalogue.domain.Recette;
 import fr.miage.menuswipe.menu.application.port.in.ConsulterMenu;
 import fr.miage.menuswipe.menu.application.port.in.EnregistrerMenu;
 import fr.miage.menuswipe.menu.application.port.in.ResultatEnregistrement;
+import fr.miage.menuswipe.menu.application.port.in.SupprimerMenu;
 import fr.miage.menuswipe.menu.application.port.out.MenuRepository;
 import fr.miage.menuswipe.menu.domain.ListeCourses;
 import fr.miage.menuswipe.menu.domain.Menu;
@@ -17,8 +18,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/** Enregistrement et consultation du menu validé (fiche F2, déroulement principal, étapes 4 et 5). */
-public final class MenuService implements EnregistrerMenu, ConsulterMenu {
+/**
+ * Enregistrement et consultation du menu validé (fiche F2, déroulement principal, étapes 4 et 5), et sa
+ * suppression pour repartir de zéro (F4).
+ */
+public final class MenuService implements EnregistrerMenu, ConsulterMenu, SupprimerMenu {
 
     private final Socle socle;
     private final MenuRepository menus;
@@ -59,5 +63,16 @@ public final class MenuService implements EnregistrerMenu, ConsulterMenu {
     @Override
     public ListeCourses listeCourses(long utilisateurId) {
         return menu(utilisateurId).listeCourses();
+    }
+
+    @Override
+    public void supprimer(long utilisateurId) {
+        socle.verifierUtilisateur(utilisateurId);
+        menus.supprimer(utilisateurId);
+    }
+
+    @Override
+    public void supprimerTous() {
+        menus.supprimerTous();
     }
 }

@@ -58,8 +58,10 @@ FROM (VALUES
 ) AS v (nom, unite, taille_paquet)
 WHERE NOT EXISTS (SELECT 1 FROM ingredient i WHERE i.nom = v.nom);
 
-INSERT INTO recette (nom, portions, source, url)
-SELECT v.nom, v.portions, 'DEMO', NULL
+-- F4 (V7) : les recettes de démonstration sont inactives, mises de côté au profit des recettes importées.
+-- Pour les réutiliser : UPDATE recette SET active = TRUE WHERE source = 'DEMO';
+INSERT INTO recette (nom, portions, source, url, active)
+SELECT v.nom, v.portions, 'DEMO', NULL, FALSE
 FROM (VALUES
     ('Pâtes carbonara',               4),
     ('Gratin de pâtes',               4),

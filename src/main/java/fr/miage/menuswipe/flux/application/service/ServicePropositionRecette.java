@@ -119,10 +119,17 @@ public final class ServicePropositionRecette implements ProposerRecette {
             ));
         }
 
+        int dimension = dictionnaire.size() + 2;
+
+        // F4 : un import a pu créer des ingrédients depuis le dernier enregistrement de l'état
         EtatLinUcb etat = etats.trouverParUtilisateurId(utilisateurId)
+                .map(enregistre -> enregistre.agrandir(
+                        dimension,
+                        parametres.lambda()
+                ))
                 .orElseGet(() -> new EtatLinUcb(
                         parametres.versionCaracteristiques(),
-                        dictionnaire.size() + 2,
+                        dimension,
                         parametres.lambda()
                 ));
 

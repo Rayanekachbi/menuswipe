@@ -17,6 +17,7 @@
     <nav>
       <a href="#/flux" data-lien="flux">Découvrir</a>
       <a href="#/menu" data-lien="menu">Mon menu</a>
+      <a href="#/comparaison" data-lien="comparaison">Comparer mes recettes</a>
     </nav>
     <p id="version" class="discret"></p>
   </header>
@@ -36,6 +37,13 @@
       <p id="flux-erreur" class="erreur" role="alert"></p>
 
       <article id="flux-carte" class="carte" hidden aria-labelledby="flux-nom">
+        <!-- F4 : photo du plat, chargée depuis le site d'origine, sans envoyer l'adresse de MenuSwipe -->
+        <img id="flux-photo" class="carte-photo" alt="" referrerpolicy="no-referrer" hidden>
+        <!-- F4 : pastilles de prix et de santé posées à l'import ; un niveau inconnu n'a pas de pastille -->
+        <p id="flux-pastilles" class="pastilles" hidden>
+          <span id="flux-pastille-prix" class="pastille pastille-prix" hidden></span>
+          <span id="flux-pastille-healthy" class="pastille pastille-sante" hidden></span>
+        </p>
         <h3 id="flux-nom"></h3>
         <p id="flux-portions"></p>
         <p id="flux-source" class="discret"></p>
@@ -67,6 +75,43 @@
           Réessayer l’envoi
         </button>
       </div>
+
+      <!-- F4 : import de recettes depuis des sites de cuisine -->
+      <section class="carte import" aria-labelledby="titre-import">
+        <h3 id="titre-import">Importer des recettes</h3>
+        <p class="discret">
+          Chaque clic ajoute les 50 recettes suivantes du site, avec leurs pastilles de prix et de santé.
+        </p>
+        <div class="actions">
+          <button type="button" class="secondaire site" data-site="MARMITON">
+            <img src="https://www.marmiton.org/favicon.ico" alt="" width="16" height="16">
+            Marmiton
+          </button>
+          <button type="button" class="secondaire site" data-site="SEPT_CENT_CINQUANTE_G">
+            <img src="https://www.750g.com/favicon.ico" alt="" width="16" height="16">
+            750g
+          </button>
+          <button type="button" class="secondaire site" data-site="CUISINE_AZ">
+            <img src="https://www.cuisineaz.com/favicon.ico" alt="" width="16" height="16">
+            Cuisine AZ
+          </button>
+        </div>
+        <div id="import-suivis" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- F4 : repartir de zéro, séparément pour son profil et pour les recettes importées -->
+      <section class="carte reinitialisation" aria-labelledby="titre-reinitialisation">
+        <h3 id="titre-reinitialisation">Repartir de zéro</h3>
+        <p class="discret">
+          Ton profil, ce sont tes « J’aime », tes « Passer » et ton menu. Supprimer les recettes importées efface
+          aussi les profils et les menus de tous les utilisateurs, qui y renvoient.
+        </p>
+        <div class="actions">
+          <button id="reinitialiser-profil" type="button" class="secondaire">Réinitialiser mon profil</button>
+          <button id="supprimer-importees" type="button" class="secondaire">Supprimer les recettes importées</button>
+        </div>
+        <p id="reinitialisation-message" class="discret" role="status" aria-live="polite"></p>
+      </section>
     </section>
 
     <!-- F2 : composition du menu -->
@@ -119,6 +164,92 @@
 
       <h3>Liste de courses</h3>
       <div id="liste-courses" class="carte"></div>
+    </section>
+        <!-- F3 : comparaison des recettes aimees -->
+    <section data-page="comparaison" hidden aria-labelledby="titre-comparaison">
+      <h2 id="titre-comparaison">Comparer mes recettes</h2>
+
+      <p>
+        Choisis une recette aimée et ta priorité. Tu verras les différences
+        sur le carbone et la saison pour chaque alternative.
+      </p>
+      <p class="discret">
+        Une alternative peut être moins favorable sur l’autre critère.
+        Tu restes libre de garder ta recette. Ton menu reste inchangé.
+      </p>
+
+      <button id="comparaison-actualiser" type="button" class="secondaire">
+        Actualiser mes recettes aimées
+      </button>
+
+      <p id="comparaison-statut" role="status" aria-live="polite"></p>
+      <p id="comparaison-erreur" class="erreur" role="alert"></p>
+
+      <p id="comparaison-vide" hidden>
+        Tu n’as pas encore de recette aimée disponible.
+        <a href="#/flux">Découvrir des recettes</a>
+      </p>
+
+      <form id="comparaison-formulaire" class="carte" hidden>
+        <div class="champs">
+          <label for="comparaison-recette">
+            Ma recette de départ
+            <select id="comparaison-recette" required></select>
+          </label>
+
+          <label for="comparaison-priorite">
+            Ma priorité
+            <select id="comparaison-priorite">
+              <option value="CARBONE">Moins de carbone par portion</option>
+              <option value="SAISON">Davantage d’ingrédients de saison</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="comparaison-comparer" type="submit">Comparer</button>
+        </div>
+      </form>
+
+      <p id="comparaison-mois" class="discret"></p>
+      <div id="comparaison-reference"></div>
+      <div id="comparaison-resultats"></div>
+
+      <details class="carte comparaison-explications">
+        <summary>Comprendre les indicateurs</summary>
+
+        <p>
+          <strong>Carbone :</strong> estimation en kg CO₂e par portion,
+          calculée à partir des quantités et des facteurs des ingrédients.
+          Les masses des ingrédients comptés en pièces reposent sur des
+          hypothèses de calibre.
+        </p>
+
+        <p>
+          <strong>Saison :</strong> proportion de fruits et légumes frais
+          distincts qui sont de saison selon le calendrier retenu, sans
+          pondération par leur poids. Le mois utilisé est celui de Paris.
+        </p>
+
+        <p>
+          « Indisponible » signifie qu’une donnée nécessaire manque.
+          « Non applicable » signifie qu’aucun ingrédient ne relève du
+          calcul de saison. Les valeurs affichées sont arrondies ;
+          la sélection utilise les valeurs du serveur.
+        </p>
+
+        <p class="discret">
+          Références :
+          <a href="https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-synthese"
+             target="_blank" rel="noopener noreferrer">AGRIBALYSE v3.2</a>,
+          <a href="https://librairie.ademe.fr/index.php?controller=attachment&amp;id_attachment=6732"
+             target="_blank" rel="noopener noreferrer">calendrier ADEME</a>
+          et
+          <a href="https://aliments-nutrition.canada.ca/cnf-fce/"
+             target="_blank" rel="noopener noreferrer">FCEN 2015 pour les masses</a>.
+          Les correspondances détaillées sont documentées dans la fiche F3.
+        </p>
+      </details>
     </section>
   </main>
 

@@ -9,4 +9,9 @@ public interface MenuRepository {
 
     /** Enregistre le menu de l'utilisateur ; renvoie vrai si un menu existant a été remplacé. */
     boolean enregistrer(long utilisateurId, Menu menu);
+
+    /** Supprime le menu de l'utilisateur et ses repas ; sans effet s'il n'en a pas. */
+    void supprimer(long utilisateurId);
+
+    void supprimerTous();
 }

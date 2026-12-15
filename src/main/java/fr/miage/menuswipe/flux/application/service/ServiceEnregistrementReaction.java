@@ -122,8 +122,14 @@ public final class ServiceEnregistrementReaction
                         parametres.lambda()
                 ));
 
+        // F4 : le catalogue a pu grandir entre l'enregistrement de l'état et la présentation,
+        // ou entre la présentation et la réaction. Les deux passent à la plus grande dimension.
+        int dimension = Math.max(etat.dimension(), vecteur.dimension());
+
         // Réutilise le vecteur enregistré lors de la présentation.
-        EtatLinUcb nouvelEtat = etat.apresReaction(vecteur, type);
+        EtatLinUcb nouvelEtat = etat
+                .agrandir(dimension, parametres.lambda())
+                .apresReaction(vecteur.agrandir(dimension), type);
 
         Reaction reaction = new Reaction(
                 utilisateurId,

@@ -356,9 +356,10 @@ class ServicePropositionRecetteTest {
                 () -> service(1).proposer("u1")
         );
 
+        // F4 : un état plus grand que le catalogue est incohérent, car un ingrédient n'est jamais supprimé
         donnees.etats.put(
                 "u1",
-                new EtatLinUcb(VERSION, 5, 1)
+                new EtatLinUcb(VERSION, 7, 1)
         );
 
         assertThrows(
@@ -367,6 +368,19 @@ class ServicePropositionRecetteTest {
         );
 
         verifierAucuneCreation();
+    }
+
+    @Test
+    void agranditUnEtatEnregistreAvantUnImport() {
+        // F4 : l'état ne connaît que 3 des 4 ingrédients du catalogue
+        donnees.etats.put(
+                "u1",
+                new EtatLinUcb(VERSION, 5, 1)
+        );
+
+        var proposition = service(1).proposer("u1").orElseThrow();
+
+        assertEquals(6, proposition.caracteristiques().dimension());
     }
 
     @Test

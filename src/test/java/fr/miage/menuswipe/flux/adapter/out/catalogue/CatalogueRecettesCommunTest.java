@@ -4,6 +4,7 @@ import fr.miage.menuswipe.catalogue.application.port.in.ConsulterCatalogueFlux;
 import fr.miage.menuswipe.catalogue.application.port.in.ConsulterCatalogueFlux.FicheRecette;
 import fr.miage.menuswipe.flux.domain.model.RecetteCatalogue;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
@@ -24,6 +25,11 @@ class CatalogueRecettesCommunTest {
             @Override
             public List<FicheRecette> fichesRecettes() {
                 return recettes;
+            }
+
+            @Override
+            public Optional<FicheRecette> ficheRecette(long id) {
+                return recettes.stream().filter(fiche -> fiche.id() == id).findFirst();
             }
         });
     }

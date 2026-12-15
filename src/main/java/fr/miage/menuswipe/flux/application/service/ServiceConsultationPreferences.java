@@ -68,9 +68,14 @@ public final class ServiceConsultationPreferences
         verifierUtilisateur(utilisateurId);
 
         // Le dépôt applique la règle « dernière réaction = AIME ».
-        return Set.copyOf(
+        Set<String> resultat = new HashSet<>(
                 reactions.trouverRecetteIdsAimees(utilisateurId)
         );
+
+        // F4 : une recette aimée puis mise de côté (inactive) n'est plus proposée à F2.
+        resultat.retainAll(identifiantsRecettesProposables());
+
+        return Set.copyOf(resultat);
     }
 
     @Override
@@ -79,11 +84,7 @@ public final class ServiceConsultationPreferences
     ) {
         verifierUtilisateur(utilisateurId);
 
-        Set<String> resultat = new HashSet<>();
-
-        for (RecetteCatalogue recette : catalogue.listerRecettes()) {
-            resultat.add(recette.recetteId());
-        }
+        Set<String> resultat = identifiantsRecettesProposables();
 
         resultat.removeAll(
                 propositions.trouverRecetteIdsPresentees(utilisateurId)
@@ -117,10 +118,14 @@ public final class ServiceConsultationPreferences
                         ingredients
                 );
 
+        int dimension = ingredients.size() + 2;
+
+        // F4 : un import a pu créer des ingrédients depuis le dernier enregistrement de l'état
         EtatLinUcb etat = etats.trouverParUtilisateurId(utilisateurId)
+                .map(enregistre -> enregistre.agrandir(dimension, lambda))
                 .orElseGet(() -> new EtatLinUcb(
                         versionCaracteristiques,
-                        ingredients.size() + 2,
+                        dimension,
                         lambda
                 ));
 
@@ -151,6 +156,17 @@ public final class ServiceConsultationPreferences
 
         // Un éventuel état initial reste en mémoire : aucune sauvegarde.
         return Map.copyOf(resultat);
+    }
+
+    /** Le catalogue ne fournit que les recettes actives (F4). */
+    private Set<String> identifiantsRecettesProposables() {
+        Set<String> resultat = new HashSet<>();
+
+        for (RecetteCatalogue recette : catalogue.listerRecettes()) {
+            resultat.add(recette.recetteId());
+        }
+
+        return resultat;
     }
 
     private void verifierUtilisateur(String utilisateurId) {
