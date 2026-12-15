@@ -19,8 +19,9 @@ public final class Levenshtein {
         Objects.requireNonNull(a);
         Objects.requireNonNull(b);
         // la ligne gardée en mémoire porte sur la chaîne la plus courte
-        String longue = a.length() >= b.length() ? a : b;
-        String courte = longue == a ? b : a;
+        boolean aEstLaPlusLongue = a.length() >= b.length();
+        String longue = aEstLaPlusLongue ? a : b;
+        String courte = aEstLaPlusLongue ? b : a;
 
         int[] precedente = new int[courte.length() + 1];
         int[] courante = new int[courte.length() + 1];

@@ -239,7 +239,8 @@ public final class AnalyseurLigne {
 
     /** Valeur d'un nombre écrit : « 1,5 », « 1/2 », « 1 ½ », « 1 1/2 » ; 0 pour une division par zéro. */
     static double valeur(String texte) {
-        String nombre = texte.replace(',', '.').replaceAll("\\s*/\\s*", "/").replaceAll("\\s+", " ").strip();
+        // espaces réduits d'abord, en temps linéaire : « \s*/\s* » pouvait revenir en arrière sur une longue suite d'espaces
+        String nombre = texte.replace(',', '.').replaceAll("\\s+", " ").replace(" /", "/").replace("/ ", "/").strip();
         double total = 0;
         char dernier = nombre.charAt(nombre.length() - 1);
         if (FRACTIONS_UNICODE.containsKey(dernier)) {
