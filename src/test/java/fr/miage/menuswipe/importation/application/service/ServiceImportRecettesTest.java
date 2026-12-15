@@ -250,6 +250,26 @@ class ServiceImportRecettesTest {
     }
 
     @Test
+    void reimporterLesMemesRecettesApresSuppressionNeCreeAucunIngredient() {
+        for (int i = 1; i <= 3; i++) {
+            pages.recette(url(i), "Recette " + i, "100 g de farine", i + " oignons rouges", "1 pincée de sel");
+            listeur.urls.add(url(i));
+        }
+        ServiceImportRecettes service = service();
+        service.lancer(SiteSource.MARMITON);
+        List<Ingredient> avant = catalogue.ingredients();
+
+        service.supprimer();
+        Import reimport = service.consulter(service.lancer(SiteSource.MARMITON).id());
+
+        // les ingrédients gardés sont retrouvés à l'identique : aucun doublon, mêmes identifiants
+        assertThat(reimport.rapport()).isEqualTo(new RapportImport(3, 0, 0, 0));
+        assertThat(catalogue.ingredients()).isEqualTo(avant);
+        assertThat(catalogue.recettesParUrl.values()).allSatisfy(recette -> assertThat(recette.lignes())
+                .allSatisfy(ligne -> assertThat(ligne.ingredient()).isInstanceOf(IngredientDemande.Existant.class)));
+    }
+
+    @Test
     void supprimerPendantUnImportEstRefuseSansRienEffacer() {
         publierRecettes(60);
         ServiceImportRecettes service = service(enAttente::add);

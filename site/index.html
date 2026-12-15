@@ -6,7 +6,7 @@
   <title>MenuSwipe</title>
   <meta
     name="description"
-    content="MenuSwipe, projet M1 MIAGE : découverte personnalisée de recettes et composition de menus avec liste de courses.">
+    content="MenuSwipe, projet M1 MIAGE : découverte personnalisée de recettes, composition de menus avec liste de courses, comparaison carbone et saison, import de recettes depuis des sites de cuisine.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     rel="stylesheet"
@@ -31,7 +31,9 @@
       <p class="accroche">
         Découvrez des recettes qui vous ressemblent, puis composez
         un menu de 1 à 14 repas à votre goût, en tenant compte
-        des restes de paquets.
+        des restes de paquets. Comparez vos recettes selon leur
+        empreinte carbone ou leurs ingrédients de saison, et importez
+        de vraies recettes depuis des sites de cuisine.
       </p>
 
       <nav class="actions">
@@ -78,8 +80,15 @@
       <p>
         Un « J'aime » exprime une préférence : il n'ajoute pas
         automatiquement la recette au menu.
-        La démonstration utilise un catalogue de recettes
-        et un utilisateur prédéfinis.
+      </p>
+
+      <p>
+        Parmi ses recettes aimées, l'utilisateur peut chercher
+        une alternative à un plat, en privilégiant l'empreinte carbone
+        par portion ou la part d'ingrédients de saison.
+        Les recettes viennent de Marmiton, 750g ou Cuisine AZ :
+        un clic importe un lot de recettes, avec leur photo
+        et une indication de prix et de santé.
       </p>
     </section>
 
@@ -135,6 +144,54 @@
           <p class="auteur">Rayane Kachbi</p>
         </article>
 
+        <article class="carte">
+          <p class="version">v0.2.0</p>
+
+          <h3>F3 — Alternatives carbone ou saison</h3>
+
+          <p>
+            Choisir une recette aimée et une priorité : l'empreinte
+            carbone par portion ou la part d'ingrédients de saison.
+            L'application présente les autres recettes aimées
+            qui font strictement mieux sur ce critère, avec les écarts
+            sur les deux indicateurs.
+          </p>
+
+          <p>
+            Les calculs s'appuient sur AGRIBALYSE et sur le calendrier
+            de saison de l'ADEME. Une donnée manquante rend l'indicateur
+            indisponible plutôt que de fausser la comparaison.
+            Le menu validé n'est jamais modifié.
+          </p>
+
+          <p class="algo">Algorithme : calcul des indicateurs, filtrage et tri selon une priorité</p>
+          <p class="auteur">Hajar Jelthi</p>
+        </article>
+
+        <article class="carte">
+          <p class="version">v0.2.0</p>
+
+          <h3>F4 — Import et étiquetage des recettes</h3>
+
+          <p>
+            Importer de vraies recettes depuis Marmiton, 750g
+            ou Cuisine AZ, par lots, sans limite de nombre.
+            Leurs ingrédients, écrits en texte libre, sont rapprochés
+            de ceux du catalogue pour que le flux et la liste
+            de courses les reconnaissent.
+          </p>
+
+          <p>
+            Chaque recette reçoit sa photo, une pastille de prix
+            ($, $$ ou $$$) et une pastille santé (gourmand, équilibré
+            ou healthy), posées par des règles sur ses ingrédients.
+            Le modèle Laya reste disponible en option.
+          </p>
+
+          <p class="algo">Algorithmes : distance de Levenshtein normalisée, règles d'étiquetage</p>
+          <p class="auteur">Rayane Kachbi</p>
+        </article>
+
       </div>
     </section>
 
@@ -150,13 +207,15 @@
         Le schéma est versionné par des migrations Flyway.
         Les erreurs de l'API utilisent le format RFC 9457.
         L'application complète est lancée par Docker Compose :
-        base de données, back et front.
+        base de données, back et front, et en option
+        le service Laya pour l'étiquetage des recettes.
       </p>
 
       <p>
         Les modules échangent par leurs ports :
         la composition du menu consulte les préférences
-        du flux sans accéder directement à ses tables.
+        du flux sans accéder directement à ses tables,
+        et l'import écrit les recettes par un port du catalogue.
       </p>
     </section>
 
@@ -209,6 +268,20 @@
         class="araignee"
         src="part-ia/F2-composition-menu.svg"
         alt="Graphe en araignée de la part de l'IA par compétence pour la composition du menu">
+
+      <h3>F3 — Alternatives carbone ou saison (v0.2.0)</h3>
+
+      <img
+        class="araignee"
+        src="part-ia/F3-alternatives-carbone-saison.svg"
+        alt="Graphe en araignée de la part de l'IA par compétence pour les alternatives carbone ou saison">
+
+      <h3>F4 — Import et étiquetage des recettes (v0.2.0)</h3>
+
+      <img
+        class="araignee"
+        src="part-ia/F4-import-recettes.svg"
+        alt="Graphe en araignée de la part de l'IA par compétence pour l'import et l'étiquetage des recettes">
     </section>
 
   </main>
